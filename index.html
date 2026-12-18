@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPSS tercih asistanı</title>
+<meta name="claude:search" content="KPSS-2026/2 merkezi yerleştirme için tercih asistanı. Aday öğrenim düzeyini, mezun olduğu bölümü ve puanını girer; nitelik kodlarına göre başvurabileceği kadroları, her kadroya geçmişte en son hangi dönemde ve kaç puanla atama yapıldığını ve şans etiketini görür, ÖSYM kodlarıyla 30 tercihlik listesini kurar. Harita lejantı gibi açık renkli, sade bir arama ve liste aracı; tercih robotu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#123545);--ink:light-dark(#13242e,#e6f0f2);--mut:light-dark(#4d5f68,#9fb3bb);--line:light-dark(#d8dccb,#24414f);--card:light-dark(#ffffff,#112833);--acc:#d6127e;--brn:light-dark(#a8551b,#e39a62);--ok:light-dark(#0f6b3a,#6fd39b);--mid:light-dark(#8a5a00,#f2c46b);--bad:light-dark(#a3122a,#ff8a99)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bant{background:var(--acc);color:#fff;font-weight:700;font-size:15px}
+.bant .wrap{padding-block:8px}
+header{background:var(--sea);border-bottom:2px solid var(--brn)}
+header .wrap{padding-block:22px 18px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between}
+header h1{font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:var(--mut);max-width:64ch}
+#veri{font-size:14px;color:var(--mut)}
+</style>
+<div class="bant"><div class="wrap">KPSS-2026/2 tercihleri 24 Aralık 2026 saat 23.59'da kapanıyor. Tercihler yalnızca ais.osym.gov.tr üzerinden yapılır.</div></div>
+<header><div class="wrap">
+  <div>
+    <h1>KPSS tercih asistanı</h1>
+    <p>Bölümünü ve puanını gir; 2026/2'de başvurabileceğin kadroları, her birine en son ne zaman ve kaç puanla atama yapıldığıyla gör, 30 tercihlik listeni ÖSYM kodlarıyla kur.</p>
+  </div>
+  <div id="veri">Veriler yükleniyor…</div>
+</div></header>
+
+<style>
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding-block:18px;align-items:end}
+.gen{grid-column:1/-1}
+@media(min-width:700px){.gen{grid-column:span 2}}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card)}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{flex:1;min-height:44px;border:0;background:none;padding:6px 4px;font-size:14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600;font-size:14px}
+.chk input{width:22px;min-height:22px;flex:none}
+#bolumdurum{font-size:13px;color:var(--mut);margin-top:4px}
+#bolumdurum.ok{color:var(--ok)}
+</style>
+<section class="wrap" aria-label="Arama">
+  <form class="form" id="f" onsubmit="return false">
+    <div class="gen">
+      <label id="lduz">Öğrenim düzeyi</label>
+      <div class="seg" role="group" aria-labelledby="lduz" id="duz">
+        <button type="button" data-v="Lisans">Lisans (P3)</button>
+        <button type="button" data-v="Ön Lisans">Ön lisans (P93)</button>
+        <button type="button" data-v="Ortaöğretim">Ortaöğretim (P94)</button>
+      </div>
+    </div>
+    <div class="gen">
+      <label for="bolum" id="lbolum">Mezun olduğun bölüm</label>
+      <input id="bolum" list="bolumler" placeholder="Yazmaya başla, ör. işletme" autocomplete="off">
+      <datalist id="bolumler"></datalist>
+      <div id="bolumdurum">Bölümünü seçersen yalnızca başvurabileceğin kadrolar gösterilir.</div>
+    </div>
+    <div><label for="puan">KPSS puanın</label><input id="puan" inputmode="decimal" placeholder="ör. 82,45"></div>
+    <div><label for="il">İl</label><select id="il"><option value="">Tüm iller</option></select></div>
+    <div><label for="ara">Kadro, kurum veya ÖSYM kodu</label><input id="ara" type="search" placeholder="ör. memur, SGK"></div>
+    <div><label for="sira">Sırala</label><select id="sira">
+      <option value="fark">Puanıma en yakın</option>
+      <option value="taban-a">Son taban (yüksekten)</option>
+      <option value="taban-z">Son taban (düşükten)</option>
+      <option value="adet">Kontenjan (çoktan)</option>
+      <option value="kod">ÖSYM kodu</option>
+    </select></div>
+    <div class="chk"><input type="checkbox" id="sans"><label for="sans" style="margin:0">Sadece şansım olanlar</label></div>
+    <div class="chk"><input type="checkbox" id="ozelyok"><label for="ozelyok" style="margin:0">Özel koşulsuz olanlar</label></div>
+  </form>
+</section>
+
+
+<style>
+#rekabet{background:var(--card);border:1.5px solid var(--brn);border-radius:12px;padding:14px 16px;margin-bottom:18px}
+#rekabet h2{font-size:20px;font-weight:800;margin-bottom:6px}
+#rekabet p{margin:6px 0 0;font-size:15px}
+.kont{display:grid;gap:4px;margin-top:10px;font-size:14px}
+.kont div{display:grid;grid-template-columns:64px minmax(0,1fr) 56px;gap:8px;align-items:center}
+.kont i{display:block;height:12px;border-radius:3px;background:var(--line)}
+.kont div.bu i{background:var(--acc)}
+.kont b{text-align:right}
+</style>
+<section class="wrap" aria-label="Rekabet"><div id="rekabet"></div></section>
+
+<style>
+main.wrap{display:flex;flex-wrap:wrap;gap:20px;padding-bottom:40px;align-items:flex-start}
+#sonuc{flex:999 1 560px}
+#liste{flex:1 1 320px}
+
+.bilgi{font-size:14px;color:var(--mut);margin:0 0 10px}
+.kart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}
+.kart h3{font-size:18px;font-weight:800}
+.kod{font-size:13px;font-weight:800;color:var(--brn);letter-spacing:.02em}
+.yer{color:var(--mut);font-size:14px}
+.son{font-size:15px;grid-column:1/-1}
+.son b{font-size:17px}
+.gec{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mut);grid-column:1/-1}
+.gec span{border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.et{align-self:start;font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap;border:1.5px solid currentColor}
+.et.y{color:var(--ok)}.et.o{color:var(--mid)}.et.d{color:var(--bad)}.et.n{color:var(--mut)}
+.uy{grid-column:1/-1;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.uy .e{font-weight:700}.uy .e.ok{color:var(--ok)}.uy .e.no{color:var(--bad)}
+details{grid-column:1/-1;font-size:14px}
+summary{cursor:pointer;font-weight:700;color:var(--brn);min-height:32px;display:flex;align-items:center}
+details ul{margin:4px 0 0;padding-left:20px}
+.alt{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ekle{min-height:44px;padding:0 14px;border-radius:8px;border:1.5px solid var(--ink);background:none;font-weight:700;font-size:14px}
+.ekle[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ekle:disabled{opacity:.45;cursor:not-allowed}
+#daha{width:100%;min-height:44px;border:1.5px dashed var(--line);background:none;border-radius:8px;font-weight:700}
+.bos{padding:30px 16px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:10px}
+</style>
+<main class="wrap">
+  <section id="sonuc" aria-live="polite">
+    <p class="bilgi" id="say"></p>
+    <div id="kartlar"><div class="bos">Veriler yükleniyor…</div></div>
+    <button id="daha" hidden>Daha fazla göster</button>
+  </section>
+
+<style>
+#liste .kutu{background:var(--ink);color:var(--bg);border-radius:12px;padding:16px;--ok:light-dark(#6fd39b,#0f6b3a);--mid:light-dark(#f2c46b,#8a5a00);--bad:light-dark(#ff8a99,#a3122a);--mut:light-dark(#9fb3bb,#4d5f68)}
+#liste h2{font-size:22px;font-weight:800}
+#liste .ust{font-size:14px;opacity:.8;margin:2px 0 10px}
+.dag{display:flex;height:10px;border-radius:5px;overflow:hidden;background:color-mix(in srgb,var(--bg) 25%,transparent);margin-bottom:6px}
+.dag i{display:block}
+.lej{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin-bottom:10px}
+ol#tl{margin:0;padding:0;list-style:none;max-height:52vh;overflow:auto}
+#tl li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:6px;align-items:center;padding:7px 0;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);font-size:14px}
+#tl .n{font-weight:800;text-align:right}
+#tl small{display:block;opacity:.8}
+#tl .bt{display:flex;gap:2px}
+#tl .bt button{width:34px;height:34px;border:0;border-radius:6px;background:color-mix(in srgb,var(--bg) 15%,transparent);color:inherit;font-weight:800}
+.lbt{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.lbt button{flex:1;min-height:44px;border-radius:8px;border:1.5px solid var(--bg);background:none;color:var(--bg);font-weight:700}
+.lbt button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.uyari{font-size:13px;color:var(--mut);margin:10px 2px 0}
+.uyari p{margin:0 0 8px}
+</style>
+  <aside id="liste" aria-label="Tercih listem">
+    <div class="kutu">
+      <h2>Tercih listem</h2>
+      <p class="ust" id="lsay">0 / 30 tercih</p>
+      <div class="dag" id="dag"></div>
+      <div class="lej"><span><b style="color:var(--ok)">●</b> Yüksek şans</span><span><b style="color:var(--mid)">●</b> Orta</span><span><b style="color:var(--bad)">●</b> Düşük</span></div>
+      <ol id="tl"></ol>
+      <div class="lbt">
+        <button class="p" id="kopya" type="button">Listeyi kopyala</button>
+        <button id="temizle" type="button">Temizle</button>
+      </div>
+    </div>
+    <div class="kutu sim" id="simkutu" style="margin-top:14px">
+      <h2>Canlı simülasyon</h2>
+      <p class="ust" id="simdurum">Simülasyon verisi yükleniyor…</p>
+      <div id="simsonuc" aria-live="polite"></div>
+      <label for="siralama" style="color:inherit;margin-top:10px">AİS branş sıralaman (isteğe bağlı)</label>
+      <input id="siralama" inputmode="numeric" placeholder="ör. 12345" style="background:transparent;color:inherit;border-color:color-mix(in srgb,var(--bg) 40%,transparent)">
+      <div class="chk" style="margin-top:6px"><input type="checkbox" id="onay"><label for="onay" style="margin:0;color:inherit;font-weight:600">Puanım ve tercih listem isimsiz olarak simülasyonda kullanılsın</label></div>
+      <div class="lbt"><button class="p" id="gonder" type="button">Listemi simülasyona gönder</button><button id="yenile" type="button">Yenile</button></div>
+      <p class="ust" id="katilimbilgi" style="margin-top:10px"></p>
+    </div>
+    <div class="uyari">
+      <p><b>Simülasyon nasıl çalışır:</b> siteye listesini gönderen adaylar puan sırasına dizilir; her aday listesindeki ilk boş kontenjanlı kadroya yerleştirilir (ÖSYM'nin yöntemi). Sonuç yalnızca katılanlar arasında geçerlidir: ne kadar çok kişi katılırsa tahmin o kadar gerçeğe yaklaşır. Gönderilen tek bilgi düzey, puan, ÖSYM kodları, isteğe bağlı sıralama ve rastgele bir katılım kodudur; isim, e-posta veya kimlik alınmaz. Listeni değiştirip yeniden gönderirsen eski kaydının yerini alır.</p>
+      <p><b>Puan karşılaştırması yaklaşık:</b> geçmiş tabanlar 2024 KPSS puanlarıyla oluştu; 2026/2'de 2026 KPSS puanları kullanılıyor. Sınav yılı değişince puan dağılımı da değişebilir.</p>
+      <p>Bölüm uygunluğu ÖSYM'nin mezun olunan program tablolarından hesaplanır. Özel koşulları (cinsiyet, ehliyet, sertifika, yaş vb.) senin sağlaman gerekir: şartını taşımadığın bir kadroya yerleşirsen atama yapılmaz. Tercih etmeden önce ÖSYM kılavuzunu mutlaka kontrol et.</p>
+    </div>
+  </aside>
+</main>
+
+<style>
+footer{border-top:2px solid var(--brn);background:var(--sea);font-size:14px;color:var(--mut)}
+footer .wrap{padding-block:16px}
+footer a{color:inherit}
+</style>
+<footer><div class="wrap">
+  Kaynak: ÖSYM KPSS-2026/2 tercih kılavuzu ve tabloları; başvuru sayıları ÖSYM'nin açıkladığı rakamlardır (basında yer aldığı biçimiyle); KPSS-2024/2, 2025/1, 2025/2 ve 2026/1 yerleştirme sonuçlarına ilişkin en küçük ve en büyük puanlar. Bu araç ÖSYM ile bağlantılı değildir ve yerleştirme garantisi vermez.
+  <a href="https://www.osym.gov.tr">osym.gov.tr</a>
+</div></footer>
+
+<script src="sim.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n==null?'—':n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const f5=n=>n==null?'—':n.toLocaleString('tr-TR',{minimumFractionDigits:5,maximumFractionDigits:5});
+const low=s=>String(s).toLocaleLowerCase('tr');
+const ORD={'2024/2':0,'2025/1':1,'2025/2':2,'2026/1':3};
+const HERHANGI={'Lisans':'4001','Ön Lisans':'3001','Ortaöğretim':'2001'};
+const SAYFA=40, ANAHTAR='kpss-asistan-2026-2';
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScevIEEOvcU5TxZbzAExgTNIU125xvohPN263GwqLMpj1J84Q/formResponse', ALAN='entry.1035945995';
+const CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vSNoLmLvPJ3s-rq6Rn0D-f0RqZzLW0h96Dhxed-8GMg_MpnwxRoF7D6YF6M2Bc1N_pV2wCk9-JQatsj/pub?gid=1667969039&single=true&output=csv';
+const ANA_ADRES='https://batudoc.github.io/kpss-tercih-asistani/';
+let SIM=null,simHata=false,simZaman=null,gonderiliyor=false;
+let V=null,K={},st={duz:'Lisans',bolum:{},puan:'',il:'',ara:'',sira:'fark',sans:false,ozelyok:false,liste:[],katilim:'',siralama:'',gonderildi:{}},goster=SAYFA,goruntu=[],uygunKod=null;
+
+function oku(){try{return JSON.parse(localStorage.getItem(ANAHTAR)||'null')}catch(e){return null}}
+function yaz(){try{localStorage.setItem(ANAHTAR,JSON.stringify(st))}catch(e){}}
+
+function hazirla(k,lev){
+  const dolu=k.h.filter(x=>x[2]>0);
+  const s=dolu[dolu.length-1];
+  return {...k,lev,son:s?{d:s[0],k:s[1],y:s[2],alt:s[3],ust:s[4],n:s[5]}:null,q:low([k.u,k.k,k.i,k.ic,k.b,k.o].join(' '))};
+}
+const D=()=>V.duzeyler[st.duz];
+
+function bolumKodu(){
+  const ad=(st.bolum[st.duz]||'').trim();
+  if(!ad)return null;
+  const p=D().programlar.find(x=>x[1]===ad.toLocaleUpperCase('tr'))||D().programlar.find(x=>low(x[1])===low(ad));
+  return p?p[0]:'?';
+}
+function uygunKodlar(){
+  const pk=bolumKodu();
+  if(!pk||pk==='?')return pk;
+  const set=new Set([HERHANGI[st.duz]]);
+  const alan=pk.split(':')[0];
+  for(const [c,[t,ps]] of Object.entries(D().egitim)){
+    if(ps.some(p=>p===pk||(st.duz==='Ortaöğretim'&&p===alan+':*')))set.add(c);
+  }
+  return set;
+}
+function egitimDurum(k){
+  if(!uygunKod||uygunKod==='?')return null;
+  if(!k.e.length)return 'bak';
+  return k.e.some(c=>uygunKod.has(c))?'ok':'no';
+}
+
+function sans(k,puan){
+  if(!k.son)return {c:'n',t:'Geçmiş veri yok'};
+  if(puan==null)return {c:'n',t:'Puan gir'};
+  const {alt,ust}=k.son;
+  if(puan>=ust+1)return {c:'y',t:'Yüksek şans'};
+  if(puan>=alt)return {c:'o',t:'Orta şans'};
+  return {c:'d',t:'Düşük şans'};
+}
+function puanSay(){const v=parseFloat(String(st.puan).replace(',','.'));return isFinite(v)&&v>0&&v<=100?v:null}
+
+function filtre(){
+  const puan=puanSay(),q=low(st.ara.trim());
+  let r=D().kadrolar.filter(k=>(!st.il||k.i===st.il)&&(!q||q.split(/\s+/).every(w=>k.q.includes(w))));
+  if(uygunKod&&uygunKod!=='?')r=r.filter(k=>egitimDurum(k)!=='no');
+  if(st.sans&&puan!=null)r=r.filter(k=>!k.son||puan>=k.son.alt);
+  if(st.ozelyok)r=r.filter(k=>!k.z.length);
+  const t=k=>k.son?k.son.alt:-1, t2=k=>k.son?k.son.alt:999;
+  const s={
+    fark:(a,b)=>puan==null?t(b)-t(a):Math.abs(t2(a)-puan)-Math.abs(t2(b)-puan),
+    'taban-a':(a,b)=>t(b)-t(a),
+    'taban-z':(a,b)=>t2(a)-t2(b),
+    adet:(a,b)=>b.a-a.a,
+    kod:(a,b)=>a.o.localeCompare(b.o)
+  }[st.sira];
+  return r.sort(s);
+}
+
+function sonMetni(k){
+  const o=k.son;
+  if(!o)return 'Bu kadroya 2024/2–2026/1 arasında yerleştirme yapılmamış (ya da kurum/kadro adı değişmiş).';
+  const ar=o.alt===o.ust?`taban <b>${f5(o.alt)}</b>`:`tabanlar <b>${f5(o.alt)}</b> – ${f5(o.ust)}`;
+  const nerede=k.m==='kurum'?' <span style="color:var(--brn)">(aynı kurumun aynı kadrosu, başka illerde)</span>':'';
+  const coklu=o.n>1?`<br><span style="color:var(--brn);font-size:14px">${esc(o.d)} döneminde bu kurum/il/kadro için ${o.n} ayrı ilan vardı; bölüm şartları farklı olabileceği için taban aralık olarak gösteriliyor.</span>`:'';
+  return `Son atama <b>${esc(o.d)}</b> · ${ar} · ${o.y} kişi${nerede}${coklu}`;
+}
+
+function kart(k,puan){
+  const s=sans(k,puan),ek=st.liste.includes(k.o),ed=egitimDurum(k);
+  const eg=D().egitim;
+  const gec=k.h.map(x=>`<span title="${x[1]} kontenjan">${esc(x[0])}: ${x[3]==null?'boş kaldı':fmt(x[3])}</span>`).join('');
+  const edm=ed==='ok'?'<span class="e ok">✓ Bölümün uyuyor</span>':ed==='no'?'<span class="e no">✗ Bölümün uymuyor</span>':ed==='bak'?'<span class="e" style="color:var(--mid)">Eğitim şartı özel koşulda, kontrol et</span>':'';
+  const egMetin=k.e.map(c=>`<li><b>${esc(c)}</b> ${esc(eg[c]?.[0]||'')}</li>`).join('');
+  const ozMetin=k.z.map(c=>`<li><b>${esc(c)}</b> ${esc(V.ozel[c]||'Kılavuza bakın')}</li>`).join('');
+  return `<article class="kart">
+    <div><div class="kod">ÖSYM kodu ${esc(k.o)}</div><h3>${esc(k.u)}</h3><div class="yer">${esc(k.k)} · ${esc(k.i)} / ${esc(k.ic)}${k.b?' · '+esc(k.b):''} · ${k.a} kişi alınacak</div></div>
+    <span class="et ${s.c}">${s.t}</span>
+    <div class="son">${sonMetni(k)}</div>
+    ${gec?`<div class="gec">${gec}</div>`:''}
+    ${simSatir(k)}
+    <div class="uy">${edm}${k.z.length?`<span>${k.z.length} özel koşul</span>`:'<span>Özel koşul yok</span>'}</div>
+    <details><summary>Aranan nitelikler</summary><ul>${egMetin}${ozMetin}</ul></details>
+    <div class="alt"><span class="yer">${esc(k.s)}</span><button class="ekle" type="button" data-id="${esc(k.o)}" aria-pressed="${ek}">${ek?'Listede ✓':'Listeye ekle'}</button></div>
+  </article>`;
+}
+
+
+const REK={
+  'Lisans':{bas24:1470487,bas26:1708329,kont:{'2024/2':1010,'2025/1':1593,'2025/2':1781,'2026/1':977,'2026/2':2180}},
+  'Ön Lisans':{bas24:1205899,bas26:1593198,kont:{'2024/2':498,'2025/1':689,'2025/2':1262,'2026/1':828,'2026/2':1030}},
+  'Ortaöğretim':{bas24:1864867,bas26:2985438,kont:{'2024/2':107,'2025/1':391,'2025/2':689,'2026/1':278,'2026/2':568}}
+};
+function rekabetCiz(){
+  const r=REK[st.duz],n=x=>x.toLocaleString('tr-TR');
+  const art=r.bas24?Math.round((r.bas26/r.bas24-1)*1000)/10:null;
+  const mx=Math.max(...Object.values(r.kont));
+  const satir=Object.entries(r.kont).map(([d,k])=>`<div class="${d==='2026/2'?'bu':''}"><span>${d}</span><i style="width:${k/mx*100}%"></i><b>${n(k)}</b></div>`).join('');
+  $('rekabet').innerHTML=`<h2>Bu dönem rekabet daha yüksek</h2>
+  <p>2026 KPSS ${esc(st.duz==='Ortaöğretim'?'Ortaöğretim':st.duz)} sınavına <b>${n(r.bas26)}</b> kişi başvurdu${art!=null?` (2024'te ${n(r.bas24)}; <b>%${String(art).replace('.',',')} artış</b>)`:''}. Geçmiş tabanlar 2024 KPSS'ye giren daha küçük bir aday grubu içinde oluştu; aday sayısı arttığı için aynı puanın önünde büyük ihtimalle daha fazla kişi olacak. Geçmiş tabanı garanti eşik değil, iyimser bir kıyas noktası olarak düşün ve listene güvenli seçenekler de ekle.</p>
+  <p>Kendi sıralamanı ÖSYM AİS'te “branş bazında sıralama” bölümünden görebilirsin; ÖSYM'ye göre bu sıralama bilgi amaçlıdır ve yerleştirmeyi etkilemez.</p>
+  <p style="font-weight:700;margin-top:10px">Dönemlere göre toplam kontenjan (${esc(st.duz)})</p><div class="kont" aria-label="Dönemlere göre kontenjan">${satir}</div><p style="font-size:13px;color:var(--mut)">Kontenjanın artması rekabeti bir ölçüde dengeler; ama 2026/2 ilk kez 2026 KPSS puanlarıyla yapılan yerleştirme olduğu için tabanların nasıl oluşacağı sonuçlar açıklanınca belli olacak.</p>`;
+}
+
+function simSatir(k){
+  if(!SIM)return '';
+  const s=SIM[k.lev];if(!s)return '';
+  const t=s.talep[k.o]||0,o=s.kadro[k.o];
+  if(!t)return `<div class="son" style="font-size:14px;color:var(--mut)">Simülasyon: henüz kimse tercih etmedi.</div>`;
+  const dolu=o&&o.yerlesen>=k.a;
+  return `<div class="son" style="font-size:14px">Simülasyon (${s.n.toLocaleString('tr-TR')} katılımcı): <b>${t}</b> kişi tercih etti · ${o?`${o.yerlesen}/${k.a} yerleşti${dolu?` · tahmini taban <b>${f5(o.taban)}</b>`:' · kontenjan dolmadı'}`:`0/${k.a} yerleşti`}</div>`;
+}
+function simKayitlariIsle(csv){
+  const gecerli={};for(const [l,v] of Object.entries(V.duzeyler))gecerli[l]=new Set(v.kadrolar.map(k=>k.o));
+  const t=KPSSSim.kayitlariTopla(csv,gecerli);
+  const out={};
+  for(const [l,v] of Object.entries(V.duzeyler)){
+    const kont={};v.kadrolar.forEach(k=>kont[k.o]=k.a);
+    out[l]=KPSSSim.yerlestir(t.kayitlar.filter(r=>r.duzey===l),kont);
+  }
+  return out;
+}
+async function simYukle(){
+  if(!V||!window.KPSSSim)return;
+  try{
+    const r=await fetch(CSV+'&t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);
+    SIM=simKayitlariIsle(await r.text());simHata=false;simZaman=new Date();
+  }catch(e){simHata=true}
+  ciz();
+}
+function simCiz(){
+  const d=$('simdurum'),ss=$('simsonuc');
+  if(simHata&&!SIM){d.innerHTML='Simülasyon verisine bu sayfadan ulaşılamadı. Sitenin ana adresini kullan: <a style="color:inherit" href="'+ANA_ADRES+'">'+ANA_ADRES.replace('https://','')+'</a>';ss.innerHTML='';return}
+  if(!SIM){d.textContent='Simülasyon verisi yükleniyor…';return}
+  const s=SIM[st.duz];
+  d.textContent=`${st.duz}: ${s.n.toLocaleString('tr-TR')} aday katıldı · son güncelleme ${simZaman.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}`;
+  const benim=st.katilim&&s.aday[st.katilim];
+  if(!benim){ss.innerHTML=st.gonderildi&&st.gonderildi[st.duz]?'<p style="margin:6px 0 0">Kaydın gönderildi; tabloya düşmesi birkaç saniye sürebilir. “Yenile”ye bas.</p>':'<p style="margin:6px 0 0">Listeni gönderdiğinde, katılan adaylar arasında nereye yerleşeceğin burada görünür.</p>';return}
+  const k=benim.yer&&K[benim.yer];
+  ss.innerHTML=`<p style="margin:6px 0 0;font-size:16px">${k?`Tahmini sonucun: <b>${benim.tercihNo}. tercihin</b><br>${esc(k.o)} · ${esc(k.u)} · ${esc(k.k)} · ${esc(k.i)}`:'<b>Bu katılımcılar arasında listendeki hiçbir kadroya yerleşemiyorsun.</b> Listene daha güvenli seçenekler eklemeyi düşün.'}</p><p class="ust" style="margin:6px 0 0">Gönderdiğin puan ${f5(benim.puan)} ile katılımcılar arasında ${benim.sira.toLocaleString('tr-TR')}. sıradasın (${benim.toplam.toLocaleString('tr-TR')} kişi).</p>`;
+}
+async function simGonder(){
+  if(gonderiliyor)return;
+  const puan=puanSay(),kodlar=st.liste.filter(o=>K[o]&&K[o].lev===st.duz);
+  const hata=!puan?'Önce KPSS puanını gir.':!kodlar.length?`Önce ${st.duz} listene en az bir kadro ekle.`:!$('onay').checked?'Göndermek için onay kutusunu işaretle.':'';
+  const kb=$('katilimbilgi');
+  if(hata){kb.textContent=hata;return}
+  if(kodlar.length<st.liste.length){kb.textContent=`Listende başka düzeyden kadrolar var; yalnızca ${st.duz} kadroların (${kodlar.length}) gönderilecek.`}
+  if(!st.katilim)st.katilim=KPSSSim.katilimKoduUret();
+  const sir=String(st.siralama||'').replace(/\D/g,'');
+  const fd=new FormData();fd.append(ALAN,KPSSSim.kayitYaz(st.duz,puan,kodlar,st.katilim,sir));
+  gonderiliyor=true;$('gonder').textContent='Gönderiliyor…';
+  try{await fetch(FORM,{method:'POST',mode:'no-cors',body:fd});st.gonderildi={...st.gonderildi,[st.duz]:Date.now()};kb.textContent=`Gönderildi. Katılım kodun: ${st.katilim} (bu cihazda saklanır; listeni değiştirip yeniden gönderirsen eski kaydın güncellenir).`}
+  catch(e){kb.textContent='Gönderilemedi. İnternet bağlantını kontrol edip tekrar dene.'}
+  gonderiliyor=false;$('gonder').textContent='Listemi simülasyona gönder';yaz();
+  setTimeout(simYukle,3000);
+}
+
+function ciz(){
+  if(!V)return;
+  rekabetCiz();
+  simCiz();
+  const puan=puanSay();
+  uygunKod=uygunKodlar();
+  const bd=$('bolumdurum');
+  if(uygunKod==='?'){bd.textContent='Bu bölüm listede bulunamadı. Listeden seç; adını ÖSYM\'deki yazılışıyla yaz.';bd.className=''}
+  else if(uygunKod){bd.textContent=`Bölüm kodun ${bolumKodu()} · yalnızca başvurabileceğin kadrolar gösteriliyor.`;bd.className='ok'}
+  else{bd.textContent='Bölümünü seçersen yalnızca başvurabileceğin kadrolar gösterilir.';bd.className=''}
+  goruntu=filtre();
+  const top=goruntu.reduce((a,k)=>a+k.a,0);
+  $('say').textContent=`${goruntu.length.toLocaleString('tr-TR')} kadro · ${top.toLocaleString('tr-TR')} kişilik kontenjan`+(puan!=null?` · puanın ${fmt(puan)}`:' · şans etiketi için puanını gir');
+  $('kartlar').innerHTML=goruntu.length?goruntu.slice(0,goster).map(k=>kart(k,puan)).join(''):'<div class="bos">Bu filtrelerle kadro bulunamadı. İli, arama kelimesini ya da filtreleri değiştir.</div>';
+  $('daha').hidden=goruntu.length<=goster;
+  listeCiz(puan);
+  for(const b of $('duz').children)b.setAttribute('aria-pressed',b.dataset.v===st.duz);
+  yaz();
+}
+
+function listeCiz(puan){
+  const L=st.liste.map(o=>K[o]).filter(Boolean);
+  $('lsay').textContent=`${L.length} / 30 tercih`+(L.length&&L.length<30?` · ${30-L.length} hakkın boş`:'');
+  const c={y:0,o:0,d:0,n:0};L.forEach(k=>c[sans(k,puan).c]++);
+  const renk={y:'var(--ok)',o:'var(--mid)',d:'var(--bad)',n:'var(--mut)'};
+  $('dag').innerHTML=L.length?Object.keys(c).map(x=>c[x]?`<i style="width:${c[x]/L.length*100}%;background:${renk[x]}"></i>`:'').join(''):'';
+  $('tl').innerHTML=L.length?L.map((k,i)=>{const s=sans(k,puan);return `<li><span class="n">${i+1}.</span><span>${esc(k.o)} · ${esc(k.u)}<small>${esc(k.k)} · ${esc(k.i)} · <span style="color:${renk[s.c]}">${s.t}</span>${k.son?' · '+esc(k.son.d)+' taban '+f5(k.son.alt):''}</small></span><span class="bt"><button type="button" data-m="-1" data-i="${i}" aria-label="Yukarı taşı">↑</button><button type="button" data-m="1" data-i="${i}" aria-label="Aşağı taşı">↓</button><button type="button" data-x="${i}" aria-label="Listeden çıkar">×</button></span></li>`}).join(''):'<li style="display:block;opacity:.85">Kadroların yanındaki “Listeye ekle” ile tercihlerini buraya topla. Gerçekten gitmek istediğin sırayla diz: ÖSYM puan sırasına göre yerleştirdiği için taktik sıralama işe yaramaz. 30 hakkının hepsini kullanmak yerleşme ihtimalini artırır.</li>';
+}
+
+function duzeyHazirla(){
+  $('bolumler').innerHTML=D().programlar.map(p=>`<option value="${esc(p[1])}"></option>`).join('');
+  $('lbolum').textContent=st.duz==='Ortaöğretim'?'Mezun olduğun alan / dal':'Mezun olduğun bölüm';
+  $('bolum').value=st.bolum[st.duz]||'';
+  const iller=[...new Set(D().kadrolar.map(k=>k.i))].sort((a,b)=>a.localeCompare(b,'tr'));
+  $('il').innerHTML='<option value="">Tüm iller</option>'+iller.map(i=>`<option>${esc(i)}</option>`).join('');
+  if(!iller.includes(st.il))st.il='';
+  $('il').value=st.il;
+}
+
+$('duz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!V)return;st.duz=b.dataset.v;duzeyHazirla();goster=SAYFA;ciz()});
+$('bolum').addEventListener('input',e=>{st.bolum={...st.bolum,[st.duz]:e.target.value};goster=SAYFA;ciz()});
+for(const [id,k] of [['puan','puan'],['ara','ara']])$(id).addEventListener('input',e=>{st[k]=e.target.value;goster=SAYFA;ciz()});
+for(const [id,k] of [['il','il'],['sira','sira']])$(id).addEventListener('change',e=>{st[k]=e.target.value;goster=SAYFA;ciz()});
+for(const id of ['sans','ozelyok'])$(id).addEventListener('change',e=>{st[id]=e.target.checked;goster=SAYFA;ciz()});
+$('daha').addEventListener('click',()=>{goster+=SAYFA;ciz()});
+$('kartlar').addEventListener('click',e=>{const b=e.target.closest('.ekle');if(!b)return;const o=b.dataset.id,i=st.liste.indexOf(o);
+  if(i>=0)st.liste.splice(i,1);else if(st.liste.length<30)st.liste.push(o);else{b.textContent='Liste dolu (30)';return}ciz()});
+$('tl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const L=st.liste;
+  if(b.dataset.x!=null)L.splice(+b.dataset.x,1);else{const i=+b.dataset.i,j=i+ +b.dataset.m;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]]}ciz()});
+$('temizle').addEventListener('click',()=>{st.liste=[];ciz()});
+$('gonder').addEventListener('click',simGonder);
+$('yenile').addEventListener('click',()=>{$('simdurum').textContent='Yenileniyor…';simYukle()});
+$('siralama').addEventListener('input',e=>{st.siralama=e.target.value;yaz()});
+$('kopya').addEventListener('click',async e=>{const puan=puanSay();const t=st.liste.map((o,i)=>{const k=K[o];return `${i+1}. ${k.o} – ${k.u} – ${k.k} – ${k.i}/${k.ic} (${k.son?'son atama '+k.son.d+', taban '+f5(k.son.alt):'geçmiş veri yok'}; ${sans(k,puan).t})`}).join('\n');
+  try{await navigator.clipboard.writeText(t||'Liste boş');e.target.textContent='Kopyalandı ✓'}catch(x){e.target.textContent='Kopyalanamadı'}setTimeout(()=>e.target.textContent='Listeyi kopyala',1800)});
+
+addEventListener('claude:export',e=>e.detail.setRows('#kartlar',goruntu.map(k=>({'ÖSYM kodu':k.o,'Kadro':k.u,'Kurum':k.k,'İl':k.i,'İlçe':k.ic,'Kontenjan':String(k.a),'Son atama dönemi':k.son?k.son.d:'—','Son taban':k.son?fmt(k.son.alt):'—','Şans':sans(k,puanSay()).t,'Nitelik kodları':[...k.e,...k.z].join(', '),'Listede':st.liste.includes(k.o)?'Evet':'Hayır'}))));
+
+function baslat(d){
+  const s=d&&d.st||oku();if(s)st={...st,...s,bolum:{...(s.bolum||{})}};
+  $('puan').value=st.puan;$('siralama').value=st.siralama||'';if(st.katilim)$('katilimbilgi').textContent='Katılım kodun: '+st.katilim;$('ara').value=st.ara;$('sira').value=st.sira;$('sans').checked=st.sans;$('ozelyok').checked=st.ozelyok;
+  fetch('veri.json').then(r=>r.json()).then(j=>{
+    V=j;
+    for(const [lev,v] of Object.entries(j.duzeyler)){v.kadrolar=v.kadrolar.map(k=>hazirla(k,lev));v.kadrolar.forEach(k=>K[k.o]=k)}
+    st.liste=st.liste.filter(o=>K[o]);
+    const n=Object.values(j.duzeyler).reduce((a,v)=>a+v.kadrolar.length,0),ad=Object.values(j.duzeyler).reduce((a,v)=>a+v.kadrolar.reduce((x,k)=>x+k.a,0),0);
+    $('veri').textContent=`KPSS-2026/2 · ${n.toLocaleString('tr-TR')} kadro, ${ad.toLocaleString('tr-TR')} kişilik kontenjan`;
+    duzeyHazirla();ciz();simYukle();setInterval(simYukle,120000);
+  }).catch(()=>{$('kartlar').innerHTML='<div class="bos">Veriler yüklenemedi. Sayfayı yenile.</div>';$('veri').textContent='Veri yüklenemedi'});
+}
+window.claude?.hot?.snapshot?.(()=>({st}));
+window.claude?.hot?.ready?window.claude.hot.ready(baslat):baslat(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
