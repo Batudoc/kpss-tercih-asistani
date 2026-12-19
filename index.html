@@ -52,6 +52,14 @@ input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(
 .chk{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600;font-size:14px}
 .chk input{width:22px;min-height:22px;flex:none}
 #bolumdurum{font-size:13px;color:var(--mut);margin-top:4px}
+.cb{position:relative}
+.cb input{padding-right:48px}
+#bolumtemizle{position:absolute;right:2px;top:2px;width:40px;height:40px;border:0;background:none;font-size:22px;color:var(--mut);border-radius:6px}
+#bolumliste{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px 0;list-style:none;background:var(--card);border:1.5px solid var(--line);border-radius:8px;max-height:min(340px,55vh);overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#bolumliste li{padding:10px 12px;min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:15px;line-height:1.3}
+#bolumliste li[aria-selected=true],#bolumliste li:hover{background:var(--sea)}
+#bolumliste li.not{cursor:default;color:var(--mut);font-size:13px;min-height:0}
+#bolumliste li.not:hover{background:none}
 #bolumdurum.ok{color:var(--ok)}
 </style>
 <section class="wrap" aria-label="Arama">
@@ -66,8 +74,11 @@ input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(
     </div>
     <div class="gen">
       <label for="bolum" id="lbolum">Mezun olduğun bölüm</label>
-      <input id="bolum" list="bolumler" placeholder="Yazmaya başla, ör. işletme" autocomplete="off">
-      <datalist id="bolumler"></datalist>
+      <div class="cb">
+        <input id="bolum" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="bolumliste" placeholder="Yazmaya başla, ör. işletme" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="button" id="bolumtemizle" aria-label="Bölüm seçimini temizle" hidden>×</button>
+        <ul id="bolumliste" role="listbox" aria-labelledby="lbolum" hidden></ul>
+      </div>
       <div id="bolumdurum">Bölümünü seçersen yalnızca başvurabileceğin kadrolar gösterilir.</div>
     </div>
     <div><label for="puan">KPSS puanın</label><input id="puan" inputmode="decimal" placeholder="ör. 82,45"></div>
@@ -207,7 +218,7 @@ const FORM='https://docs.google.com/forms/d/e/1FAIpQLScevIEEOvcU5TxZbzAExgTNIU12
 const CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vSNoLmLvPJ3s-rq6Rn0D-f0RqZzLW0h96Dhxed-8GMg_MpnwxRoF7D6YF6M2Bc1N_pV2wCk9-JQatsj/pub?gid=1667969039&single=true&output=csv';
 const ANA_ADRES='https://batudoc.github.io/kpss-tercih-asistani/';
 let SIM=null,simHata=false,simZaman=null,gonderiliyor=false;
-let V=null,K={},st={duz:'Lisans',bolum:{},puan:'',il:'',ara:'',sira:'fark',sans:false,ozelyok:false,liste:[],katilim:'',siralama:'',gonderildi:{}},goster=SAYFA,goruntu=[],uygunKod=null;
+let V=null,K={},st={duz:'Lisans',bolum:{},bolumKod:{},puan:'',il:'',ara:'',sira:'fark',sans:false,ozelyok:false,liste:[],katilim:'',siralama:'',gonderildi:{}},goster=SAYFA,goruntu=[],uygunKod=null;
 
 function oku(){try{return JSON.parse(localStorage.getItem(ANAHTAR)||'null')}catch(e){return null}}
 function yaz(){try{localStorage.setItem(ANAHTAR,JSON.stringify(st))}catch(e){}}
@@ -219,10 +230,13 @@ function hazirla(k,lev){
 }
 const D=()=>V.duzeyler[st.duz];
 
+const ara_norm=s=>String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
 function bolumKodu(){
   const ad=(st.bolum[st.duz]||'').trim();
   if(!ad)return null;
-  const p=D().programlar.find(x=>x[1]===ad.toLocaleUpperCase('tr'))||D().programlar.find(x=>low(x[1])===low(ad));
+  const sk=st.bolumKod&&st.bolumKod[st.duz];
+  if(sk&&D().programlar.some(p=>p[0]===sk))return sk;
+  const n=ara_norm(ad),p=D().programlar.find(x=>ara_norm(x[1])===n);
   return p?p[0]:'?';
 }
 function uygunKodlar(){
@@ -375,7 +389,7 @@ function ciz(){
   const puan=puanSay();
   uygunKod=uygunKodlar();
   const bd=$('bolumdurum');
-  if(uygunKod==='?'){bd.textContent='Bu bölüm listede bulunamadı. Listeden seç; adını ÖSYM\'deki yazılışıyla yaz.';bd.className=''}
+  if(uygunKod==='?'){bd.textContent='Bölümünü açılan listeden seç. Listede göremiyorsan farklı bir kelimeyle ara.';bd.className=''}
   else if(uygunKod){bd.textContent=`Bölüm kodun ${bolumKodu()} · yalnızca başvurabileceğin kadrolar gösteriliyor.`;bd.className='ok'}
   else{bd.textContent='Bölümünü seçersen yalnızca başvurabileceğin kadrolar gösterilir.';bd.className=''}
   goruntu=filtre();
@@ -398,9 +412,10 @@ function listeCiz(puan){
 }
 
 function duzeyHazirla(){
-  $('bolumler').innerHTML=D().programlar.map(p=>`<option value="${esc(p[1])}"></option>`).join('');
   $('lbolum').textContent=st.duz==='Ortaöğretim'?'Mezun olduğun alan / dal':'Mezun olduğun bölüm';
   $('bolum').value=st.bolum[st.duz]||'';
+  $('bolumtemizle').hidden=!$('bolum').value;
+  cbKapat();
   const iller=[...new Set(D().kadrolar.map(k=>k.i))].sort((a,b)=>a.localeCompare(b,'tr'));
   $('il').innerHTML='<option value="">Tüm iller</option>'+iller.map(i=>`<option>${esc(i)}</option>`).join('');
   if(!iller.includes(st.il))st.il='';
@@ -408,7 +423,55 @@ function duzeyHazirla(){
 }
 
 $('duz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!V)return;st.duz=b.dataset.v;duzeyHazirla();goster=SAYFA;ciz()});
-$('bolum').addEventListener('input',e=>{st.bolum={...st.bolum,[st.duz]:e.target.value};goster=SAYFA;ciz()});
+let cbSonuc=[],cbAktif=-1,cbZaman=null;
+const cbListe=$('bolumliste'),cbInput=$('bolum');
+function cbAra(q){
+  const P=D().programlar,n=ara_norm(q);
+  if(!n)return P.slice(0,80).map(p=>[p,0]);
+  const w=n.split(' ');
+  const out=[];
+  for(const p of P){const a=ara_norm(p[1]);if(w.every(x=>a.includes(x)))out.push([p,a.startsWith(n)?0:a.split(/[ /(-]+/).some(t=>t.startsWith(w[0]))?1:2])}
+  return out.sort((x,y)=>x[1]-y[1]||x[0][1].localeCompare(y[0][1],'tr'));
+}
+function cbAc(){
+  if(!V)return;clearTimeout(cbZaman);
+  const all=cbAra(cbInput.value);cbSonuc=all.slice(0,80);cbAktif=-1;
+  const P=D().programlar.length;
+  let html=cbSonuc.map((x,i)=>`<li role="option" id="cb-${i}" data-i="${i}" aria-selected="false">${esc(x[0][1])}</li>`).join('');
+  if(!all.length)html='<li class="not">Eşleşen bölüm yok. Farklı bir kelimeyle dene, ör. “işletme”, “bilgisayar”, “hemşire”.</li>';
+  else if(!cbInput.value.trim())html='<li class="not">'+P.toLocaleString('tr-TR')+' bölüm var; aramak için yazmaya başla.</li>'+html;
+  else if(all.length>cbSonuc.length)html+='<li class="not">'+(all.length-cbSonuc.length)+' sonuç daha var; aramayı daralt.</li>';
+  cbListe.innerHTML=html;cbListe.hidden=false;cbInput.setAttribute('aria-expanded','true');cbInput.removeAttribute('aria-activedescendant');
+}
+function cbKapat(){cbListe.hidden=true;cbInput.setAttribute('aria-expanded','false');cbInput.removeAttribute('aria-activedescendant');cbAktif=-1}
+function cbSec(i){
+  const p=cbSonuc[i]&&cbSonuc[i][0];if(!p)return;
+  cbInput.value=p[1];st.bolum={...st.bolum,[st.duz]:p[1]};st.bolumKod={...st.bolumKod,[st.duz]:p[0]};
+  $('bolumtemizle').hidden=false;cbKapat();goster=SAYFA;ciz();
+}
+function cbIsaretle(i){
+  const li=cbListe.querySelectorAll('li[role=option]');if(!li.length)return;
+  cbAktif=(i+li.length)%li.length;
+  li.forEach((x,j)=>x.setAttribute('aria-selected',j===cbAktif));
+  li[cbAktif].scrollIntoView({block:'nearest'});cbInput.setAttribute('aria-activedescendant','cb-'+cbAktif);
+}
+cbInput.addEventListener('input',e=>{
+  st.bolum={...st.bolum,[st.duz]:e.target.value};st.bolumKod={...st.bolumKod,[st.duz]:''};
+  $('bolumtemizle').hidden=!e.target.value;cbAc();goster=SAYFA;ciz();
+});
+cbInput.addEventListener('focus',()=>{clearTimeout(cbZaman);cbAc()});
+cbInput.addEventListener('click',()=>{if(cbListe.hidden)cbAc()});
+cbInput.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();if(cbListe.hidden)cbAc();cbIsaretle(cbAktif+1)}
+  else if(e.key==='ArrowUp'){e.preventDefault();cbIsaretle(cbAktif-1)}
+  else if(e.key==='Enter'){if(!cbListe.hidden){e.preventDefault();cbSec(cbAktif>=0?cbAktif:(cbSonuc.length===1?0:-1))}}
+  else if(e.key==='Escape'){cbKapat()}
+});
+cbListe.addEventListener('pointerdown',e=>e.preventDefault());
+cbListe.addEventListener('click',e=>{const li=e.target.closest('li[role=option]');if(li)cbSec(+li.dataset.i)});
+cbInput.addEventListener('blur',()=>{cbZaman=setTimeout(()=>{if(document.activeElement!==cbInput)cbKapat()},150)});
+$('bolumtemizle').addEventListener('click',()=>{cbInput.value='';st.bolum={...st.bolum,[st.duz]:''};st.bolumKod={...st.bolumKod,[st.duz]:''};$('bolumtemizle').hidden=true;goster=SAYFA;ciz();cbInput.focus()});
+document.addEventListener('click',e=>{if(!e.target.closest('.cb'))cbKapat()});
 for(const [id,k] of [['puan','puan'],['ara','ara']])$(id).addEventListener('input',e=>{st[k]=e.target.value;goster=SAYFA;ciz()});
 for(const [id,k] of [['il','il'],['sira','sira']])$(id).addEventListener('change',e=>{st[k]=e.target.value;goster=SAYFA;ciz()});
 for(const id of ['sans','ozelyok'])$(id).addEventListener('change',e=>{st[id]=e.target.checked;goster=SAYFA;ciz()});
@@ -427,7 +490,7 @@ $('kopya').addEventListener('click',async e=>{const puan=puanSay();const t=st.li
 addEventListener('claude:export',e=>e.detail.setRows('#kartlar',goruntu.map(k=>({'ÖSYM kodu':k.o,'Kadro':k.u,'Kurum':k.k,'İl':k.i,'İlçe':k.ic,'Kontenjan':String(k.a),'Son atama dönemi':k.son?k.son.d:'—','Son taban':k.son?fmt(k.son.alt):'—','Şans':sans(k,puanSay()).t,'Nitelik kodları':[...k.e,...k.z].join(', '),'Listede':st.liste.includes(k.o)?'Evet':'Hayır'}))));
 
 function baslat(d){
-  const s=d&&d.st||oku();if(s)st={...st,...s,bolum:{...(s.bolum||{})}};
+  const s=d&&d.st||oku();if(s)st={...st,...s,bolum:{...(s.bolum||{})},bolumKod:{...(s.bolumKod||{})}};
   $('puan').value=st.puan;$('siralama').value=st.siralama||'';if(st.katilim)$('katilimbilgi').textContent='Katılım kodun: '+st.katilim;$('ara').value=st.ara;$('sira').value=st.sira;$('sans').checked=st.sans;$('ozelyok').checked=st.ozelyok;
   fetch('veri.json').then(r=>r.json()).then(j=>{
     V=j;
