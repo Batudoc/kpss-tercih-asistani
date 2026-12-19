@@ -107,6 +107,34 @@ input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(
 .kont div.bu i{background:var(--acc)}
 .kont b{text-align:right}
 </style>
+<style>
+#sirapanel{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+#sirapanel h2{font-size:20px;font-weight:800;margin-bottom:6px}
+#sirapanel details{font-size:14px;margin:4px 0 10px}
+#sirapanel summary{cursor:pointer;font-weight:700;color:var(--brn);min-height:36px;display:flex;align-items:center}
+#sirapanel ol{margin:6px 0 0;padding-left:20px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+#siraSonuc{display:grid;gap:8px;margin-top:12px}
+#siraSonuc p{margin:0;font-size:15px;line-height:1.5;padding:10px 12px;border-radius:8px;border-left:4px solid var(--mut);background:color-mix(in srgb,var(--mut) 8%,transparent)}
+#siraSonuc p.s-iyi{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+#siraSonuc p.s-uyari{border-color:var(--mid);background:color-mix(in srgb,var(--mid) 12%,transparent)}
+</style>
+<section class="wrap" aria-label="Sıralama"><div id="sirapanel">
+  <h2>Sıralamana göre değerlendirme</h2>
+  <p class="yer" style="margin:0">Puan tek başına önünde kaç kişi olduğunu söylemez. ÖSYM'nin AİS'teki “branş bazında sıralama” bilgini gir; bu dönemin kontenjanlarıyla karşılaştırayım.</p>
+  <details><summary>Sıralamamı AİS'te nasıl bulurum?</summary><ol>
+    <li>ais.osym.gov.tr'ye gir, 2026-KPSS sınavının “Branş Bazında Sıralama” sayfasını aç.</li>
+    <li>Puan türü olarak <b id="ptur">P3</b>'ü seç.</li>
+    <li><b>Bölümündeki sıran için:</b> yalnızca kendi bölümünü işaretle.</li>
+    <li><b>Genel sıran için:</b> tüm eğitim alanlarını işaretle.</li>
+    <li>İki hesapta da “Yerleştirilen adaylar sıralamaya dahil edilmesin” seçeneğini işaretle, sonra Hesapla'ya bas.</li>
+  </ol><p style="margin:8px 0 0">ÖSYM'ye göre bu sıralama bilgi amaçlıdır, yerleştirmeyi etkilemez; işaretlenen alanlardaki hem mezun hem okuyan adaylar sıralamaya dahildir.</p></details>
+  <div class="sg">
+    <div><label for="sirabolum">Bölümündeki sıran</label><input id="sirabolum" inputmode="numeric" placeholder="ör. 1250"></div>
+    <div><label for="siragenel">Genel sıran (tüm alanlar)</label><input id="siragenel" inputmode="numeric" placeholder="ör. 85000"></div>
+  </div>
+  <div id="siraSonuc" aria-live="polite"></div>
+</div></section>
 <section class="wrap" aria-label="Rekabet"><div id="rekabet"></div></section>
 
 <style>
@@ -161,6 +189,20 @@ ol#tl{margin:0;padding:0;list-style:none;max-height:52vh;overflow:auto}
 .lbt button{flex:1;min-height:44px;border-radius:8px;border:1.5px solid var(--bg);background:none;color:var(--bg);font-weight:700}
 .lbt button.p{background:var(--acc);border-color:var(--acc);color:#fff}
 .uyari{font-size:13px;color:var(--mut);margin:10px 2px 0}
+#kontrolkutu{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px}
+#kontrolkutu h2{font-size:20px;font-weight:800;margin-bottom:8px}
+#kontrolkutu h3{font-size:16px;font-weight:800;margin:14px 0 6px}
+#uyarilar{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#uyarilar li{font-size:14px;line-height:1.45;padding:8px 10px 8px 12px;border-radius:8px;border-left:4px solid var(--mut);background:color-mix(in srgb,var(--mut) 8%,transparent)}
+#uyarilar li.u-kritik{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+#uyarilar li.u-uyari{border-color:var(--mid);background:color-mix(in srgb,var(--mid) 12%,transparent)}
+#uyarilar li.u-iyi{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.ozel{display:grid;gap:6px}
+.ozel label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;font-weight:400;font-size:14px;margin:0;padding:6px 0;border-top:1px solid var(--line)}
+.ozel input{width:20px;min-height:20px;margin-top:2px}
+.ozel small{display:block;color:var(--mut)}
+.ozel label.tamam span{color:var(--mut)}
+
 .uyari p{margin:0 0 8px}
 </style>
   <aside id="liste" aria-label="Tercih listem">
@@ -175,12 +217,16 @@ ol#tl{margin:0;padding:0;list-style:none;max-height:52vh;overflow:auto}
         <button id="temizle" type="button">Temizle</button>
       </div>
     </div>
+    <div id="kontrolkutu" style="margin-top:14px" hidden>
+      <h2>Liste kontrolü</h2>
+      <ul id="uyarilar"></ul>
+      <div id="ozelkutu"></div>
+    </div>
     <div class="kutu sim" id="simkutu" style="margin-top:14px">
       <h2>Canlı simülasyon</h2>
       <p class="ust" id="simdurum">Simülasyon verisi yükleniyor…</p>
       <div id="simsonuc" aria-live="polite"></div>
-      <label for="siralama" style="color:inherit;margin-top:10px">AİS branş sıralaman (isteğe bağlı)</label>
-      <input id="siralama" inputmode="numeric" placeholder="ör. 12345" style="background:transparent;color:inherit;border-color:color-mix(in srgb,var(--bg) 40%,transparent)">
+      <p class="ust" id="simsira" style="margin-top:10px"></p>
       <div class="chk" style="margin-top:6px"><input type="checkbox" id="onay"><label for="onay" style="margin:0;color:inherit;font-weight:600">Puanım ve tercih listem isimsiz olarak simülasyonda kullanılsın</label></div>
       <div class="lbt"><button class="p" id="gonder" type="button">Listemi simülasyona gönder</button><button id="yenile" type="button">Yenile</button></div>
       <p class="ust" id="katilimbilgi" style="margin-top:10px"></p>
@@ -218,7 +264,7 @@ const FORM='https://docs.google.com/forms/d/e/1FAIpQLScevIEEOvcU5TxZbzAExgTNIU12
 const CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vSNoLmLvPJ3s-rq6Rn0D-f0RqZzLW0h96Dhxed-8GMg_MpnwxRoF7D6YF6M2Bc1N_pV2wCk9-JQatsj/pub?gid=1667969039&single=true&output=csv';
 const ANA_ADRES='https://batudoc.github.io/kpss-tercih-asistani/';
 let SIM=null,simHata=false,simZaman=null,gonderiliyor=false;
-let V=null,K={},st={duz:'Lisans',bolum:{},bolumKod:{},puan:'',il:'',ara:'',sira:'fark',sans:false,ozelyok:false,liste:[],katilim:'',siralama:'',gonderildi:{}},goster=SAYFA,goruntu=[],uygunKod=null;
+let V=null,K={},st={duz:'Lisans',bolum:{},bolumKod:{},puan:'',il:'',ara:'',sira:'fark',sans:false,ozelyok:false,liste:[],ozelOnay:{},katilim:'',siraB:{},siraG:{},gonderildi:{}},goster=SAYFA,goruntu=[],uygunKod=null;
 
 function oku(){try{return JSON.parse(localStorage.getItem(ANAHTAR)||'null')}catch(e){return null}}
 function yaz(){try{localStorage.setItem(ANAHTAR,JSON.stringify(st))}catch(e){}}
@@ -296,7 +342,11 @@ function kart(k,puan){
   const eg=D().egitim;
   const gec=k.h.map(x=>`<span title="${x[1]} kontenjan">${esc(x[0])}: ${x[3]==null?'boş kaldı':fmt(x[3])}</span>`).join('');
   const edm=ed==='ok'?'<span class="e ok">✓ Bölümün uyuyor</span>':ed==='no'?'<span class="e no">✗ Bölümün uymuyor</span>':ed==='bak'?'<span class="e" style="color:var(--mid)">Eğitim şartı özel koşulda, kontrol et</span>':'';
-  const egMetin=k.e.map(c=>`<li><b>${esc(c)}</b> ${esc(eg[c]?.[0]||'')}</li>`).join('');
+  const egMetin=k.e.map(c=>{
+    if(c===HERHANGI[k.lev])return `<li><b>${esc(c)}</b> ${esc(eg[c]?.[0]||'')} <span class="yer">Tüm ${esc(k.lev)} mezunlarına açık: genel sıralaman önemli.</span></li>`;
+    const ad=bolumAdlari(c),goster=ad.slice(0,12);
+    return `<li><b>${esc(c)}</b> ${esc(eg[c]?.[0]||'')}${ad.length?`<br><span class="yer">Kabul edilen bölümler: ${esc(goster.join(', '))}${ad.length>12?` ve ${ad.length-12} bölüm daha`:''}. AİS'te bu bölümleri işaretleyerek bu kadrodaki rakiplerine göre sıranı görebilirsin.</span>`:''}</li>`;
+  }).join('');
   const ozMetin=k.z.map(c=>`<li><b>${esc(c)}</b> ${esc(V.ozel[c]||'Kılavuza bakın')}</li>`).join('');
   return `<article class="kart">
     <div><div class="kod">ÖSYM kodu ${esc(k.o)}</div><h3>${esc(k.u)}</h3><div class="yer">${esc(k.k)} · ${esc(k.i)} / ${esc(k.ic)}${k.b?' · '+esc(k.b):''} · ${k.a} kişi alınacak</div></div>
@@ -316,6 +366,51 @@ const REK={
   'Ön Lisans':{bas24:1205899,bas26:1593198,kont:{'2024/2':498,'2025/1':689,'2025/2':1262,'2026/1':828,'2026/2':1030}},
   'Ortaöğretim':{bas24:1864867,bas26:2985438,kont:{'2024/2':107,'2025/1':391,'2025/2':689,'2026/1':278,'2026/2':568}}
 };
+const TERCIH_YAPAN={'2026/1':{'Lisans':104148,'Ön Lisans':70990,'Ortaöğretim':74159},'2025/2':{'Lisans':121561,'Ön Lisans':98829,'Ortaöğretim':112325}};
+const sayiOku=v=>{const n=parseInt(String(v||'').replace(/\D/g,''),10);return n>0?n:null};
+const nf=n=>n.toLocaleString('tr-TR');
+function kontenjanGruplari(){
+  const H=HERHANGI[st.duz],ks=D().kadrolar;
+  const genel=ks.filter(k=>k.e.includes(H));
+  const ozel=uygunKod&&uygunKod!=='?'?ks.filter(k=>!k.e.includes(H)&&k.e.some(c=>uygunKod.has(c))):null;
+  const top=a=>a.reduce((x,k)=>x+k.a,0);
+  return {genel,ozel,tGenel:top(genel),tOzel:ozel?top(ozel):null};
+}
+function siraCiz(){
+  $('ptur').textContent=DUZ_PUAN[st.duz];
+  const rb=sayiOku(st.siraB[st.duz]),rg=sayiOku(st.siraG[st.duz]),g=kontenjanGruplari(),out=[];
+  const ty=TERCIH_YAPAN['2026/1'][st.duz];
+  if(rb){
+    if(!g.ozel)out.push(['s-uyari',`Bölüm sıranı değerlendirebilmem için yukarıdan mezun olduğun bölümü seç.`]);
+    else if(!g.ozel.length)out.push(['',`Bu dönem yalnızca senin bölümüne (ya da benzer bölümlere) açık bir kadro yok; başvurabileceğin kadroların hepsi tüm ${st.duz} mezunlarına açık. Senin için genel sıralaman ve puanın belirleyici.`]);
+    else{
+      const once=rb-1;
+      const ana=`Bölümünde senden önde ${nf(once)} kişi var. Bu dönem bölümüne (ve onu kabul eden benzer bölümlere) özel ${nf(g.ozel.length)} kadroda toplam ${nf(g.tOzel)} kişilik kontenjan var.`;
+      if(once<g.tOzel)out.push(['s-iyi',`${ana} Önündeki kişi sayısı bu kontenjandan az: önündekilerin hepsi bu kadroları tercih etse bile kontenjan bitmez. Bu kadrolarda güçlü bir konumdasın. (Kabaca bir kıyas: bu kadroları başka bölümlerden de tercih edenler olabilir.)`]);
+      else out.push(['s-uyari',`${ana} Önünde kontenjandan fazla kişi var. Önündekilerin bir kısmı hâlâ öğrenci, bir kısmı tercih yapmayacak ya da başka kadroya yerleşecek; yine de bu kadrolarda rekabet seni zorlayabilir. Listene tüm bölümlere açık kadrolardan güvenli seçenekler de ekle.`]);
+    }
+  }
+  if(rg){
+    const once=rg-1;
+    const ana=`Tüm alanlarda senden önde ${nf(once)} kişi var. Bu dönem tüm ${st.duz} mezunlarına açık ${nf(g.genel.length)} kadroda toplam ${nf(g.tGenel)} kişilik kontenjan var.`;
+    if(once<g.tGenel)out.push(['s-iyi',`${ana} Önündeki kişi sayısı bu kontenjandan az: herkese açık kadrolarda güçlü bir konumdasın.`]);
+    else out.push(['',`${ana} Bu kadrolarda yerleşmen için önündekilerin çoğunun tercih yapmaması ya da başka yere yerleşmesi gerekir. Karşılaştırma için: 2026/1'de ${st.duz} düzeyinde ${nf(ty)} kişi tercih yaptı; sınava girenlerin yalnızca bir kısmı tercih yapıyor. Bu kadrolarda kartlardaki geçmiş tabanlar daha iyi bir yol gösterir.`]);
+  }
+  if(!rb&&!rg)out.push(['',g.ozel?`Bilgi için: bölümüne özel ${nf(g.ozel.length)} kadroda ${nf(g.tOzel)}, tüm ${st.duz} mezunlarına açık ${nf(g.genel.length)} kadroda ${nf(g.tGenel)} kişilik kontenjan var. Sıralamanı girersen bunlarla karşılaştırırım.`:`Tüm ${st.duz} mezunlarına açık ${nf(g.genel.length)} kadroda ${nf(g.tGenel)} kişilik kontenjan var. Bölümünü seçip sıralamanı girersen değerlendiririm.`]);
+  $('siraSonuc').innerHTML=out.map(([c,m])=>`<p class="${c}">${esc(m)}</p>`).join('');
+  $('simsira').textContent=rb?`Simülasyona bölüm sıran (${nf(rb)}) da gönderilir.`:'';
+}
+function bolumAdlari(c){
+  const v=D(),p=v.egitim[c];if(!p)return [];
+  const ad=Object.fromEntries(v.programlar);
+  return p[1].map(x=>{
+    if(ad[x])return ad[x];
+    const [a,d]=x.split(':');
+    const ornek=v.programlar.find(q=>q[0].startsWith(a+':'));
+    return ornek?ornek[1].split(' / ')[0]+(d==='*'?' (tüm dallar)':''):x;
+  });
+}
+
 function rekabetCiz(){
   const r=REK[st.duz],n=x=>x.toLocaleString('tr-TR');
   const art=r.bas24?Math.round((r.bas26/r.bas24-1)*1000)/10:null;
@@ -373,7 +468,7 @@ async function simGonder(){
   if(hata){kb.textContent=hata;return}
   if(kodlar.length<st.liste.length){kb.textContent=`Listende başka düzeyden kadrolar var; yalnızca ${st.duz} kadroların (${kodlar.length}) gönderilecek.`}
   if(!st.katilim)st.katilim=KPSSSim.katilimKoduUret();
-  const sir=String(st.siralama||'').replace(/\D/g,'');
+  const sir=String(st.siraB[st.duz]||'').replace(/\D/g,'');
   const fd=new FormData();fd.append(ALAN,KPSSSim.kayitYaz(st.duz,puan,kodlar,st.katilim,sir));
   gonderiliyor=true;$('gonder').textContent='Gönderiliyor…';
   try{await fetch(FORM,{method:'POST',mode:'no-cors',body:fd});st.gonderildi={...st.gonderildi,[st.duz]:Date.now()};kb.textContent=`Gönderildi. Katılım kodun: ${st.katilim} (bu cihazda saklanır; listeni değiştirip yeniden gönderirsen eski kaydın güncellenir).`}
@@ -388,6 +483,7 @@ function ciz(){
   simCiz();
   const puan=puanSay();
   uygunKod=uygunKodlar();
+  siraCiz();
   const bd=$('bolumdurum');
   if(uygunKod==='?'){bd.textContent='Bölümünü açılan listeden seç. Listede göremiyorsan farklı bir kelimeyle ara.';bd.className=''}
   else if(uygunKod){bd.textContent=`Bölüm kodun ${bolumKodu()} · yalnızca başvurabileceğin kadrolar gösteriliyor.`;bd.className='ok'}
@@ -402,12 +498,65 @@ function ciz(){
   yaz();
 }
 
+const DUZ_PUAN={'Lisans':'P3','Ön Lisans':'P93','Ortaöğretim':'P94'};
+function siraMetni(a){return a.length>6?a.slice(0,6).join(', ')+' …':a.join(', ')}
+// Listeyi inceler, önem sırasına göre uyarı döndürür. Saf hesap: yalnızca girdilere bakar.
+function listeAnaliz(L,puan){
+  const U=[];if(!L.length)return U;
+  const ayni=L.map((k,i)=>({k,i:i+1})).filter(x=>x.k.lev===st.duz);
+  const farkli=L.map((k,i)=>({k,i:i+1})).filter(x=>x.k.lev!==st.duz);
+  if(farkli.length){const dz=[...new Set(farkli.map(x=>x.k.lev))].join(', ');U.push(['kritik',`Listende ${dz} düzeyinden ${farkli.length} kadro var (${siraMetni(farkli.map(x=>x.i+'.'))} tercih). Bu kadrolar ${farkli.map(x=>DUZ_PUAN[x.k.lev]).filter((v,i,a)=>a.indexOf(v)===i).join('/')} puanıyla değerlendirilir; şans etiketleri ise şu an girdiğin ${DUZ_PUAN[st.duz]} puanına göre hesaplanıyor.`])}
+  if(uygunKod==='?')U.push(['uyari','Bölümünü listeden seçmedin; listedeki kadroların eğitim şartını kontrol edemiyorum.']);
+  else if(!uygunKod)U.push(['uyari','Bölümünü seçmedin; listedeki kadroların eğitim şartını kontrol edemiyorum. Yukarıdan bölümünü seç.']);
+  else{
+    const uymaz=ayni.filter(x=>egitimDurum(x.k)==='no'),bak=ayni.filter(x=>egitimDurum(x.k)==='bak');
+    if(uymaz.length)U.push(['kritik',`${uymaz.length} kadroda bölümün aranan nitelikler arasında yok (${siraMetni(uymaz.map(x=>x.i+'.'))} tercih). ÖSYM kılavuzuna göre sistem bu tercihleri onaylatmaz; listeden çıkar.`]);
+    if(bak.length)U.push(['uyari',`${siraMetni(bak.map(x=>x.i+'.'))} tercihinin eğitim şartı özel koşullarda tanımlı; aşağıdaki özel koşul listesinden kontrol et.`]);
+  }
+  if(puan==null)U.push(['uyari','Şans değerlendirmesi için KPSS puanını gir.']);
+  else{
+    const s=ayni.map(x=>({...x,s:sans(x.k,puan).c}));
+    const y=s.filter(x=>x.s==='y').length,o=s.filter(x=>x.s==='o').length,d=s.filter(x=>x.s==='d').length,n=s.filter(x=>x.s==='n').length;
+    if(ayni.length){
+      if(!y&&!o&&d)U.push(['kritik','Listendeki hiçbir kadroya geçmiş tabanlara göre puanın yetmiyor. Bu haliyle hiçbir yere yerleşemeyebilirsin: puanının yettiği kadrolar ekle.']);
+      else if(!y&&ayni.length>=3)U.push(['uyari','Listende yüksek şanslı kadro yok. Sonlara geçmiş tabanı puanının epey altında kalan birkaç güvenli seçenek eklemek, hiç yerleşememe riskini azaltır.']);
+      if(d&&d/ayni.length>=0.6&&ayni.length>=5)U.push(['uyari',`Listenin %${Math.round(d/ayni.length*100)}'i düşük şanslı kadrolardan oluşuyor.`]);
+      if(n)U.push(['bilgi',`${n} kadronun son dört dönemde geçmiş verisi yok (${siraMetni(s.filter(x=>x.s==='n').map(x=>x.i+'.'))} tercih); bunların şansını tahmin edemiyorum.`]);
+      const ilkY=s.findIndex(x=>x.s==='y');
+      if(ilkY>=0&&ilkY<s.length-1){const sonra=s.length-1-ilkY;U.push(['bilgi',`${s[ilkY].i}. tercihin yüksek şanslı. Ona yerleşirsen listede ondan sonra gelen ${sonra} tercih büyük ihtimalle hiç değerlendirilmez. Aşağıda ondan daha çok istediğin bir kadro varsa yukarı taşı; sıralama yalnızca ne kadar istediğine göre olmalı.`])}
+      const ilkZor=s.findIndex(x=>x.s==='o'||x.s==='d');
+      if(y&&ilkZor>=0&&ilkZor<ilkY)U.push(['iyi',`Listende ${y} yüksek, ${o} orta, ${d} düşük şanslı kadro var; iddialı tercihlerin üstte, güvenli seçeneklerin altta.`]);
+      else if(ayni.length)U.push(['bilgi',`Şans dağılımı: ${y} yüksek, ${o} orta, ${d} düşük${n?`, ${n} verisiz`:''}.`]);
+    }
+  }
+  if(L.length<30)U.push(['bilgi',`${30-L.length} tercih hakkın boş. Gidebileceğin ve şartlarını taşıdığın kadrolarla listeyi doldurmak yerleşme ihtimalini artırır.`]);
+  const oz=ozelKosullar(L),acik=oz.filter(x=>!st.ozelOnay[x.c]);
+  if(acik.length)U.push(['uyari',`Listendeki kadrolarda ${oz.length} farklı özel koşul var; ${acik.length} tanesini henüz “sağlıyorum” diye işaretlemedin. Şartını taşımadığın bir kadroya yerleşirsen atama yapılmaz.`]);
+  else if(oz.length)U.push(['iyi',`Listendeki ${oz.length} özel koşulun hepsini sağladığını işaretledin.`]);
+  return U;
+}
+function ozelKosullar(L){
+  const m=new Map();
+  L.forEach((k,i)=>k.z.forEach(c=>{if(!m.has(c))m.set(c,{c,t:V.ozel[c]||'Kılavuzda tanımlı özel koşul',sira:[]});m.get(c).sira.push(i+1)}));
+  return [...m.values()].sort((a,b)=>a.sira[0]-b.sira[0]||a.c.localeCompare(b.c));
+}
+function kontrolCiz(puan){
+  const L=st.liste.map(o=>K[o]).filter(Boolean);
+  const kutu=$('kontrolkutu');
+  if(!L.length){kutu.hidden=true;return}
+  kutu.hidden=false;
+  $('uyarilar').innerHTML=listeAnaliz(L,puan).map(([t,m])=>`<li class="u-${t}">${esc(m)}</li>`).join('');
+  const oz=ozelKosullar(L);
+  $('ozelkutu').innerHTML=oz.length?`<h3>Özel koşullar (${oz.length})</h3><p class="yer" style="margin:0 0 4px">Her birini gerçekten sağlıyorsan işaretle. “Bakınız” yazanların ayrıntısı ÖSYM kılavuzunun Genel Bilgiler dosyasında.</p><div class="ozel">${oz.map(x=>`<label class="${st.ozelOnay[x.c]?'tamam':''}"><input type="checkbox" data-oz="${esc(x.c)}" ${st.ozelOnay[x.c]?'checked':''}><span><b>${esc(x.c)}</b> ${esc(x.t)}<small>${siraMetni(x.sira.map(n=>n+'.'))} tercih</small></span></label>`).join('')}</div>`:'<h3>Özel koşullar</h3><p class="yer" style="margin:0">Listendeki kadroların hiçbirinde özel koşul yok.</p>';
+}
+
 function listeCiz(puan){
   const L=st.liste.map(o=>K[o]).filter(Boolean);
   $('lsay').textContent=`${L.length} / 30 tercih`+(L.length&&L.length<30?` · ${30-L.length} hakkın boş`:'');
   const c={y:0,o:0,d:0,n:0};L.forEach(k=>c[sans(k,puan).c]++);
   const renk={y:'var(--ok)',o:'var(--mid)',d:'var(--bad)',n:'var(--mut)'};
   $('dag').innerHTML=L.length?Object.keys(c).map(x=>c[x]?`<i style="width:${c[x]/L.length*100}%;background:${renk[x]}"></i>`:'').join(''):'';
+  kontrolCiz(puan);
   $('tl').innerHTML=L.length?L.map((k,i)=>{const s=sans(k,puan);return `<li><span class="n">${i+1}.</span><span>${esc(k.o)} · ${esc(k.u)}<small>${esc(k.k)} · ${esc(k.i)} · <span style="color:${renk[s.c]}">${s.t}</span>${k.son?' · '+esc(k.son.d)+' taban '+f5(k.son.alt):''}</small></span><span class="bt"><button type="button" data-m="-1" data-i="${i}" aria-label="Yukarı taşı">↑</button><button type="button" data-m="1" data-i="${i}" aria-label="Aşağı taşı">↓</button><button type="button" data-x="${i}" aria-label="Listeden çıkar">×</button></span></li>`}).join(''):'<li style="display:block;opacity:.85">Kadroların yanındaki “Listeye ekle” ile tercihlerini buraya topla. Gerçekten gitmek istediğin sırayla diz: ÖSYM puan sırasına göre yerleştirdiği için taktik sıralama işe yaramaz. 30 hakkının hepsini kullanmak yerleşme ihtimalini artırır.</li>';
 }
 
@@ -416,6 +565,7 @@ function duzeyHazirla(){
   $('bolum').value=st.bolum[st.duz]||'';
   $('bolumtemizle').hidden=!$('bolum').value;
   cbKapat();
+  $('sirabolum').value=st.siraB[st.duz]||'';$('siragenel').value=st.siraG[st.duz]||'';
   const iller=[...new Set(D().kadrolar.map(k=>k.i))].sort((a,b)=>a.localeCompare(b,'tr'));
   $('il').innerHTML='<option value="">Tüm iller</option>'+iller.map(i=>`<option>${esc(i)}</option>`).join('');
   if(!iller.includes(st.il))st.il='';
@@ -482,16 +632,19 @@ $('tl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
   if(b.dataset.x!=null)L.splice(+b.dataset.x,1);else{const i=+b.dataset.i,j=i+ +b.dataset.m;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]]}ciz()});
 $('temizle').addEventListener('click',()=>{st.liste=[];ciz()});
 $('gonder').addEventListener('click',simGonder);
+$('sirabolum').addEventListener('input',e=>{st.siraB={...st.siraB,[st.duz]:e.target.value};siraCiz();yaz()});
+$('siragenel').addEventListener('input',e=>{st.siraG={...st.siraG,[st.duz]:e.target.value};siraCiz();yaz()});
+$('ozelkutu').addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.oz;if(!c)return;st.ozelOnay={...st.ozelOnay,[c]:e.target.checked};ciz()});
 $('yenile').addEventListener('click',()=>{$('simdurum').textContent='Yenileniyor…';simYukle()});
-$('siralama').addEventListener('input',e=>{st.siralama=e.target.value;yaz()});
+
 $('kopya').addEventListener('click',async e=>{const puan=puanSay();const t=st.liste.map((o,i)=>{const k=K[o];return `${i+1}. ${k.o} – ${k.u} – ${k.k} – ${k.i}/${k.ic} (${k.son?'son atama '+k.son.d+', taban '+f5(k.son.alt):'geçmiş veri yok'}; ${sans(k,puan).t})`}).join('\n');
   try{await navigator.clipboard.writeText(t||'Liste boş');e.target.textContent='Kopyalandı ✓'}catch(x){e.target.textContent='Kopyalanamadı'}setTimeout(()=>e.target.textContent='Listeyi kopyala',1800)});
 
 addEventListener('claude:export',e=>e.detail.setRows('#kartlar',goruntu.map(k=>({'ÖSYM kodu':k.o,'Kadro':k.u,'Kurum':k.k,'İl':k.i,'İlçe':k.ic,'Kontenjan':String(k.a),'Son atama dönemi':k.son?k.son.d:'—','Son taban':k.son?fmt(k.son.alt):'—','Şans':sans(k,puanSay()).t,'Nitelik kodları':[...k.e,...k.z].join(', '),'Listede':st.liste.includes(k.o)?'Evet':'Hayır'}))));
 
 function baslat(d){
-  const s=d&&d.st||oku();if(s)st={...st,...s,bolum:{...(s.bolum||{})},bolumKod:{...(s.bolumKod||{})}};
-  $('puan').value=st.puan;$('siralama').value=st.siralama||'';if(st.katilim)$('katilimbilgi').textContent='Katılım kodun: '+st.katilim;$('ara').value=st.ara;$('sira').value=st.sira;$('sans').checked=st.sans;$('ozelyok').checked=st.ozelyok;
+  const s=d&&d.st||oku();if(s)st={...st,...s,bolum:{...(s.bolum||{})},bolumKod:{...(s.bolumKod||{})},ozelOnay:{...(s.ozelOnay||{})},siraB:{...(s.siraB||{})},siraG:{...(s.siraG||{})}};
+  $('puan').value=st.puan;if(st.katilim)$('katilimbilgi').textContent='Katılım kodun: '+st.katilim;$('ara').value=st.ara;$('sira').value=st.sira;$('sans').checked=st.sans;$('ozelyok').checked=st.ozelyok;
   fetch('veri.json').then(r=>r.json()).then(j=>{
     V=j;
     for(const [lev,v] of Object.entries(j.duzeyler)){v.kadrolar=v.kadrolar.map(k=>hazirla(k,lev));v.kadrolar.forEach(k=>K[k.o]=k)}
