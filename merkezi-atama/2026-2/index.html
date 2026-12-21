@@ -6,18 +6,26 @@
 <title>KPSS-2026/2 merkezi atama · KPSS tercih asistanı</title>
 <meta name="claude:search" content="KPSS-2026/2 merkezi yerleştirme için tercih asistanı. Aday öğrenim düzeyini, mezun olduğu bölümü ve puanını girer; nitelik kodlarına göre başvurabileceği kadroları, her kadroya geçmişte en son hangi dönemde ve kaç puanla atama yapıldığını ve şans etiketini görür, ÖSYM kodlarıyla 30 tercihlik listesini kurar. Harita lejantı gibi açık renkli, sade bir arama ve liste aracı; tercih robotu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#123545);--ink:light-dark(#13242e,#e6f0f2);--mut:light-dark(#4d5f68,#9fb3bb);--line:light-dark(#d8dccb,#24414f);--card:light-dark(#ffffff,#112833);--acc:#d6127e;--brn:light-dark(#a8551b,#e39a62);--ok:light-dark(#0f6b3a,#6fd39b);--mid:light-dark(#8a5a00,#f2c46b);--bad:light-dark(#a3122a,#ff8a99)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0e1624);--sea:light-dark(#e6ecf4,#16233a);--ink:light-dark(#152238,#e6ebf2);--mut:light-dark(#5a6678,#9ba8ba);--line:light-dark(#dce2ea,#26354c);--card:light-dark(#ffffff,#121d2f);--acc:light-dark(#1d3a66,#3d66a8);--brn:light-dark(#8c6a2b,#d2ae68);--ok:light-dark(#1f6b45,#74c99a);--mid:light-dark(#8a5a00,#e8c172);--bad:light-dark(#9b1c2c,#f08c98)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.1;margin:0}
 button,input,select{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* modern görünüm: klasik lacivert-altın palet */
+h1,h2,h3{letter-spacing:-.015em}
+.kart,.panel,.kutu,#sirapanel,#kontrolkutu,.duyuru,.sss details,.oge,.rekabet,.nitnot{box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.06)}
+button,a.git,.basla,.ekle,.btn{transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s}
+a.git:hover,.basla:hover,#onaybtn:hover,.btn.ana:hover{filter:none;box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 35%,transparent)}
+::selection{background:color-mix(in srgb,var(--brn) 30%,transparent)}
 </style>
 </head>
 <body>
@@ -162,7 +170,7 @@ details ul{margin:4px 0 0;padding-left:20px}
   </section>
 
 <style>
-#liste .kutu{background:var(--ink);color:var(--bg);border-radius:12px;padding:16px;--ok:light-dark(#6fd39b,#0f6b3a);--mid:light-dark(#f2c46b,#8a5a00);--bad:light-dark(#ff8a99,#a3122a);--mut:light-dark(#9fb3bb,#4d5f68)}
+#liste .kutu{background:var(--ink);color:var(--bg);border-radius:12px;padding:16px;--ok:light-dark(#74c99a,#1f6b45);--mid:light-dark(#e8c172,#8a5a00);--bad:light-dark(#f08c98,#9b1c2c);--mut:light-dark(#9ba8ba,#5a6678)}
 #liste h2{font-size:22px;font-weight:800}
 #liste .ust{font-size:14px;opacity:.8;margin:2px 0 10px}
 .dag{display:flex;height:10px;border-radius:5px;overflow:hidden;background:color-mix(in srgb,var(--bg) 25%,transparent);margin-bottom:6px}
@@ -247,7 +255,7 @@ footer a{color:inherit}
 
 <style>
 #onaydlg{max-width:560px;width:calc(100% - 32px);border:2px solid var(--brn);border-radius:14px;padding:22px;background:var(--card);color:var(--ink)}
-#onaydlg::backdrop{background:rgba(10,20,26,.55)}
+#onaydlg::backdrop{background:rgba(15,23,42,.55)}
 #onaydlg h2{font-size:22px;font-weight:800;margin-bottom:8px}
 #onaydlg ul{margin:8px 0 14px;padding-left:20px;font-size:15px;line-height:1.5}
 #onaydlg a{color:var(--brn)}
