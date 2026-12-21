@@ -163,10 +163,14 @@ details ul{margin:4px 0 0;padding-left:20px}
 .ekle[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .ekle:disabled{opacity:.45;cursor:not-allowed}
 #daha{width:100%;min-height:44px;border:1.5px dashed var(--line);background:none;border-radius:8px;font-weight:700}
+.nitnot{margin:0 0 14px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--acc);border-left-width:5px;background:color-mix(in srgb,var(--acc) 7%,transparent);font-size:15px;line-height:1.5}
+.nitnot b{display:block;margin-bottom:2px}
+.kartnot{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--bad)}
 .bos{padding:30px 16px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:10px}
 </style>
 <main class="wrap">
   <section id="sonuc" aria-live="polite">
+    <div class="nitnot" role="note"><b>Aranan nitelikleri mutlaka kendin kontrol et.</b> Sitedeki uygunluk ve şans bilgisi yardımcı olmak içindir. Tercih yapmadan önce her kadronun eğitim şartını, özel koşullarını ve açıklamalarını ÖSYM'nin KPSS-2026/2 tercih kılavuzundan tek tek oku; şartları sağlamadığın bir kadroya yerleşirsen ataman yapılmaz veya iptal edilir. Tercihlerini buna göre yap.</div>
     <p class="bilgi" id="say"></p>
     <div id="kartlar"><div class="bos">Veriler yükleniyor…</div></div>
     <button id="daha" hidden>Daha fazla göster</button>
@@ -264,6 +268,7 @@ footer a{color:inherit}
     <li>Bu site <b>resmi değildir</b>, ÖSYM ile bağlantısı yoktur.</li>
     <li>Şanslar ve tahminler geçmiş verilere dayanır, <b>yerleşme garantisi vermez</b>.</li>
     <li>Tercih kararı ve kadro şartlarının kontrolü <b>sana aittir</b>; doğru bilgi her zaman ÖSYM kılavuzu ve ais.osym.gov.tr'dir.</li>
+    <li>Her kadronun <b>aranan niteliklerini kılavuzdan kendin oku</b> ve tercihini ona göre yap.</li>
     <li>Site ad, kimlik numarası veya şifre istemez.</li>
   </ul>
   <p style="margin:0 0 12px;padding:10px 12px;border-radius:8px;border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent);font-size:15px;font-weight:700">Sitenin hazırlayıcısı, sitedeki bilgilerin ve tahminlerin kullanılmasından, tercih ve yerleştirme sonuçlarından doğabilecek hiçbir sonuç için hiçbir sorumluluk kabul etmez.</p>
@@ -384,7 +389,7 @@ function kart(k,puan){
     ${gec?`<div class="gec">${gec}</div>`:''}
     ${simSatir(k)}
     <div class="uy">${edm}${k.z.length?`<span>${k.z.length} özel koşul</span>`:'<span>Özel koşul yok</span>'}</div>
-    <details><summary>Aranan nitelikler</summary><ul>${egMetin}${ozMetin}</ul></details>
+    <details><summary>Aranan nitelikler</summary><ul>${egMetin}${ozMetin}</ul><p class="kartnot">Bu bilgileri ÖSYM kılavuzundaki asıl metinle karşılaştır; şartları sağladığından emin olmadan tercih etme.</p></details>
     <div class="alt"><span class="yer">${esc(k.s)}</span><button class="ekle" type="button" data-id="${esc(k.o)}" aria-pressed="${ek}">${ek?'Listede ✓':'Listeye ekle'}</button></div>
   </article>`;
 }
