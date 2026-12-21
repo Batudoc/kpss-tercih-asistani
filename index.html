@@ -266,16 +266,16 @@ footer a{color:inherit}
     <li>Tercih kararı ve kadro şartlarının kontrolü <b>sana aittir</b>; doğru bilgi her zaman ÖSYM kılavuzu ve ais.osym.gov.tr'dir.</li>
     <li>Site ad, kimlik numarası veya şifre istemez.</li>
   </ul>
+  <p style="margin:0 0 12px;padding:10px 12px;border-radius:8px;border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent);font-size:15px;font-weight:700">Sitenin hazırlayıcısı, sitedeki bilgilerin ve tahminlerin kullanılmasından, tercih ve yerleştirme sonuçlarından doğabilecek hiçbir sonuç için hiçbir sorumluluk kabul etmez.</p>
   <p style="margin:0 0 14px;font-size:14px">Ayrıntılar: <a href="bilgilendirme.html">Kullanım koşulları ve gizlilik</a></p>
-  <button id="onaybtn" type="button" autofocus>Okudum, kabul ediyorum</button>
+  <button id="onaybtn" type="button" autofocus>Okudum, anladım ve kabul ediyorum</button>
 </dialog>
 <script>
 {
-  const K_ONAY='kpss-onay-v1',d=document.getElementById('onaydlg');
-  let onayli=false;try{onayli=localStorage.getItem(K_ONAY)==='1'}catch(e){}
-  if(!onayli&&d&&typeof d.showModal==='function'){d.showModal()}
+  const d=document.getElementById('onaydlg');
+  if(d&&typeof d.showModal==='function'){d.showModal()}
   d&&d.addEventListener('cancel',e=>e.preventDefault());
-  document.getElementById('onaybtn').addEventListener('click',()=>{try{localStorage.setItem(K_ONAY,'1')}catch(e){}d.close()});
+  document.getElementById('onaybtn').addEventListener('click',()=>d.close());
 }
 </script>
 <script src="sim.js"></script>
