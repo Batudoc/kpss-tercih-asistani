@@ -9,7 +9,42 @@
       "bitis": "2026-12-24T23:59:00+03:00",
       "kadro": 1822,
       "kontenjan": 3778,
-      "aciklama": "Lisans, ön lisans ve ortaöğretim · bölüm uygunluğu, son atama puanları, sıralama değerlendirmesi, liste kontrolü."
+      "aciklama": "Lisans, ön lisans ve ortaöğretim · bölüm uygunluğu, son atama puanları, sıralama değerlendirmesi, liste kontrolü.",
+      "rekabet": {
+        "Lisans": {
+          "bas24": 1470487,
+          "bas26": 1708329,
+          "kont": {
+            "2024/2": 1010,
+            "2025/1": 1593,
+            "2025/2": 1781,
+            "2026/1": 977,
+            "2026/2": 2180
+          }
+        },
+        "Ön Lisans": {
+          "bas24": 1205899,
+          "bas26": 1593198,
+          "kont": {
+            "2024/2": 498,
+            "2025/1": 689,
+            "2025/2": 1262,
+            "2026/1": 828,
+            "2026/2": 1030
+          }
+        },
+        "Ortaöğretim": {
+          "bas24": 1864867,
+          "bas26": 2985438,
+          "kont": {
+            "2024/2": 107,
+            "2025/1": 391,
+            "2025/2": 689,
+            "2026/1": 278,
+            "2026/2": 568
+          }
+        }
+      }
     }
   ],
   "diger": [],
