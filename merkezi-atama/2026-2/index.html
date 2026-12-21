@@ -167,12 +167,22 @@ details ul{margin:4px 0 0;padding-left:20px}
 #daha{width:100%;min-height:44px;border:1.5px dashed var(--line);background:none;border-radius:8px;font-weight:700}
 .nitnot{margin:0 0 14px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--acc);border-left-width:5px;background:color-mix(in srgb,var(--acc) 7%,transparent);font-size:15px;line-height:1.5}
 .nitnot b{display:block;margin-bottom:2px}
+.filtrenot{margin-top:10px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--acc) 30%,transparent);font-size:14px}
+.filtrenot ul{margin:4px 0 6px;padding-left:20px}
+.filtrenot li{margin-bottom:4px}
+.filtrenot li b{display:inline;margin:0}
 .kartnot{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--bad)}
 .bos{padding:30px 16px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:10px}
 </style>
 <main class="wrap">
   <section id="sonuc" aria-live="polite">
-    <div class="nitnot" role="note"><b>Aranan nitelikleri mutlaka kendin kontrol et.</b> Sitedeki uygunluk ve şans bilgisi yardımcı olmak içindir. Tercih yapmadan önce her kadronun eğitim şartını, özel koşullarını ve açıklamalarını ÖSYM'nin KPSS-2026/2 tercih kılavuzundan tek tek oku; şartları sağlamadığın bir kadroya yerleşirsen ataman yapılmaz veya iptal edilir. Tercihlerini buna göre yap.</div>
+    <div class="nitnot" role="note"><b>Aranan nitelikleri mutlaka kendin kontrol et.</b> Sitedeki uygunluk ve şans bilgisi yardımcı olmak içindir. Tercih yapmadan önce her kadronun eğitim şartını, özel koşullarını ve açıklamalarını ÖSYM'nin KPSS-2026/2 tercih kılavuzundan tek tek oku; şartları sağlamadığın bir kadroya yerleşirsen ataman yapılmaz veya iptal edilir. Tercihlerini buna göre yap.
+      <div class="filtrenot"><b>Filtreler nasıl kullanılır?</b>
+        <ul>
+          <li><b>Sadece şansım olanlar:</b> Puanını girdiysen, en son atamadaki en küçük puanı senin puanından yüksek olan kadroları gizler. Daha önce hiç atama yapılmamış kadrolar kıyaslanamadığı için listede kalır. Puan girmezsen bu filtre çalışmaz. Gizlenen kadrolar da tercih edilebilir; bu dönem taban farklı oluşabilir.</li>
+          <li><b>Özel koşulsuz olanlar:</b> Yalnızca eğitim şartı aranan, ek özel koşulu (yaş, cinsiyet, sertifika, sürücü belgesi vb.) olmayan kadroları gösterir. Özel koşulları sağlıyorsan bu filtreyi kapat; o kadrolar da senin için uygun olabilir.</li>
+        </ul>
+        Filtreler yalnızca listeyi daraltır; kalan her kadronun niteliklerini yine kılavuzdan kontrol et.</div></div>
     <p class="bilgi" id="say"></p>
     <div id="kartlar"><div class="bos">Veriler yükleniyor…</div></div>
     <button id="daha" hidden>Daha fazla göster</button>
