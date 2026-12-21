@@ -227,7 +227,7 @@ ol#tl{margin:0;padding:0;list-style:none;max-height:52vh;overflow:auto}
       <p class="ust" id="simdurum">Simülasyon verisi yükleniyor…</p>
       <div id="simsonuc" aria-live="polite"></div>
       <p class="ust" id="simsira" style="margin-top:10px"></p>
-      <div class="chk" style="margin-top:6px"><input type="checkbox" id="onay"><label for="onay" style="margin:0;color:inherit;font-weight:600">Puanım ve tercih listem isimsiz olarak simülasyonda kullanılsın</label></div>
+      <div class="chk" style="margin-top:6px"><input type="checkbox" id="onay"><label for="onay" style="margin:0;color:inherit;font-weight:600">Puanım ve tercih listem isimsiz olarak simülasyonda kullanılsın (<a style="color:inherit" href="bilgilendirme.html#veri">ayrıntılar</a>)</label></div>
       <div class="lbt"><button class="p" id="gonder" type="button">Listemi simülasyona gönder</button><button id="yenile" type="button">Yenile</button></div>
       <p class="ust" id="katilimbilgi" style="margin-top:10px"></p>
     </div>
@@ -245,10 +245,39 @@ footer .wrap{padding-block:16px}
 footer a{color:inherit}
 </style>
 <footer><div class="wrap">
-  Kaynak: ÖSYM KPSS-2026/2 tercih kılavuzu ve tabloları; başvuru sayıları ÖSYM'nin açıkladığı rakamlardır (basında yer aldığı biçimiyle); KPSS-2024/2, 2025/1, 2025/2 ve 2026/1 yerleştirme sonuçlarına ilişkin en küçük ve en büyük puanlar. Bu araç ÖSYM ile bağlantılı değildir ve yerleştirme garantisi vermez.
+  Kaynak: ÖSYM KPSS-2026/2 tercih kılavuzu ve tabloları; başvuru sayıları ÖSYM'nin açıkladığı rakamlardır (basında yer aldığı biçimiyle); KPSS-2024/2, 2025/1, 2025/2 ve 2026/1 yerleştirme sonuçlarına ilişkin en küçük ve en büyük puanlar. Bu araç ÖSYM ile bağlantılı değildir ve yerleştirme garantisi vermez. <a href="bilgilendirme.html">Kullanım koşulları ve gizlilik</a> ·
   <a href="https://www.osym.gov.tr">osym.gov.tr</a>
 </div></footer>
 
+
+<style>
+#onaydlg{max-width:560px;width:calc(100% - 32px);border:2px solid var(--brn);border-radius:14px;padding:22px;background:var(--card);color:var(--ink)}
+#onaydlg::backdrop{background:rgba(10,20,26,.55)}
+#onaydlg h2{font-size:22px;font-weight:800;margin-bottom:8px}
+#onaydlg ul{margin:8px 0 14px;padding-left:20px;font-size:15px;line-height:1.5}
+#onaydlg a{color:var(--brn)}
+#onaybtn{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:800;font-size:16px}
+</style>
+<dialog id="onaydlg" aria-labelledby="onaybaslik">
+  <h2 id="onaybaslik">Başlamadan önce</h2>
+  <ul>
+    <li>Bu site <b>resmi değildir</b>, ÖSYM ile bağlantısı yoktur.</li>
+    <li>Şanslar ve tahminler geçmiş verilere dayanır, <b>yerleşme garantisi vermez</b>.</li>
+    <li>Tercih kararı ve kadro şartlarının kontrolü <b>sana aittir</b>; doğru bilgi her zaman ÖSYM kılavuzu ve ais.osym.gov.tr'dir.</li>
+    <li>Site ad, kimlik numarası veya şifre istemez.</li>
+  </ul>
+  <p style="margin:0 0 14px;font-size:14px">Ayrıntılar: <a href="bilgilendirme.html">Kullanım koşulları ve gizlilik</a></p>
+  <button id="onaybtn" type="button" autofocus>Okudum, kabul ediyorum</button>
+</dialog>
+<script>
+{
+  const K_ONAY='kpss-onay-v1',d=document.getElementById('onaydlg');
+  let onayli=false;try{onayli=localStorage.getItem(K_ONAY)==='1'}catch(e){}
+  if(!onayli&&d&&typeof d.showModal==='function'){d.showModal()}
+  d&&d.addEventListener('cancel',e=>e.preventDefault());
+  document.getElementById('onaybtn').addEventListener('click',()=>{try{localStorage.setItem(K_ONAY,'1')}catch(e){}d.close()});
+}
+</script>
 <script src="sim.js"></script>
 <script>
 {
