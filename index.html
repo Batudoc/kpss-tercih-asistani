@@ -4,83 +4,214 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KPSS tercih asistanı</title>
+<meta name="description" content="KPSS merkezi atama tercihleri için ücretsiz, resmî olmayan yardımcı: bölümüne uygun kadrolar, son atama puanları, takvim ve sık sorulan sorular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#123545);--ink:light-dark(#13242e,#e6f0f2);--mut:light-dark(#4d5f68,#9fb3bb);--line:light-dark(#d8dccb,#24414f);--card:light-dark(#ffffff,#112833);--acc:#d6127e;--brn:light-dark(#a8551b,#e39a62);--ok:light-dark(#0f6b3a,#6fd39b);--bad:light-dark(#a3122a,#ff8a99)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#123545);--sea2:light-dark(#a9d8e6,#0f2d3b);--ink:light-dark(#13242e,#e6f0f2);--mut:light-dark(#4d5f68,#9fb3bb);--line:light-dark(#d8dccb,#24414f);--card:light-dark(#ffffff,#112833);--acc:#d6127e;--brn:light-dark(#a8551b,#e39a62);--ok:light-dark(#0f6b3a,#6fd39b);--bad:light-dark(#a3122a,#ff8a99)}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.15;margin:0}
 a{color:var(--brn)}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-header{background:var(--sea);border-bottom:2px solid var(--brn)}
-header .wrap{padding-block:34px 28px}
-header h1{font-size:clamp(32px,6vw,52px);font-weight:800;letter-spacing:-.01em}
-header p{margin:8px 0 0;color:var(--mut);max-width:60ch;font-size:17px}
-main{padding-block:28px 40px}
-.bolum{margin-bottom:34px}
-.bolum>h2{font-size:24px;font-weight:800;margin-bottom:4px}
-.bolum>p.ac{margin:0 0 14px;color:var(--mut);max-width:70ch}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* üst bant ve gezinme */
+.bant{background:var(--acc);color:#fff;font-weight:700;font-size:15px}
+.bant .wrap{padding-block:8px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.bant a{color:#fff}
+.onizleme{background:#13242e;color:#fff;font-weight:700;font-size:14px;text-align:center;padding:6px}
+nav.ust{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1.5px solid var(--line)}
+nav.ust .wrap{display:flex;gap:6px 18px;align-items:center;min-height:52px;overflow-x:auto;scrollbar-width:none}
+nav.ust .wrap::-webkit-scrollbar{display:none}
+nav.ust b,nav.ust a{flex:none}
+nav.ust b{font-weight:800;white-space:nowrap;margin-right:6px}
+@media (max-width:640px){nav.ust b{display:none}}
+nav.ust a{white-space:nowrap;font-weight:600;color:var(--ink);text-decoration:none;padding:12px 2px;border-bottom:3px solid transparent}
+nav.ust a:hover{border-bottom-color:var(--acc)}
+
+/* giriş: hızlı başlangıç + takvim */
+.giris{background:var(--sea);border-bottom:2px solid var(--brn)}
+.giris .wrap{padding-block:30px 34px;display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+@media (max-width:860px){.giris .wrap{grid-template-columns:1fr}}
+.giris h1{font-size:clamp(30px,5.4vw,48px);font-weight:800;letter-spacing:-.01em}
+.giris .alt{margin:8px 0 18px;color:var(--mut);max-width:56ch;font-size:17px}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.panel h2{font-size:20px;font-weight:800;margin-bottom:12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.seg button{border:0;background:none;min-height:44px;font-weight:700;font-size:15px;padding:4px 6px}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+label.e{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.alan{margin-bottom:12px}
+input[type=text],input[type=number],select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){.iki{grid-template-columns:1fr}}
+.cb{position:relative}
+.cb ul{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:6;margin:0;padding:4px;list-style:none;background:var(--card);border:1.5px solid var(--brn);border-radius:10px;max-height:280px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.cb li{padding:9px 10px;border-radius:7px;cursor:pointer;font-size:15px}
+.cb li[aria-selected=true],.cb li:hover{background:var(--sea)}
+.cb li.yok{color:var(--mut);cursor:default;background:none}
+.ipucu{font-size:13px;color:var(--mut);margin-top:4px}
+.basla{width:100%;min-height:50px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;margin-top:4px}
+.basla:disabled{opacity:.55;cursor:not-allowed}
+.hata{color:var(--bad);font-weight:700;font-size:14px;margin-top:8px;min-height:1em}
+
+.sayac{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 14px}
+.sayac div{background:var(--sea);border-radius:10px;padding:10px 4px;text-align:center}
+.sayac b{display:block;font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.sayac span{font-size:12px;color:var(--mut);font-weight:700}
+.sayacbaslik{font-weight:700;margin:0 0 8px}
+.takvim{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:6px}
+.takvim li{position:relative;padding:0 0 12px 16px;font-size:15px}
+.takvim li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--brn)}
+.takvim li.gecti::before{background:var(--brn)}
+.takvim li.siradaki::before{background:var(--acc);border-color:var(--acc)}
+.takvim time,.takvim .t{display:block;font-weight:800;font-size:14px}
+.takvim li.gecti{color:var(--mut)}
+
+main section{padding-block:30px 6px}
+main h2.b{font-size:26px;font-weight:800;margin-bottom:4px}
+p.ac{margin:0 0 16px;color:var(--mut);max-width:70ch}
 .izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.kart{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.kart{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:9px}
 .kart.aktif{border:2px solid var(--brn);box-shadow:0 2px 0 var(--brn)}
 .kart h3{font-size:22px;font-weight:800}
-.durum{display:inline-block;align-self:flex-start;font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
-.durum.kapali{background:color-mix(in srgb,var(--mut) 16%,transparent);color:var(--mut)}
 .kart p{margin:0;color:var(--mut);font-size:15px}
-.sayi{font-weight:700;color:var(--ink)!important}
-.git{margin-top:auto;display:block;text-align:center;min-height:48px;line-height:48px;border-radius:10px;background:var(--acc);color:#fff;font-weight:800;text-decoration:none}
-.git:hover{filter:brightness(1.08)}
-.kart.bos{border-style:dashed;background:none}
+.kart .sayi{color:var(--ink);font-weight:700}
+.durum{align-self:flex-start;font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.durum.kapali{background:color-mix(in srgb,var(--mut) 16%,transparent);color:var(--mut)}
+.durum.yakin{background:color-mix(in srgb,var(--brn) 16%,transparent);color:var(--brn)}
+.git{margin-top:auto;display:block;text-align:center;min-height:46px;line-height:46px;border-radius:10px;background:var(--acc);color:#fff;font-weight:800;text-decoration:none}
+.kart:not(.aktif) .git{background:none;color:var(--brn);border:1.5px solid var(--brn)}
+.kart.bos{border-style:dashed;background:none;align-self:start}
 .kart.bos h3{font-size:18px;color:var(--mut)}
-.uyari{padding:12px 14px;border-radius:10px;border-left:5px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);font-size:15px;max-width:80ch}
-footer{border-top:1.5px solid var(--line);padding-block:18px 30px;font-size:14px;color:var(--mut)}
+h3.grup{font-size:18px;font-weight:800;margin:22px 0 10px}
+
+.duyurular{display:grid;gap:10px}
+.duyuru{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--brn);border-radius:10px;padding:12px 16px}
+.duyuru time{font-size:13px;font-weight:700;color:var(--mut)}
+.duyuru h3{font-size:18px;font-weight:800;margin:2px 0 4px}
+.duyuru p{margin:0;font-size:15px}
+.duyuru.yeni{border-left-color:var(--acc)}
+.duyuru .etk{font-size:12px;font-weight:800;color:#fff;background:var(--acc);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+
+.sss details{background:var(--card);border:1.5px solid var(--line);border-radius:10px;margin-bottom:8px}
+.sss summary{cursor:pointer;font-weight:700;padding:13px 44px 13px 16px;list-style:none;min-height:44px;position:relative}
+.sss summary::-webkit-details-marker{display:none}
+.sss summary::after{content:"+";position:absolute;right:16px;top:9px;font-size:24px;font-weight:800;color:var(--brn)}
+.sss details[open] summary::after{content:"−"}
+.sss details[open] summary{border-bottom:1.5px solid var(--line)}
+.sss .cevap{padding:12px 16px;font-size:15px}
+.sss .cevap p{margin:0 0 8px}.sss .cevap p:last-child{margin:0}
+
+.uyari{margin:30px 0 8px;padding:14px 16px;border-radius:10px;border-left:5px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);font-size:15px}
+footer{border-top:1.5px solid var(--line);margin-top:24px;padding-block:18px 34px;font-size:14px;color:var(--mut)}
 footer p{margin:0 0 6px}
+
 #onaydlg{max-width:560px;width:calc(100% - 32px);border:2px solid var(--brn);border-radius:14px;padding:22px;background:var(--card);color:var(--ink)}
 #onaydlg::backdrop{background:rgba(10,20,26,.55)}
 #onaydlg h2{font-size:22px;font-weight:800;margin-bottom:8px}
 #onaydlg ul{margin:8px 0 14px;padding-left:20px;font-size:15px;line-height:1.5}
-#onaybtn{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#onaybtn{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:800;font-size:16px}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <h1>KPSS tercih asistanı</h1>
-  <p>Kamu atamalarında tercih yapacaklar için ücretsiz, resmî olmayan bir yardımcı. Başvurmak istediğin atama türünü ve dönemi seç.</p>
-</div></header>
+<div id="onizleme" class="onizleme" hidden>Önizleme: yönetim sayfasındaki taslak gösteriliyor. Ziyaretçiler bu hâli görmez.</div>
+<div class="bant" id="bant" hidden><div class="wrap"><span id="banttext"></span> <a href="https://ais.osym.gov.tr">ais.osym.gov.tr</a></div></div>
+<nav class="ust" aria-label="Sayfa içi"><div class="wrap">
+  <b>KPSS tercih asistanı</b>
+  <a href="#basla">Hızlı başlangıç</a>
+  <a href="#donemler">Dönemler</a>
+  <a href="#takvim">Takvim</a>
+  <a href="#duyurular">Duyurular</a>
+  <a href="#sss">Sık sorulanlar</a>
+  <a href="bilgilendirme.html">Kullanım koşulları</a>
+</div></nav>
+
+<div class="giris"><div class="wrap">
+  <div id="basla">
+    <h1>Tercihini bilerek yap.</h1>
+    <p class="alt">Öğrenim düzeyini, bölümünü ve puanını gir; başvurabileceğin kadroları, her birine en son kaç puanla atama yapıldığını ve şansını gör. Ücretsizdir, kişisel bilgi istemez.</p>
+    <form class="panel" id="hizli" novalidate>
+      <h2 id="hizlibaslik">Hızlı başlangıç</h2>
+      <div class="seg" role="group" aria-label="Öğrenim düzeyi" id="duz">
+        <button type="button" data-v="Lisans" aria-pressed="true">Lisans</button>
+        <button type="button" data-v="Ön Lisans" aria-pressed="false">Ön lisans</button>
+        <button type="button" data-v="Ortaöğretim" aria-pressed="false">Ortaöğretim</button>
+      </div>
+      <div class="alan cb">
+        <label class="e" for="bolum" id="lbolum">Mezun olduğun bölüm</label>
+        <input type="text" id="bolum" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="bolumliste" aria-autocomplete="list" placeholder="Yazmaya başla, ör. işletme">
+        <ul id="bolumliste" role="listbox" hidden></ul>
+        <div class="ipucu" id="bolumipucu">Listeden seç; bölümüne göre yalnızca başvurabileceğin kadrolar gösterilir.</div>
+      </div>
+      <div class="iki">
+        <div class="alan">
+          <label class="e" for="puan" id="lpuan">KPSS P3 puanın</label>
+          <input type="text" id="puan" inputmode="decimal" placeholder="ör. 82,45">
+        </div>
+        <div class="alan">
+          <label class="e" for="il">İl (isteğe bağlı)</label>
+          <select id="il"><option value="">Tüm iller</option></select>
+        </div>
+      </div>
+      <button class="basla" type="submit" id="basladugme">Uygun kadroları göster</button>
+      <div class="hata" id="hata" role="alert"></div>
+    </form>
+  </div>
+  <div class="panel" id="takvim" aria-labelledby="takvimbaslik">
+    <h2 id="takvimbaslik">Takvim</h2>
+    <p class="sayacbaslik" id="sayacbaslik"></p>
+    <div class="sayac" id="sayac" aria-live="off"></div>
+    <ol class="takvim" id="takvimliste"></ol>
+  </div>
+</div></div>
 
 <main class="wrap">
-  <section class="bolum" id="merkezi" aria-labelledby="merkezi-baslik">
-    <h2 id="merkezi-baslik">Merkezi atama</h2>
-    <p class="ac">ÖSYM'nin KPSS puanıyla yaptığı merkezi yerleştirmeler. Her dönemin kadroları, nitelik kodları ve geçmiş taban puanları ayrı tutulur.</p>
-    <div class="izgara">
-      <!-- YENİ DÖNEM EKLERKEN: bu kartı kopyala, üstüne yapıştır, adresi ve tarihleri değiştir. -->
-      <article class="kart aktif" data-bitis="2026-12-24T23:59:59+03:00">
-        <span class="durum">Tercih dönemi açık</span>
-        <h3>KPSS-2026/2</h3>
-        <p>Tercihler 24 Aralık 2026 saat 23.59'a kadar ais.osym.gov.tr üzerinden yapılır.</p>
-        <p class="sayi">1.822 kadro · 3.778 kişilik kontenjan</p>
-        <p>Lisans, ön lisans ve ortaöğretim · bölüm uygunluğu, son atama puanları, sıralama değerlendirmesi, canlı simülasyon.</p>
-        <a class="git" href="merkezi-atama/2026-2/">Tercih asistanını aç</a>
-      </article>
-      <article class="kart bos">
-        <h3>Sonraki dönem</h3>
-        <p>Yeni merkezi atama kılavuzu yayımlandığında burada ayrı bir dönem olarak açılacak. Önceki dönemler de bu bölümde kalmaya devam eder.</p>
-      </article>
-    </div>
+  <section id="donemler" aria-labelledby="donembaslik">
+    <h2 class="b" id="donembaslik">Dönemler</h2>
+    <p class="ac">Her yerleştirme dönemi ayrı tutulur; yeni dönem eklendiğinde eskileri de burada kalır.</p>
+    <h3 class="grup">Merkezi atama (ÖSYM, KPSS puanıyla)</h3>
+    <div class="izgara" id="merkezi"></div>
+    <h3 class="grup">Diğer alımlar (kurumların kendi ilanları)</h3>
+    <div class="izgara" id="diger"></div>
   </section>
 
-  <section class="bolum" id="diger" aria-labelledby="diger-baslik">
-    <h2 id="diger-baslik">Diğer alımlar</h2>
-    <p class="ac">Kurumların kendi ilanlarıyla yaptığı alımlar (sözleşmeli personel, kurum sınavları vb.).</p>
-    <div class="izgara">
-      <article class="kart bos">
-        <h3>Henüz eklenmedi</h3>
-        <p>Eklenen ilanlar burada merkezi atamadan ayrı olarak listelenecek.</p>
-      </article>
-    </div>
+  <section id="duyurular" aria-labelledby="duyurubaslik">
+    <h2 class="b" id="duyurubaslik">Duyurular</h2>
+    <p class="ac">Site güncellemeleri ve ÖSYM'nin tercih dönemine ilişkin önemli notlar.</p>
+    <div class="duyurular" id="duyuruliste"><p class="ac">Yükleniyor…</p></div>
+  </section>
+
+  <section id="sss" class="sss" aria-labelledby="sssbaslik">
+    <h2 class="b" id="sssbaslik">Sık sorulanlar</h2>
+    <p class="ac">KPSS-2026/2 tercih kılavuzuna göre kısa cevaplar. Kesin bilgi her zaman ÖSYM'nin kılavuzudur.</p>
+    <details><summary>Tercihleri nereden ve ne zamana kadar yapabilirim?</summary><div class="cevap">
+      <p>Tercihler yalnızca <a href="https://ais.osym.gov.tr">ais.osym.gov.tr</a> adresinden, T.C. kimlik numaran ve ÖSYM şifrenle yapılır. KPSS-2026/2 için süre 17-24 Aralık 2026, son gün saat 23.59'dur ve kılavuza göre süre uzatılmaz.</p>
+      <p>Süre bitene kadar kaydettiğin tercihleri değiştirebilirsin; süre bittikten sonra değişiklik yapılamaz. Bu site üzerinden tercih yapılamaz.</p></div></details>
+    <details><summary>Kaç tercih yapabilirim?</summary><div class="cevap">
+      <p>En fazla 30 kadro veya pozisyonu, istek sırana göre yazabilirsin.</p></div></details>
+    <details><summary>Yerleştirme nasıl yapılıyor? Tercih sırası önemli mi?</summary><div class="cevap">
+      <p>ÖSYM adayları puan sırasına göre yerleştirir. Senden yüksek puanlı adaylar bir kadroyu doldurduysa ikinci tercihine, o da doluysa üçüncüsüne bakılır. Bu yüzden en çok istediğin kadroyu en üste yaz; sıralama şansını değil, hangi kadroya öncelik verdiğini belirler.</p>
+      <p>Aynı puanı alan adaylarda önce mezun olana, mezuniyet tarihi de aynıysa yaşı büyük olana öncelik verilir.</p></div></details>
+    <details><summary>Hangi puan türüyle yerleştiriliyorum?</summary><div class="cevap">
+      <p>Lisans mezunları KPSS P3, ön lisans mezunları KPSS P93, ortaöğretim mezunları KPSS P94 puanıyla yerleştirilir.</p></div></details>
+    <details><summary>Nitelik kodu nedir, hepsini sağlamam gerekir mi?</summary><div class="cevap">
+      <p>Kılavuz tablolarında her kadronun "aranan nitelik kodları" vardır. Bir kadroda birden fazla öğrenim alanı veya programı yazıyorsa bunlardan <b>birinden</b> mezun olman yeterlidir. Buna ek olarak o kadro için aranan diğer özel niteliklerin (yaş, cinsiyet, sertifika, sürücü belgesi vb.) <b>tümünü</b> taşıman gerekir.</p>
+      <p>Site bölümüne göre uygun kadroları gösterir, ama her kadronun niteliklerini kılavuzdan kendin kontrol etmelisin.</p></div></details>
+    <details><summary>Şartları sağlamadığım bir kadroya yerleşirsem ne olur?</summary><div class="cevap">
+      <p>Kılavuza göre koşullarından birini karşılamadığın bir kadroya yerleşirsen ilgili kurum atamanı yapmaz ve yerleştirmeden doğan haklarını kaybedersin. Ayrıca o kadroyu başka bir adayın almasını da engellemiş olursun.</p></div></details>
+    <details><summary>Sitedeki "şans" etiketi ne anlama geliyor?</summary><div class="cevap">
+      <p>Puanın, o kadroya geçmiş dönemlerde yerleşenlerin en küçük ve en büyük puanlarıyla karşılaştırılır. Bu bir tahmindir, garanti değildir: 2026 KPSS'ye geçmiş yıllardan çok daha fazla kişi girdi ve kadroların kontenjanı dönemden döneme değişir. Listene mutlaka güvenli seçenekler de ekle.</p></div></details>
+    <details><summary>Canlı simülasyon nedir, kişisel bilgilerim alınıyor mu?</summary><div class="cevap">
+      <p>İsteyen kullanıcılar puanlarını ve tercih listelerini isimsiz olarak gönderir; site bu kişiler arasında ÖSYM'nin kuralıyla örnek bir yerleştirme yapar. Ad, kimlik numarası veya şifre istenmez. Simülasyon yalnızca katılanları kapsar, gerçek sonucu göstermez. Ayrıntılar <a href="bilgilendirme.html#veri">kullanım koşullarında</a>.</p></div></details>
+    <details><summary>Sonuçlar ne zaman açıklanacak, itiraz edebilir miyim?</summary><div class="cevap">
+      <p>Sonuç tarihini ÖSYM duyurur; sonuçlar T.C. kimlik numarası ve şifreyle ÖSYM'nin sitesinden öğrenilir. Yerleştirme sonucunun incelenmesini isteyenler, sonuçların açıklanmasından itibaren en geç 10 gün içinde ÖSYM'ye başvurabilir.</p></div></details>
   </section>
 
   <p class="uyari"><b>Önemli:</b> Bu site resmî değildir ve ÖSYM ile bağlantısı yoktur. Her ilanın aranan niteliklerini resmî kılavuzdan kendin kontrol et ve tercihini ona göre yap. Sitenin hazırlayıcısı, sitedeki bilgilerin kullanılmasından doğabilecek hiçbir sonuç için hiçbir sorumluluk kabul etmez.</p>
@@ -88,7 +219,7 @@ footer p{margin:0 0 6px}
 
 <footer><div class="wrap">
   <p><a href="bilgilendirme.html">Kullanım koşulları ve gizlilik</a> · <a href="https://www.osym.gov.tr">osym.gov.tr</a> · <a href="https://ais.osym.gov.tr">ais.osym.gov.tr</a></p>
-  <p>Hata bildirimi ve sorular: <a href="https://github.com/Batudoc/kpss-tercih-asistani/issues">GitHub</a></p>
+  <p>Hata bildirimi ve sorular: <a href="https://github.com/Batudoc/kpss-tercih-asistani/issues">GitHub</a> · <span id="guncel"></span></p>
 </div></footer>
 
 <dialog id="onaydlg" aria-labelledby="onaybaslik">
@@ -111,15 +242,146 @@ footer p{margin:0 0 6px}
   if(d&&!kabul&&typeof d.showModal==='function'){d.showModal()}
   d&&d.addEventListener('cancel',e=>e.preventDefault());
   document.getElementById('onaybtn').addEventListener('click',()=>{try{sessionStorage.setItem('kpss-onay-oturum','1')}catch(e){}d.close()});
-  // Tercih süresi bitince kartın durumunu kendiliğinden değiştir
-  const simdi=Date.now();
-  document.querySelectorAll('.kart[data-bitis]').forEach(k=>{
-    if(simdi>Date.parse(k.dataset.bitis)){
-      const s=k.querySelector('.durum');s.textContent='Tercih dönemi sona erdi';s.classList.add('kapali');
-      k.classList.remove('aktif');
-      const a=k.querySelector('.git');a.textContent='Dönemi incele';
-    }
-  });
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const tarihZ=s=>{if(!s)return null;const t=Date.parse(s.length===10?s+'T00:00:00+03:00':s);return isFinite(t)?t:null};
+const tarihYaz=s=>{const t=tarihZ(s);if(t==null)return '';const d=new Date(t+3*3600e3);const g=`${d.getUTCDate()} ${AY[d.getUTCMonth()]} ${d.getUTCFullYear()}`;return s.length>10&&(d.getUTCHours()||d.getUTCMinutes())?`${g}, ${String(d.getUTCHours()).padStart(2,'0')}.${String(d.getUTCMinutes()).padStart(2,'0')}`:g};
+const PUAN={'Lisans':'P3','Ön Lisans':'P93','Ortaöğretim':'P94'};
+const URLD={'Lisans':'lisans','Ön Lisans':'onlisans','Ortaöğretim':'ortaogretim'};
+let DON=null,DUY=[],hedef=null,VERI=null,veriYukleniyor=null,duz='Lisans',secili=null,aktifIdx=-1;
+
+// Önizleme: yönetim sayfasının taslağı (yalnızca bu tarayıcıda)
+let taslak=null;
+if(new URLSearchParams(location.search).get('onizleme')==='1'){try{taslak=JSON.parse(localStorage.getItem('kpss-yonetim-taslak')||'null')}catch(e){}}
+if(taslak)$('onizleme').hidden=false;
+
+const simdi=()=>Date.now();
+function donemDurum(x){
+  const n=simdi(),b=tarihZ(x.baslangic),s=tarihZ(x.bitis);
+  if(s!=null&&n>s)return {k:'kapali',t:'Tercih dönemi sona erdi'};
+  if(b!=null&&n<b)return {k:'yakin',t:'Tercih başlangıcı: '+tarihYaz(x.baslangic)};
+  return {k:'acik',t:'Tercih dönemi açık'};
+}
+function hedefSec(){
+  const m=(DON&&DON.merkezi)||[];
+  return m.find(x=>donemDurum(x).k==='acik')||m.find(x=>donemDurum(x).k==='yakin')||m[0]||null;
+}
+function kartlar(){
+  const m=DON.merkezi||[],dg=DON.diger||[];
+  const kart=x=>{const d=donemDurum(x),ak=x===hedef&&d.k!=='kapali';
+    return `<article class="kart${ak?' aktif':''}"><span class="durum ${d.k==='acik'?'':d.k}">${esc(d.t)}</span><h3>${esc(x.ad)}</h3>
+    ${x.bitis?`<p>Son tercih: ${esc(tarihYaz(x.bitis))}${x.yol&&x.yol.startsWith('merkezi')?' · tercihler ais.osym.gov.tr üzerinden yapılır':''}.</p>`:''}
+    ${x.kadro?`<p class="sayi">${Number(x.kadro).toLocaleString('tr-TR')} kadro${x.kontenjan?' · '+Number(x.kontenjan).toLocaleString('tr-TR')+' kişilik kontenjan':''}</p>`:''}
+    ${x.aciklama?`<p>${esc(x.aciklama)}</p>`:''}
+    <a class="git" href="${esc(x.yol)}">${d.k==='kapali'?'Dönemi incele':'Tercih asistanını aç'}</a></article>`};
+  $('merkezi').innerHTML=m.map(kart).join('')+`<article class="kart bos"><h3>Sonraki dönem</h3><p>Yeni merkezi atama kılavuzu yayımlandığında burada ayrı bir dönem olarak açılacak.</p></article>`;
+  $('diger').innerHTML=dg.length?dg.map(kart).join(''):`<article class="kart bos"><h3>Henüz eklenmedi</h3><p>Kurumların kendi ilanları eklendiğinde burada, merkezi atamadan ayrı olarak listelenecek.</p></article>`;
+}
+function takvimCiz(){
+  const n=simdi(),t=(DON.takvim||[]).map(x=>({...x,z:tarihZ(x.tarih)}));
+  const sir=t.findIndex(x=>x.z!=null&&x.z>n);
+  $('takvimliste').innerHTML=t.map((x,i)=>{const c=x.z!=null&&x.z<=n?'gecti':(i===sir?'siradaki':'');
+    return `<li class="${c}">${x.z!=null?`<time datetime="${esc(x.tarih)}">${esc(tarihYaz(x.tarih))}</time>`:'<span class="t">Tarih bekleniyor</span>'}${esc(x.metin)}</li>`}).join('');
+}
+function sayacCiz(){
+  if(!hedef)return;
+  const d=donemDurum(hedef),hz=d.k==='yakin'?tarihZ(hedef.baslangic):tarihZ(hedef.bitis);
+  if(d.k==='kapali'||hz==null){$('sayacbaslik').textContent=`${hedef.ad} tercih süresi sona erdi. Sonuçlar ÖSYM'nin sitesinden açıklanacak.`;$('sayac').hidden=true;$('bant').hidden=true;return}
+  let k=Math.max(0,hz-simdi());const g=Math.floor(k/864e5);k-=g*864e5;const s=Math.floor(k/36e5);k-=s*36e5;const dk=Math.floor(k/6e4);const sn=Math.floor((k-dk*6e4)/1e3);
+  const ne=d.k==='yakin'?'başlamasına':'bitmesine';
+  $('sayacbaslik').textContent=`${hedef.ad} tercihlerinin ${ne} kalan süre`;
+  $('sayac').hidden=false;
+  $('sayac').innerHTML=[[g,'gün'],[s,'saat'],[dk,'dakika'],[sn,'saniye']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('');
+  $('bant').hidden=false;
+  $('banttext').textContent=d.k==='yakin'?`${hedef.ad} tercih başlangıcı: ${tarihYaz(hedef.baslangic)}.`:`${hedef.ad} tercihlerinin bitmesine ${g} gün ${s} saat kaldı (son: ${tarihYaz(hedef.bitis)}). Tercihler yalnızca`;
+}
+function duyuruCiz(){
+  const l=[...DUY].sort((a,b)=>(tarihZ(b.tarih)||0)-(tarihZ(a.tarih)||0));
+  $('duyuruliste').innerHTML=l.length?l.map(x=>{const yeni=simdi()-(tarihZ(x.tarih)||0)<3*864e5;
+    return `<article class="duyuru${yeni?' yeni':''}"><time datetime="${esc(x.tarih)}">${esc(tarihYaz(x.tarih))}</time>${yeni?'<span class="etk">Yeni</span>':''}<h3>${esc(x.baslik)}</h3><p>${esc(x.metin)}</p></article>`}).join(''):'<p class="ac">Şu an duyuru yok.</p>';
+}
+
+// --- Hızlı başlangıç ---
+function veriGetir(){
+  if(VERI)return Promise.resolve(VERI);
+  if(!veriYukleniyor)veriYukleniyor=fetch(hedef.yol+'veri.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{VERI=j;ilDoldur();return j}).catch(e=>{veriYukleniyor=null;throw e});
+  return veriYukleniyor;
+}
+function ilDoldur(){
+  if(!VERI)return;const v=VERI.duzeyler[duz];if(!v)return;
+  const iller=[...new Set(v.kadrolar.map(k=>k.i))].sort((a,b)=>a.localeCompare(b,'tr'));
+  const once=$('il').value;
+  $('il').innerHTML='<option value="">Tüm iller</option>'+iller.map(i=>`<option>${esc(i)}</option>`).join('');
+  if(iller.includes(once))$('il').value=once;
+}
+function duzeyKur(v){
+  duz=v;secili=null;$('bolum').value='';listeKapat();$('hata').textContent='';
+  document.querySelectorAll('#duz button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
+  $('lbolum').textContent=v==='Ortaöğretim'?'Mezun olduğun alan / dal':'Mezun olduğun bölüm';
+  $('bolum').placeholder=v==='Ortaöğretim'?'Yazmaya başla, ör. muhasebe':(v==='Ön Lisans'?'Yazmaya başla, ör. büro yönetimi':'Yazmaya başla, ör. işletme');
+  $('lpuan').textContent=`KPSS ${PUAN[v]} puanın`;
+  ilDoldur();
+}
+function listeKapat(){$('bolumliste').hidden=true;$('bolum').setAttribute('aria-expanded','false');$('bolum').removeAttribute('aria-activedescendant');aktifIdx=-1}
+let eslesen=[];
+function listeCiz(){
+  const q=norm($('bolum').value),ul=$('bolumliste');
+  if(!VERI){ul.innerHTML='<li class="yok">Bölüm listesi yükleniyor…</li>';ul.hidden=false;return}
+  const P=VERI.duzeyler[duz].programlar,ws=q.split(' ').filter(Boolean);
+  eslesen=(ws.length?P.filter(p=>{const n=norm(p[1]);return ws.every(w=>n.includes(w))}):P).slice(0,60);
+  if(ws.length)eslesen.sort((a,b)=>(norm(b[1]).startsWith(ws[0])-norm(a[1]).startsWith(ws[0]))||a[1].localeCompare(b[1],'tr'));
+  ul.innerHTML=eslesen.length?eslesen.map((p,i)=>`<li role="option" id="bs${i}" data-i="${i}" aria-selected="${i===aktifIdx}">${esc(p[1])}</li>`).join(''):'<li class="yok">Eşleşen bölüm yok. Farklı yazmayı dene.</li>';
+  ul.hidden=false;$('bolum').setAttribute('aria-expanded','true');
+}
+function sec(i){const p=eslesen[i];if(!p)return;secili=p;$('bolum').value=p[1];listeKapat();$('hata').textContent=''}
+$('duz').addEventListener('click',e=>{const b=e.target.closest('button');if(b)duzeyKur(b.dataset.v)});
+$('bolum').addEventListener('focus',()=>{veriGetir().then(()=>{if(document.activeElement===$('bolum'))listeCiz()}).catch(()=>{$('hata').textContent='Bölüm listesi yüklenemedi. Sayfayı yenile.'});listeCiz()});
+$('bolum').addEventListener('input',()=>{secili=null;aktifIdx=-1;listeCiz()});
+$('bolum').addEventListener('keydown',e=>{
+  const ul=$('bolumliste');
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(ul.hidden)listeCiz();const n=eslesen.length;if(!n)return;aktifIdx=(aktifIdx+(e.key==='ArrowDown'?1:-1)+n)%n;listeCiz();const li=$('bs'+aktifIdx);li&&li.scrollIntoView({block:'nearest'});$('bolum').setAttribute('aria-activedescendant','bs'+aktifIdx)}
+  else if(e.key==='Enter'&&!ul.hidden&&aktifIdx>=0){e.preventDefault();sec(aktifIdx)}
+  else if(e.key==='Escape'){listeKapat()}
+});
+$('bolumliste').addEventListener('mousedown',e=>{const li=e.target.closest('li[data-i]');if(li){e.preventDefault();sec(+li.dataset.i)}});
+document.addEventListener('click',e=>{if(!e.target.closest('.cb'))listeKapat()});
+$('bolum').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('bolum'))listeKapat()},150));
+$('hizli').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!hedef){$('hata').textContent='Şu an açık bir dönem yok.';return}
+  if(!secili&&VERI){const n=norm($('bolum').value);const p=VERI.duzeyler[duz].programlar.find(x=>norm(x[1])===n);if(p)secili=p}
+  if(!secili){$('hata').textContent=$('bolum').value.trim()?'Bölümünü açılan listeden seç.':'Önce mezun olduğun bölümü seç.';$('bolum').focus();return}
+  const ps=$('puan').value.trim().replace(',','.');
+  if(ps){const v=parseFloat(ps);if(!(v>0&&v<=100)){$('hata').textContent='Puan 0 ile 100 arasında olmalı (ör. 82,45).';$('puan').focus();return}}
+  const q=new URLSearchParams({duzey:URLD[duz],bolum:secili[0]});
+  if(ps)q.set('puan',$('puan').value.trim());
+  if($('il').value)q.set('il',$('il').value);
+  location.href=hedef.yol+'?'+q.toString();
+});
+
+async function baslat(){
+  try{
+    if(taslak&&taslak.donemler)DON=taslak.donemler;
+    else DON=await fetch('donemler.json',{cache:'no-cache'}).then(r=>r.json());
+  }catch(e){DON={merkezi:[{id:'2026-2',ad:'KPSS-2026/2',yol:'merkezi-atama/2026-2/',baslangic:'2026-12-17T00:00:00+03:00',bitis:'2026-12-24T23:59:00+03:00'}],diger:[],takvim:[]}}
+  try{
+    if(taslak&&taslak.duyurular)DUY=taslak.duyurular;
+    else DUY=await fetch('duyurular.json',{cache:'no-cache'}).then(r=>r.json());
+  }catch(e){DUY=[]}
+  hedef=hedefSec();
+  if(hedef){$('hizlibaslik').textContent=`Hızlı başlangıç · ${hedef.ad}`}
+  else{$('basladugme').disabled=true}
+  kartlar();takvimCiz();duyuruCiz();sayacCiz();setInterval(()=>{sayacCiz()},1000);setInterval(takvimCiz,60000);
+  if(DON.guncelleme)$('guncel').textContent='Son güncelleme: '+tarihYaz(DON.guncelleme);
+  duzeyKur('Lisans');
+}
+baslat();
 }
 </script>
 </body>

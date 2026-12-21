@@ -1,0 +1,35 @@
+{
+  "guncelleme": "2026-12-21",
+  "merkezi": [
+    {
+      "id": "2026-2",
+      "ad": "KPSS-2026/2",
+      "yol": "merkezi-atama/2026-2/",
+      "baslangic": "2026-12-17T00:00:00+03:00",
+      "bitis": "2026-12-24T23:59:00+03:00",
+      "kadro": 1822,
+      "kontenjan": 3778,
+      "aciklama": "Lisans, ön lisans ve ortaöğretim · bölüm uygunluğu, son atama puanları, sıralama değerlendirmesi, canlı simülasyon.",
+      "simulasyonCsv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSNoLmLvPJ3s-rq6Rn0D-f0RqZzLW0h96Dhxed-8GMg_MpnwxRoF7D6YF6M2Bc1N_pV2wCk9-JQatsj/pub?gid=1667969039&single=true&output=csv"
+    }
+  ],
+  "diger": [],
+  "takvim": [
+    {
+      "tarih": "2026-12-17",
+      "metin": "KPSS-2026/2 tercihleri başladı"
+    },
+    {
+      "tarih": "2026-12-24T23:59:00+03:00",
+      "metin": "Tercih süresi sona eriyor (süre uzatılmaz)"
+    },
+    {
+      "tarih": "",
+      "metin": "Yerleştirme sonuçları: ÖSYM tarihi henüz duyurmadı"
+    },
+    {
+      "tarih": "",
+      "metin": "Sonuçlardan sonraki 10 gün: ÖSYM'ye inceleme başvurusu yapılabilir"
+    }
+  ]
+}

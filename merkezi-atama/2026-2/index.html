@@ -681,11 +681,20 @@ addEventListener('claude:export',e=>e.detail.setRows('#kartlar',goruntu.map(k=>(
 
 function baslat(d){
   const s=d&&d.st||oku();if(s)st={...st,...s,bolum:{...(s.bolum||{})},bolumKod:{...(s.bolumKod||{})},ozelOnay:{...(s.ozelOnay||{})},siraB:{...(s.siraB||{})},siraG:{...(s.siraG||{})}};
+  // Ana sayfadaki hızlı başlangıçtan gelen bilgiler (?duzey=&bolum=&puan=&il=)
+  let gelen=null;
+  try{const q=new URLSearchParams(location.search),dz={'lisans':'Lisans','onlisans':'Ön Lisans','ortaogretim':'Ortaöğretim'}[(q.get('duzey')||'').toLowerCase()];
+    if(dz){gelen={duz:dz,bolum:q.get('bolum')||'',puan:q.get('puan')||'',il:q.get('il')||''};
+      st.duz=dz;st.puan=gelen.puan;st.il=gelen.il;st.ara='';goster=SAYFA;
+      st.bolumKod={...st.bolumKod,[dz]:gelen.bolum};
+      history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
   $('puan').value=st.puan;if(st.katilim)$('katilimbilgi').textContent='Katılım kodun: '+st.katilim;$('ara').value=st.ara;$('sira').value=st.sira;$('sans').checked=st.sans;$('ozelyok').checked=st.ozelyok;
   fetch('veri.json').then(r=>r.json()).then(j=>{
     V=j;
     for(const [lev,v] of Object.entries(j.duzeyler)){v.kadrolar=v.kadrolar.map(k=>hazirla(k,lev));v.kadrolar.forEach(k=>K[k.o]=k)}
     st.liste=st.liste.filter(o=>K[o]);
+    if(gelen&&gelen.bolum){const p=V.duzeyler[gelen.duz].programlar.find(x=>x[0]===gelen.bolum);st.bolum={...st.bolum,[gelen.duz]:p?p[1]:''};if(!p)st.bolumKod={...st.bolumKod,[gelen.duz]:''}}
+    if(gelen&&gelen.il&&!V.duzeyler[gelen.duz].kadrolar.some(k=>k.i===gelen.il))st.il='';
     const n=Object.values(j.duzeyler).reduce((a,v)=>a+v.kadrolar.length,0),ad=Object.values(j.duzeyler).reduce((a,v)=>a+v.kadrolar.reduce((x,k)=>x+k.a,0),0);
     $('veri').textContent=`KPSS-2026/2 · ${n.toLocaleString('tr-TR')} kadro, ${ad.toLocaleString('tr-TR')} kişilik kontenjan`;
     duzeyHazirla();ciz();simYukle();setInterval(simYukle,120000);
