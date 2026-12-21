@@ -82,12 +82,11 @@ dialog::backdrop{background:rgba(10,20,26,.55)}
 </head>
 <body>
 <header><div class="wrap">
-  <div><h1>Yönetim</h1><p>Siteyi buradan yönet: durum, simülasyon, duyurular, dönemler ve takvim.</p></div>
+  <div><h1>Yönetim</h1><p>Siteyi buradan yönet: durum, duyurular, dönemler ve takvim.</p></div>
   <a href="./">Ana sayfaya git →</a>
 </div></header>
 <nav class="sek" aria-label="Bölümler"><div class="wrap" role="tablist">
   <button role="tab" aria-selected="true" data-s="durum">Durum</button>
-  <button role="tab" aria-selected="false" data-s="sim">Simülasyon</button>
   <button role="tab" aria-selected="false" data-s="duyuru">Duyurular</button>
   <button role="tab" aria-selected="false" data-s="donem">Dönemler</button>
   <button role="tab" aria-selected="false" data-s="takvim">Takvim</button>
@@ -103,15 +102,6 @@ dialog::backdrop{background:rgba(10,20,26,.55)}
   <p class="uyari">Bu sayfa herkese açık bir adreste durur ama ana sayfadan bağlantı verilmez ve arama motorlarına kapalıdır. Burada gizli bir bilgi yoktur: buradaki değişiklikler, indirdiğin dosyaları GitHub'a yüklemeden sitede görünmez.</p>
 </section>
 
-<section role="tabpanel" id="s-sim" hidden>
-  <div class="kutu"><h2>Canlı simülasyon</h2>
-    <div class="satir" style="margin-bottom:12px"><label class="e" for="simdonem" style="margin:0">Dönem</label><select id="simdonem" style="max-width:220px"></select><button class="btn kucuk" id="simyenile" type="button">Yenile</button></div>
-    <p class="mut" id="simzaman"></p>
-    <div class="izgara" id="simstat"></div>
-    <h3>Günlere göre gönderim</h3><div class="tablo" id="simgun"></div>
-    <h3>Son kayıtlar (isimsiz)</h3><div class="tablo" id="simson"></div>
-  </div>
-</section>
 
 <section role="tabpanel" id="s-duyuru" hidden>
   <div class="kutu"><h2 id="duyuruformbaslik">Yeni duyuru</h2>
@@ -165,13 +155,11 @@ dialog::backdrop{background:rgba(10,20,26,.55)}
     <div><label class="e" for="fkadro">Kadro sayısı</label><input type="number" id="fkadro" min="0"></div>
     <div><label class="e" for="fkont">Kontenjan</label><input type="number" id="fkont" min="0"></div>
     <div class="tam"><label class="e" for="faciklama">Açıklama</label><textarea id="faciklama" maxlength="300"></textarea></div>
-    <div class="tam"><label class="e" for="fcsv">Simülasyon CSV adresi (isteğe bağlı)</label><input type="text" id="fcsv" placeholder="https://docs.google.com/…output=csv"></div>
     <p class="mut tam" style="margin:0">Saatler Türkiye saatiyle kaydedilir.</p>
     <div class="tam satir"><button class="btn ana" value="kaydet" type="submit">Kaydet</button><button class="btn" value="iptal" type="button" id="donemiptal">Vazgeç</button></div>
   </form>
 </dialog>
 
-<script src="merkezi-atama/2026-2/sim.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -196,7 +184,6 @@ function notCiz(){$('kayitnot').innerHTML=degisti()?'<b>Kaydedilmemiş değişik
 document.querySelector('nav.sek').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;
   document.querySelectorAll('nav.sek button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
   document.querySelectorAll('section[role=tabpanel]').forEach(s=>s.hidden=s.id!=='s-'+b.dataset.s);
-  if(b.dataset.s==='sim'&&!simYuklendi)simYukle();
   try{history.replaceState(null,'','#'+b.dataset.s)}catch(e){}});
 
 // --- durum ---
@@ -226,30 +213,6 @@ async function durumKontrol(){
 }
 $('durumyenile').addEventListener('click',durumKontrol);
 
-// --- simülasyon ---
-let simYuklendi=false;
-function simDonemleri(){return (T.donemler.merkezi||[]).filter(x=>x.simulasyonCsv)}
-function simSecenek(){const l=simDonemleri();$('simdonem').innerHTML=l.map((x,i)=>`<option value="${i}">${esc(x.ad)}</option>`).join('')||'<option>Simülasyonu olan dönem yok</option>'}
-async function simYukle(){
-  simYuklendi=true;const x=simDonemleri()[+$('simdonem').value||0];
-  if(!x||!window.KPSSSim){$('simzaman').textContent='Simülasyon adresi tanımlı değil.';return}
-  $('simzaman').textContent='Yükleniyor…';
-  try{
-    const r=await fetch(x.simulasyonCsv+(x.simulasyonCsv.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
-    const csv=await r.text(),sat=KPSSSim.csvOku(csv).slice(1).filter(s=>s.length>=2&&s[1]);
-    const son={},gun={};let gecersiz=0;
-    sat.forEach((s,i)=>{const k=KPSSSim.kayitCoz(s[1],null);if(!k){gecersiz++;return}k.zaman=s[0];son[k.duzey+'|'+k.katilim]=k;
-      const g=(String(s[0]).match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})/)||[]);const key=g.length?`${g[3]}-${g[2].padStart(2,'0')}-${g[1].padStart(2,'0')}`:'?';gun[key]=(gun[key]||0)+1});
-    const tek=Object.values(son),say=l=>tek.filter(k=>k.duzey===l).length;
-    $('simstat').innerHTML=[[sat.length,'gönderim (tekrarlar dahil)'],[tek.length,'farklı katılımcı'],[say('Lisans'),'Lisans'],[say('Ön Lisans'),'Ön lisans'],[say('Ortaöğretim'),'Ortaöğretim'],[gecersiz,'geçersiz satır']].map(([v,l])=>`<div class="stat"><b>${nf(v)}</b><span>${l}</span></div>`).join('');
-    const gl=Object.entries(gun).sort(),mx=Math.max(1,...gl.map(g=>g[1]));
-    $('simgun').innerHTML=gl.length?`<table><thead><tr><th>Gün</th><th>Gönderim</th><th style="width:50%"></th></tr></thead><tbody>${gl.map(([g,n])=>`<tr><td>${esc(g==='?'?'Bilinmiyor':tarihYaz(g))}</td><td>${n}</td><td><div class="cubuk" style="width:${Math.round(n/mx*100)}%"></div></td></tr>`).join('')}</tbody></table>`:'<p class="mut">Henüz gönderim yok.</p>';
-    const sonlar=sat.slice(-10).reverse().map(s=>({z:s[0],k:KPSSSim.kayitCoz(s[1],null)}));
-    $('simson').innerHTML=sonlar.length?`<table><thead><tr><th>Zaman</th><th>Düzey</th><th>Puan</th><th>Tercih</th></tr></thead><tbody>${sonlar.map(({z,k})=>`<tr><td>${esc(z)}</td><td>${k?esc(k.duzey):'geçersiz'}</td><td>${k?k.puan.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}):'—'}</td><td>${k?k.kodlar.length:'—'}</td></tr>`).join('')}</tbody></table>`:'<p class="mut">Kayıt yok.</p>';
-    $('simzaman').textContent=`${x.ad} · son yükleme ${new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}. Kayıtlarda isim yoktur; katılım kodları gösterilmez.`;
-  }catch(e){$('simzaman').textContent='Simülasyon verisi okunamadı ('+(e.message||'bağlantı')+').'}
-}
-$('simyenile').addEventListener('click',simYukle);$('simdonem').addEventListener('change',simYukle);
 
 // --- duyurular ---
 let duzenlenen=null;
@@ -278,7 +241,7 @@ function donemCiz(){
 }
 function donemAc(g,i){dGrup=g;dIdx=i;const x=i==null?{ad:'',yol:g==='merkezi'?'merkezi-atama/':'diger-alimlar/'}:T.donemler[g][i];
   $('donemdlgbaslik').textContent=i==null?(g==='merkezi'?'Yeni merkezi atama dönemi':'Yeni diğer alım'):'Dönemi düzenle';
-  $('fad').value=x.ad||'';$('fyol').value=x.yol||'';$('fbas').value=isoYerel(x.baslangic);$('fbit').value=isoYerel(x.bitis);$('fkadro').value=x.kadro??'';$('fkont').value=x.kontenjan??'';$('faciklama').value=x.aciklama||'';$('fcsv').value=x.simulasyonCsv||'';
+  $('fad').value=x.ad||'';$('fyol').value=x.yol||'';$('fbas').value=isoYerel(x.baslangic);$('fbit').value=isoYerel(x.bitis);$('fkadro').value=x.kadro??'';$('fkont').value=x.kontenjan??'';$('faciklama').value=x.aciklama||'';
   $('donemdlg').showModal()}
 $('donemliste').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const g=b.dataset.g,i=+b.dataset.i,L=T.donemler[g];
   if(b.dataset.a==='duz')donemAc(g,i);
@@ -291,11 +254,11 @@ $('donemform').addEventListener('submit',e=>{
   let yol=$('fyol').value.trim();if(yol&&!/^https?:/.test(yol)&&!yol.endsWith('/'))yol+='/';
   const o={id:(yol.split('/').filter(Boolean).pop()||$('fad').value).toLowerCase(),ad:$('fad').value.trim(),yol,baslangic:yereldenIso($('fbas').value),bitis:yereldenIso($('fbit').value)};
   if($('fkadro').value)o.kadro=+$('fkadro').value;if($('fkont').value)o.kontenjan=+$('fkont').value;
-  if($('faciklama').value.trim())o.aciklama=$('faciklama').value.trim();if($('fcsv').value.trim())o.simulasyonCsv=$('fcsv').value.trim();
+  if($('faciklama').value.trim())o.aciklama=$('faciklama').value.trim();
   if(!o.ad||!o.yol){e.preventDefault();return}
   const L=T.donemler[dGrup]=T.donemler[dGrup]||[];
   if(dIdx==null)L.unshift(o);else L[dIdx]={...L[dIdx],...o};
-  donemCiz();simSecenek();kaydet();
+  donemCiz();kaydet();
 });
 
 // --- takvim ---
@@ -323,11 +286,10 @@ const ADIMLAR=[
  'Claude\'dan ya da araclar/BENI_OKU.md\'deki adımlarla yeni veri.json dosyasını üret ve doğrulama programlarının "0 sorun" dediğini gör.',
  'merkezi-atama/2026-2 klasörünü kopyala, yeni dönem adıyla kaydet (ör. merkezi-atama/2027-1) ve içine yeni veri.json\'u koy.',
  'Yeni klasördeki index.html\'de dönem adını, tercih bitiş tarihini, başvuru ve kontenjan sayılarını, ANAHTAR ve ANA_ADRES değerlerini güncelle.',
- 'Simülasyon için yeni bir Google Form ve tablo kur (ya da eski kayıtları temizle) ve yeni adresleri index.html\'e yaz.',
  'Bu sayfanın "Dönemler" sekmesinden yeni dönemi ekle; "Takvim" sekmesini yeni tarihlerle güncelle; "Duyurular"a bir duyuru yaz.',
  '"Değişiklikleri indir" ile donemler.json ve duyurular.json\'u indir; yeni klasörle birlikte GitHub\'a yükle.',
  'Yükledikten 1-2 dakika sonra "Durum" sekmesinde her satırın yeşil olduğunu kontrol et; ana sayfayı telefondan da aç.',
- 'Eski dönemin simülasyon kayıtlarını bilgilendirme sayfasında yazan tarihte (en geç 31 Ocak 2027) sil.'];
+ 'Bilgilendirme sayfasındaki tarihleri ve dönem adlarını gözden geçir.'];
 function kontrolCiz(){let k={};try{k=JSON.parse(localStorage.getItem(KONTROL)||'{}')}catch(e){}
   $('kontrolliste').innerHTML=ADIMLAR.map((a,i)=>`<label class="${k[i]?'tamam':''}"><input type="checkbox" data-k="${i}" ${k[i]?'checked':''}><span>${i+1}. ${esc(a)}</span></label>`).join('')}
 $('kontrolliste').addEventListener('change',e=>{const i=e.target.dataset.k;if(i==null)return;let k={};try{k=JSON.parse(localStorage.getItem(KONTROL)||'{}')}catch(x){}k[i]=e.target.checked;try{localStorage.setItem(KONTROL,JSON.stringify(k))}catch(x){}kontrolCiz()});
@@ -341,8 +303,7 @@ const BAG=[
  ['Hata bildirimleri','https://github.com/Batudoc/kpss-tercih-asistani/issues','Kullanıcıların yazdığı notlar'],
  ['ÖSYM duyuruları','https://www.osym.gov.tr','Düzeltme ve sonuç duyuruları'],
  ['ÖSYM AİS','https://ais.osym.gov.tr','Adayların tercih yaptığı sistem'],
- ['Google Formlar','https://docs.google.com/forms','Simülasyon formu (kendi hesabınla)'],
- ['Google E-Tablolar','https://docs.google.com/spreadsheets','Simülasyon yanıt tablosu'],
+ ['Google E-Tablolar','https://docs.google.com/spreadsheets','Eski simülasyon kayıtlarını silmek için'],
  ['Kullanım koşulları','bilgilendirme.html','Sitedeki sorumluluk ve gizlilik metni']];
 $('baglanti').innerHTML=BAG.map(([a,u,t])=>`<a href="${esc(u)}" ${u.startsWith('http')?'target="_blank" rel="noopener"':''}><b>${esc(a)}</b><span>${esc(t)}</span></a>`).join('');
 
@@ -354,7 +315,7 @@ $('indir2').addEventListener('click',()=>{dosyaIndir('duyurular.json',T.duyurula
 $('onizle').addEventListener('click',()=>{try{localStorage.setItem(TASLAK,JSON.stringify(T))}catch(e){}open('./?onizleme=1','_blank')});
 $('sifirla').addEventListener('click',()=>{if(!degisti()||window.confirm('Yaptığın değişiklikler atılsın ve sitedeki hâle dönülsün mü?')){T=kopya(ORJ);try{localStorage.removeItem(TASLAK)}catch(e){}hepsiniCiz()}});
 
-function hepsiniCiz(){duyuruCiz();donemCiz();takvimCiz();simSecenek();notCiz()}
+function hepsiniCiz(){duyuruCiz();donemCiz();takvimCiz();notCiz()}
 async function baslat(){
   try{ORJ.donemler=await fetch('donemler.json',{cache:'no-store'}).then(r=>r.json())}catch(e){ORJ.donemler={merkezi:[],diger:[],takvim:[]}}
   try{ORJ.duyurular=await fetch('duyurular.json',{cache:'no-store'}).then(r=>r.json())}catch(e){ORJ.duyurular=[]}
