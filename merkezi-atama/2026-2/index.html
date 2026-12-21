@@ -100,16 +100,6 @@ input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(
 
 
 <style>
-#rekabet{background:var(--card);border:1.5px solid var(--brn);border-radius:12px;padding:14px 16px;margin-bottom:18px}
-#rekabet h2{font-size:20px;font-weight:800;margin-bottom:6px}
-#rekabet p{margin:6px 0 0;font-size:15px}
-.kont{display:grid;gap:4px;margin-top:10px;font-size:14px}
-.kont div{display:grid;grid-template-columns:64px minmax(0,1fr) 56px;gap:8px;align-items:center}
-.kont i{display:block;height:12px;border-radius:3px;background:var(--line)}
-.kont div.bu i{background:var(--acc)}
-.kont b{text-align:right}
-</style>
-<style>
 #sirapanel{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
 #sirapanel h2{font-size:20px;font-weight:800;margin-bottom:6px}
 #sirapanel details{font-size:14px;margin:4px 0 10px}
@@ -121,7 +111,6 @@ input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(
 #siraSonuc p.s-iyi{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
 #siraSonuc p.s-uyari{border-color:var(--mid);background:color-mix(in srgb,var(--mid) 12%,transparent)}
 </style>
-<section class="wrap" aria-label="Rekabet"><div id="rekabet"></div></section>
 
 <style>
 main.wrap{display:flex;flex-wrap:wrap;gap:20px;padding-bottom:40px;align-items:flex-start}
@@ -392,11 +381,6 @@ function kart(k,puan){
 }
 
 
-const REK={
-  'Lisans':{bas24:1470487,bas26:1708329,kont:{'2024/2':1010,'2025/1':1593,'2025/2':1781,'2026/1':977,'2026/2':2180}},
-  'Ön Lisans':{bas24:1205899,bas26:1593198,kont:{'2024/2':498,'2025/1':689,'2025/2':1262,'2026/1':828,'2026/2':1030}},
-  'Ortaöğretim':{bas24:1864867,bas26:2985438,kont:{'2024/2':107,'2025/1':391,'2025/2':689,'2026/1':278,'2026/2':568}}
-};
 const TERCIH_YAPAN={'2026/1':{'Lisans':104148,'Ön Lisans':70990,'Ortaöğretim':74159},'2025/2':{'Lisans':121561,'Ön Lisans':98829,'Ortaöğretim':112325}};
 const sayiOku=v=>{const n=parseInt(String(v||'').replace(/\D/g,''),10);return n>0?n:null};
 const nf=n=>n.toLocaleString('tr-TR');
@@ -441,21 +425,10 @@ function bolumAdlari(c){
   });
 }
 
-function rekabetCiz(){
-  const r=REK[st.duz],n=x=>x.toLocaleString('tr-TR');
-  const art=r.bas24?Math.round((r.bas26/r.bas24-1)*1000)/10:null;
-  const mx=Math.max(...Object.values(r.kont));
-  const satir=Object.entries(r.kont).map(([d,k])=>`<div class="${d==='2026/2'?'bu':''}"><span>${d}</span><i style="width:${k/mx*100}%"></i><b>${n(k)}</b></div>`).join('');
-  $('rekabet').innerHTML=`<h2>Bu dönem rekabet daha yüksek</h2>
-  <p>2026 KPSS ${esc(st.duz==='Ortaöğretim'?'Ortaöğretim':st.duz)} sınavına <b>${n(r.bas26)}</b> kişi başvurdu${art!=null?` (2024'te ${n(r.bas24)}; <b>%${String(art).replace('.',',')} artış</b>)`:''}. Geçmiş tabanlar 2024 KPSS'ye giren daha küçük bir aday grubu içinde oluştu; aday sayısı arttığı için aynı puanın önünde büyük ihtimalle daha fazla kişi olacak. Geçmiş tabanı garanti eşik değil, iyimser bir kıyas noktası olarak düşün ve listene güvenli seçenekler de ekle.</p>
-  <p>Kendi sıralamanı ÖSYM AİS'te “branş bazında sıralama” bölümünden görebilirsin; ÖSYM'ye göre bu sıralama bilgi amaçlıdır ve yerleştirmeyi etkilemez.</p>
-  <p style="font-weight:700;margin-top:10px">Dönemlere göre toplam kontenjan (${esc(st.duz)})</p><div class="kont" aria-label="Dönemlere göre kontenjan">${satir}</div><p style="font-size:13px;color:var(--mut)">Kontenjanın artması rekabeti bir ölçüde dengeler; ama 2026/2 ilk kez 2026 KPSS puanlarıyla yapılan yerleştirme olduğu için tabanların nasıl oluşacağı sonuçlar açıklanınca belli olacak.</p>`;
-}
 
 
 function ciz(){
   if(!V)return;
-  rekabetCiz();
   const puan=puanSay();
   uygunKod=uygunKodlar();
   siraCiz();
