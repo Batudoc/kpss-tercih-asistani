@@ -35,6 +35,9 @@ nav.ust a{white-space:nowrap;font-weight:600;color:var(--ink);text-decoration:no
 nav.ust a:hover{border-bottom-color:var(--acc)}
 
 /* giriş: hızlı başlangıç + takvim */
+.saglikust .wrap{padding-block:24px 26px}
+.saglikust h2{font-size:26px;font-weight:800;margin-bottom:4px}
+.saglikust .ac{margin-bottom:14px}
 .giris{background:var(--sea);border-bottom:2px solid var(--brn)}
 .giris .wrap{padding-block:30px 34px;display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
 @media (max-width:860px){.giris .wrap{grid-template-columns:1fr}}
@@ -149,6 +152,7 @@ a.git:hover,.basla:hover,#onaybtn:hover,.btn.ana:hover{filter:none;box-shadow:0 
 <div class="bant" id="bant" hidden><div class="wrap"><span id="banttext"></span> <a href="https://ais.osym.gov.tr">ais.osym.gov.tr</a></div></div>
 <nav class="ust" aria-label="Sayfa içi"><div class="wrap">
   <b>KPSS tercih asistanı</b>
+  <a href="#saglikalim">Sağlık Bakanlığı</a>
   <a href="#basla">Hızlı başlangıç</a>
   <a href="#donemler">Dönemler</a>
   <a href="#takvim">Takvim</a>
@@ -156,6 +160,12 @@ a.git:hover,.basla:hover,#onaybtn:hover,.btn.ana:hover{filter:none;box-shadow:0 
   <a href="#sss">Sık sorulanlar</a>
   <a href="bilgilendirme.html">Kullanım koşulları</a>
 </div></nav>
+
+<section class="saglikust" id="saglikalim" aria-labelledby="saglikbaslik"><div class="wrap">
+  <h2 id="saglikbaslik">Sağlık Bakanlığı alımları</h2>
+  <p class="ac">Sağlık Bakanlığının sürekli işçi (kura) ve sözleşmeli personel (KPSS) alımları. Başvurmak istediğin alımı seç.</p>
+  <div class="izgara" id="saglik"></div>
+</div></section>
 
 <div class="giris"><div class="wrap">
   <div id="basla">
@@ -203,8 +213,6 @@ a.git:hover,.basla:hover,#onaybtn:hover,.btn.ana:hover{filter:none;box-shadow:0 
     <h3 class="grup">Merkezi atama (ÖSYM, KPSS puanıyla)</h3>
     <div class="izgara" id="merkezi"></div>
     <div class="rekabet" id="rekabet" hidden></div>
-    <h3 class="grup">Sağlık Bakanlığı alımları</h3>
-    <div class="izgara" id="saglik"></div>
     <h3 class="grup">Diğer alımlar (kurumların kendi ilanları)</h3>
     <div class="izgara" id="diger"></div>
   </section>
