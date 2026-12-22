@@ -49,8 +49,25 @@
   ],
   "saglik": [
     {
+      "id": "saglik-isci-2026",
+      "ad": "Sağlık Bakanlığı sürekli işçi (kura)",
+      "yol": "saglik-bakanligi/surekli-isci-2026/",
+      "baslangic": "2026-12-22T00:00:00+03:00",
+      "bitis": "2026-12-28T23:59:59+03:00",
+      "kadro": 8939,
+      "kadroYazi": "sürekli işçi kadrosu",
+      "aciklama": "Temizlik, güvenlik (silahsız) ve klinik destek elemanı. KPSS puanı yok; il düzeyinde, sınavsız noter kurasıyla belirlenir. Kura 2 Şubat 2027'de Ankara'da.",
+      "dugme": "Şartları ve kadroları gör",
+      "acikYazi": "Başvuru dönemi açık",
+      "kapaliYazi": "Başvuru süresi sona erdi",
+      "baslangicYazi": "Başvuru başlangıcı",
+      "bitisYazi": "Son başvuru",
+      "nereden": "başvurular esube.iskur.gov.tr üzerinden yapılır",
+      "veri": false
+    },
+    {
       "id": "saglik-2026",
-      "ad": "Sağlık Bakanlığı 2026 alımı",
+      "ad": "Sağlık Bakanlığı sözleşmeli personel (KPSS)",
       "yol": "saglik-bakanligi/2026/",
       "durumYazi": "Kılavuz bekleniyor",
       "aciklama": "Bakanlığın 16 Aralık 2026 duyurusuna göre 29.061 sözleşmeli sağlık personeli KPSS puanıyla alınacak. ÖSYM kılavuzu yayımlanınca kadrolar buraya eklenecek; şimdilik 2025'teki iki alımın taban puanlarına bakabilirsin.",
@@ -64,16 +81,28 @@
       "metin": "KPSS-2026/2 tercihleri başladı"
     },
     {
+      "tarih": "2026-12-22",
+      "metin": "Sağlık Bakanlığı 8.939 sürekli işçi alımı başvuruları başladı (İŞKUR)"
+    },
+    {
       "tarih": "2026-12-24T23:59:00+03:00",
-      "metin": "Tercih süresi sona eriyor (süre uzatılmaz)"
+      "metin": "KPSS-2026/2 tercih süresi sona eriyor (süre uzatılmaz)"
+    },
+    {
+      "tarih": "2026-12-28T23:59:59+03:00",
+      "metin": "Sağlık Bakanlığı sürekli işçi alımı son başvuru günü"
     },
     {
       "tarih": "",
-      "metin": "Yerleştirme sonuçları: ÖSYM tarihi henüz duyurmadı"
+      "metin": "KPSS-2026/2 yerleştirme sonuçları: ÖSYM tarihi henüz duyurmadı"
     },
     {
       "tarih": "",
-      "metin": "Sonuçlardan sonraki 10 gün: ÖSYM'ye inceleme başvurusu yapılabilir"
+      "metin": "KPSS-2026/2 sonuçlarından sonraki 10 gün: ÖSYM'ye inceleme başvurusu yapılabilir"
+    },
+    {
+      "tarih": "2027-02-02T09:00:00+03:00",
+      "metin": "Sağlık Bakanlığı sürekli işçi alımı noter kurası (Ankara)"
     }
   ]
 }

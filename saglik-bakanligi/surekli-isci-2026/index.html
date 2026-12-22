@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sağlık Bakanlığı 8.939 sürekli işçi alımı · KPSS tercih asistanı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0e1624);--sea:light-dark(#e6ecf4,#16233a);--ink:light-dark(#152238,#e6ebf2);--mut:light-dark(#5a6678,#9ba8ba);--line:light-dark(#dce2ea,#26354c);--card:light-dark(#ffffff,#121d2f);--acc:light-dark(#1d3a66,#3d66a8);--brn:light-dark(#8c6a2b,#d2ae68);--ok:light-dark(#1f6b45,#74c99a);--mid:light-dark(#8a5a00,#e8c172);--bad:light-dark(#9b1c2c,#f08c98)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.015em}
+a{color:var(--brn)}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.bant{background:var(--acc);color:#fff;font-weight:700;font-size:15px}
+.bant .wrap{padding-block:8px}
+.bant a{color:#fff}
+header{background:var(--sea);border-bottom:2px solid var(--brn)}
+header .wrap{padding-block:22px 20px}
+.iz{font-size:14px;font-weight:600;margin-bottom:6px;color:var(--mut)}.iz a{color:var(--brn)}
+header h1{font-size:clamp(26px,4.6vw,40px);font-weight:800}
+header p{margin:6px 0 0;color:var(--mut);max-width:72ch}
+main{padding-block:22px 40px;display:grid;gap:18px}
+.kutu{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.06)}
+.kutu h2{font-size:22px;font-weight:800;margin-bottom:8px}
+.kutu h3{font-size:17px;font-weight:800;margin:14px 0 6px}
+.kutu p{margin:6px 0 0}
+.kutu ul,.kutu ol{margin:8px 0 0;padding-left:20px}
+.kutu li{margin-bottom:5px}
+.mut{color:var(--mut);font-size:15px}
+.onemli{border-left:5px solid var(--brn)}
+.uyari{border-left:5px solid var(--bad);background:color-mix(in srgb,var(--bad) 6%,var(--card))}
+.rakam{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.rakam div{background:var(--sea);border-radius:10px;padding:10px 12px}
+.rakam b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.rakam span{font-size:13px;color:var(--mut);font-weight:700}
+.takvim{list-style:none;margin:10px 0 0!important;padding:0!important;border-left:2px solid var(--line);margin-left:6px!important}
+.takvim li{position:relative;padding:0 0 12px 16px}
+.takvim li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--brn)}
+.takvim li.gecti::before{background:var(--brn)}
+.takvim li.siradaki::before{background:var(--acc);border-color:var(--acc)}
+.takvim b{display:block;font-size:14px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+label.e{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+input[type=date],input[type=text],input[type=number],select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+.kontrol{margin-top:12px;display:grid;gap:6px}
+.kontrol label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;cursor:pointer}
+.kontrol input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--acc)}
+.sonuc{margin-top:14px;padding:14px 16px;border-radius:12px;font-size:15px}
+.sonuc.ok{background:color-mix(in srgb,var(--ok) 12%,transparent);border-left:5px solid var(--ok)}
+.sonuc.no{background:color-mix(in srgb,var(--bad) 10%,transparent);border-left:5px solid var(--bad)}
+.sonuc.bek{background:var(--sea);border-left:5px solid var(--mut)}
+.sonuc b.bas{display:block;font-size:17px;margin-bottom:4px}
+.sonuc ul{margin:6px 0 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--mut);font-size:13px;cursor:pointer;user-select:none;white-space:nowrap}
+td.s,th.s{text-align:right}
+tr.sec td{background:color-mix(in srgb,var(--acc) 10%,transparent);font-weight:700}
+tfoot td{font-weight:800;border-top:2px solid var(--line)}
+.tablo{overflow-x:auto;margin-top:12px}
+.hesap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px;align-items:end}
+footer{border-top:1.5px solid var(--line);padding-block:18px 34px;font-size:14px;color:var(--mut)}
+footer p{margin:0 0 6px}
+#onaydlg{max-width:560px;width:calc(100% - 32px);border:2px solid var(--brn);border-radius:14px;padding:22px;background:var(--card);color:var(--ink)}
+#onaydlg::backdrop{background:rgba(15,23,42,.55)}
+#onaydlg h2{font-size:22px;font-weight:800;margin-bottom:8px}
+#onaydlg ul{margin:8px 0 14px;padding-left:20px;font-size:15px;line-height:1.5}
+#onaybtn{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:800;font-size:16px}
+</style>
+</head>
+<body>
+<div class="bant"><div class="wrap" id="bant">Başvurular 22–28 Aralık 2026 tarihleri arasında yalnızca <a href="https://esube.iskur.gov.tr">esube.iskur.gov.tr</a> üzerinden yapılır.</div></div>
+<header><div class="wrap">
+  <nav class="iz" aria-label="Konum"><a href="../../">Ana sayfa</a> <span aria-hidden="true">›</span> <a href="../../#donemler">Sağlık Bakanlığı</a> <span aria-hidden="true">›</span> <span>Sürekli işçi alımı</span></nav>
+  <h1>Sağlık Bakanlığı 8.939 sürekli işçi alımı</h1>
+  <p>Temizlik görevlisi, güvenlik görevlisi (silahsız) ve klinik destek elemanı (hastane) kadroları. Bu alımda KPSS puanı yok; adaylar sınavsız, noter kurasıyla belirlenir.</p>
+</div></header>
+
+<main class="wrap">
+  <section class="kutu onemli" aria-labelledby="ozetb">
+    <h2 id="ozetb">Kısaca nasıl işliyor?</h2>
+    <ul>
+      <li><b>Başvuru:</b> İŞKUR e-şube (esube.iskur.gov.tr) üzerinden, 22–28 Aralık 2026 arasında.</li>
+      <li><b>Yalnızca kendi ilin:</b> Alımlar il düzeyinde yapılır; Adrese Dayalı Nüfus Kayıt Sistemi'nde (ikametgâh) kayıtlı adresin dikkate alınır.</li>
+      <li><b>Tek başvuru:</b> Yalnızca bir işyeri ve bir mesleğe başvurabilirsin.</li>
+      <li><b>Kura:</b> Sınav yok. İŞKUR'un bildirdiği başvuranlar arasından, ilan edilen kadro sayısı kadar asıl ve aynı sayıda yedek aday noter kurasıyla belirlenir. Kura 2 Şubat 2027'de Ankara'da çekilecek.</li>
+      <li><b>Puan ya da öğrenim avantaj değil:</b> Aynı meslek için daha yüksek öğrenim düzeyinden mezun olmak kurada öncelik sağlamaz. Yönetmelikteki "işe göndermede öncelikli olanlar" ifadesi de bu alımda tek başına bir hak sağlamaz.</li>
+      <li><b>Duyurular:</b> Kura yeri, sonuçlar, asıl ve yedek listeler yalnızca <a href="https://yhgm.saglik.gov.tr">yhgm.saglik.gov.tr</a> adresinde ilan edilir; ayrıca tebligat yapılmaz.</li>
+    </ul>
+    <div class="rakam">
+      <div><b>8.939</b><span>toplam kadro</span></div>
+      <div><b>7.209</b><span>temizlik görevlisi</span></div>
+      <div><b>874</b><span>güvenlik görevlisi (silahsız)</span></div>
+      <div><b>856</b><span>klinik destek elemanı (hastane)</span></div>
+      <div><b>56</b><span>ilde kadro var</span></div>
+    </div>
+  </section>
+
+  <section class="kutu" aria-labelledby="takvimb">
+    <h2 id="takvimb">Takvim</h2>
+    <ol class="takvim" id="takvim"></ol>
+  </section>
+
+  <section class="kutu" aria-labelledby="uygunb">
+    <h2 id="uygunb">Başvurabilir miyim?</h2>
+    <p class="mut">Bilgilerin yalnızca bu sayfada hesaplanır, hiçbir yere gönderilmez ve kaydedilmez.</p>
+    <div class="form">
+      <div><label class="e" for="meslek">Meslek</label><select id="meslek">
+        <option value="">Seç</option>
+        <option value="T">Temizlik görevlisi</option>
+        <option value="G">Güvenlik görevlisi (silahsız)</option>
+        <option value="K">Klinik destek elemanı (hastane)</option>
+      </select></div>
+      <div><label class="e" for="il">İkamet ettiğin il (nüfus kayıtlı adres)</label><select id="il"><option value="">Seç</option></select></div>
+      <div><label class="e" for="dogum">Doğum tarihin</label><input type="date" id="dogum" min="1950-01-01" max="2015-12-31"></div>
+      <div><label class="e" for="ogrenim">En yüksek mezuniyetin</label><select id="ogrenim">
+        <option value="">Seç</option>
+        <option value="0">İlkokul (5 yıllık) mezunu değilim</option>
+        <option value="1">İlkokul (en az 5 yıllık; yetişkinler II. kademe dahil)</option>
+        <option value="2">İlköğretim / ortaokul (8 yıllık)</option>
+        <option value="3">Ortaöğretim (lise)</option>
+        <option value="4">Ön lisans</option>
+        <option value="5">Lisans</option>
+      </select></div>
+    </div>
+    <div class="kontrol" id="ozelkosul"></div>
+    <div class="kontrol">
+      <label><input type="checkbox" id="k_genel"> <span>T.C. vatandaşıyım; kamu haklarından mahrum değilim; kamu kurumlarındaki görevimden veya meslekten disiplin yoluyla ihraç edilmedim.</span></label>
+      <label><input type="checkbox" id="k_emekli"> <span>Hiçbir sosyal güvenlik kurumundan emeklilik, yaşlılık veya malullük aylığı almıyorum.</span></label>
+      <label><input type="checkbox" id="k_sb"> <span>Şu an Sağlık Bakanlığı merkez veya taşra teşkilatında sürekli işçi kadrosunda çalışmıyorum.</span></label>
+    </div>
+    <div id="sonuc" class="sonuc bek" aria-live="polite"></div>
+  </section>
+
+  <section class="kutu" aria-labelledby="kadrob">
+    <h2 id="kadrob">İllere göre kadrolar</h2>
+    <p class="mut">Sağlık Bakanlığının yayımladığı "Sürekli İşçi Kadro ve Meslekler Listesi"ne göre. Görev yeri, il sağlık müdürlüklerince belirlenecek.</p>
+    <div class="form">
+      <div><label class="e" for="fil">İl ara</label><input type="text" id="fil" placeholder="ör. İzmir"></div>
+      <div><label class="e" for="fmeslek">Meslek</label><select id="fmeslek"><option value="">Tüm meslekler</option><option value="T">Temizlik görevlisi</option><option value="G">Güvenlik görevlisi (silahsız)</option><option value="K">Klinik destek elemanı (hastane)</option></select></div>
+    </div>
+    <div class="tablo"><table id="tablo">
+      <thead><tr><th data-s="il">İl</th><th class="s" data-s="T">Temizlik</th><th class="s" data-s="G">Güvenlik</th><th class="s" data-s="K">Klinik destek</th><th class="s" data-s="top">Toplam</th></tr></thead>
+      <tbody></tbody><tfoot></tfoot>
+    </table></div>
+    <p class="mut" id="ilsiz"></p>
+  </section>
+
+  <section class="kutu" aria-labelledby="sansb">
+    <h2 id="sansb">Kura şansı nasıl hesaplanır?</h2>
+    <p>Kura rastgele çekildiği için şansın, ilindeki o meslek için açılan kadro sayısının başvuran sayısına oranıdır. İlan edilen kadro kadar asıl, aynı sayıda yedek belirlenir.</p>
+    <p class="mut">Her il ve meslek için kaç kişinin başvurduğu henüz bilinmiyor; açıklanırsa buraya ekleyeceğiz. Aşağıya kendi tahminini girerek kaba bir fikir edinebilirsin.</p>
+    <div class="hesap">
+      <div><label class="e" for="hkadro">Kadro sayısı</label><input type="number" id="hkadro" min="1" placeholder="ör. 77"></div>
+      <div><label class="e" for="hbasvuru">Tahmini başvuru sayısı</label><input type="number" id="hbasvuru" min="1" placeholder="ör. 5000"></div>
+    </div>
+    <div class="sonuc bek" id="hsonuc" aria-live="polite">Kadro ve başvuru sayısını gir.</div>
+  </section>
+
+  <section class="kutu uyari" aria-labelledby="dikkatb">
+    <h2 id="dikkatb">Dikkat</h2>
+    <ul>
+      <li>Başvurmadan önce ilan metnini ve kadro listesini kendin oku. Bu sayfa yalnızca bir özettir.</li>
+      <li>Beyanlarının sorumluluğu sana aittir. Yanlış ya da yanıltıcı beyanda bulunanlar yerleştirmeden doğan tüm haklarını kaybeder; şartları taşımayanların ataması yapılmaz, yapılmışsa iptal edilir.</li>
+      <li>Kurada asıl çıkanların belgeleri kontrol edilir. Görevini devamlı yapmaya engel sağlık sorunu olmadığına dair belge ve arşiv araştırması şartı atamadan önce aranır.</li>
+      <li>Sürekli işçi kadrolarına atananlar yasal asgari ücretle göreve başlatılır.</li>
+    </ul>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p>Kaynak: Sağlık Bakanlığı Yönetim Hizmetleri Genel Müdürlüğü, "Taşra Teşkilatı Hizmet Birimlerinde İstihdam Edilmek Üzere 8.939 Sürekli İşçi Alım İlanı" (22 Aralık 2026), ilan metni ve sürekli işçi kadro ve meslekler listesi.</p>
+  <p><a href="https://yhgm.saglik.gov.tr/TR-129336/tasra-teskilati-hizmet-birimlerinde-istihdam-edilmek-uzere-8939-surekli-isci-alim-ilani.html">Resmî ilan sayfası</a> · <a href="https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx">İŞKUR ilan sorgulama</a> · <a href="../../">Ana sayfa</a> · <a href="../../bilgilendirme.html">Kullanım koşulları</a></p>
+</div></footer>
+
+<dialog id="onaydlg" aria-labelledby="onaybaslik">
+  <h2 id="onaybaslik">Başlamadan önce</h2>
+  <ul>
+    <li>Bu site <b>resmî değildir</b>; Sağlık Bakanlığı, İŞKUR ve ÖSYM ile bağlantısı yoktur.</li>
+    <li>Şartların kontrolü ve başvuru kararı <b>sana aittir</b>; doğru bilgi her zaman resmî ilan metnidir.</li>
+    <li>Her kadronun <b>aranan niteliklerini ilandan kendin oku</b> ve başvurunu ona göre yap.</li>
+    <li>Site ad, kimlik numarası veya şifre istemez.</li>
+  </ul>
+  <p style="margin:0 0 12px;padding:10px 12px;border-radius:8px;border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent);font-size:15px;font-weight:700">Sitenin hazırlayıcısı, sitedeki bilgilerin ve tahminlerin kullanılmasından, başvuru, kura ve atama sonuçlarından doğabilecek hiçbir sonuç için hiçbir sorumluluk kabul etmez.</p>
+  <p style="margin:0 0 14px;font-size:14px">Ayrıntılar: <a href="../../bilgilendirme.html">Kullanım koşulları ve gizlilik</a></p>
+  <button id="onaybtn" type="button" autofocus>Okudum, anladım ve kabul ediyorum</button>
+</dialog>
+<script>
+{
+  const d=document.getElementById('onaydlg');
+  let kabul=false;try{kabul=sessionStorage.getItem('kpss-onay-oturum')==='1'}catch(e){}
+  if(d&&!kabul&&typeof d.showModal==='function'){d.showModal()}
+  d&&d.addEventListener('cancel',e=>e.preventDefault());
+  document.getElementById('onaybtn').addEventListener('click',()=>{try{sessionStorage.setItem('kpss-onay-oturum','1')}catch(e){}d.close()});
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const nf=n=>Number(n).toLocaleString('tr-TR');
+// Kaynak: Sürekli İşçi Kadro ve Meslekler Listesi (118 satır, 8.939 kadro). T: temizlik, G: güvenlik (silahsız), K: klinik destek (hastane)
+const KADRO=[["ADANA","K",21],["ADANA","T",18],["ADIYAMAN","K",8],["ADIYAMAN","G",12],["ADIYAMAN","T",77],["AFYONKARAHİSAR","K",12],["AFYONKARAHİSAR","T",22],["AĞRI","T",20],["AMASYA","T",12],["ANKARA","T",23],["ANTALYA","K",29],["ANTALYA","G",23],["ANTALYA","T",251],["AYDIN","K",12],["AYDIN","T",65],["BALIKESİR","T",85],["BARTIN","K",12],["BARTIN","G",8],["BARTIN","T",67],["BAYBURT","K",8],["BAYBURT","G",8],["BAYBURT","T",27],["BİNGÖL","K",32],["BİNGÖL","G",53],["BİNGÖL","T",238],["BURDUR","T",11],["BURSA","K",26],["BURSA","G",42],["BURSA","T",222],["ÇANAKKALE","T",18],["ÇORUM","T",38],["DİYARBAKIR","K",16],["DİYARBAKIR","G",9],["DİYARBAKIR","T",57],["DÜZCE","G",7],["DÜZCE","T",56],["EDİRNE","T",33],["GAZİANTEP","K",7],["GAZİANTEP","G",11],["GİRESUN","T",11],["HAKKARİ","T",37],["HATAY","G",9],["HATAY","T",23],["İSTANBUL","K",65],["İSTANBUL","G",42],["İSTANBUL","T",1351],["İZMİR","K",34],["İZMİR","G",8],["İZMİR","T",54],["KAHRAMANMARAŞ","K",17],["KAHRAMANMARAŞ","G",32],["KAHRAMANMARAŞ","T",113],["KARAMAN","K",17],["KARAMAN","G",15],["KARAMAN","T",151],["KASTAMONU","T",35],["KIRIKKALE","T",18],["KIRKLARELİ","T",23],["KIRŞEHİR","K",31],["KIRŞEHİR","G",25],["KIRŞEHİR","T",143],["KOCAELİ","G",12],["KOCAELİ","T",84],["KONYA","K",16],["KONYA","T",87],["KÜTAHYA","K",12],["KÜTAHYA","G",10],["KÜTAHYA","T",46],["MALATYA","T",36],["MANİSA","K",35],["MANİSA","G",12],["MANİSA","T",85],["MARDİN","T",37],["MERSİN","K",11],["MERSİN","G",9],["MERSİN","T",15],["MUĞLA","K",12],["MUĞLA","T",65],["MUŞ","K",9],["MUŞ","G",12],["MUŞ","T",63],["NEVŞEHİR","T",20],["NİĞDE","T",34],["ORDU","K",16],["ORDU","T",82],["OSMANİYE","K",8],["OSMANİYE","G",12],["OSMANİYE","T",111],["RİZE","K",87],["RİZE","G",167],["RİZE","T",762],["SAKARYA","K",95],["SAKARYA","G",112],["SAKARYA","T",897],["SAMSUN","K",23],["SAMSUN","G",32],["SAMSUN","T",224],["SİİRT","K",27],["SİİRT","G",29],["SİİRT","T",227],["SİVAS","T",39],["ŞANLIURFA","K",37],["ŞANLIURFA","G",28],["ŞANLIURFA","T",233],["ŞIRNAK","K",12],["ŞIRNAK","G",12],["ŞIRNAK","T",85],["TEKİRDAĞ","K",12],["TEKİRDAĞ","G",12],["TEKİRDAĞ","T",113],["TRABZON","K",77],["TRABZON","G",102],["TRABZON","T",523],["UŞAK","T",24],["YOZGAT","K",11],["ZONGULDAK","K",9],["ZONGULDAK","G",9],["ZONGULDAK","T",18]];
+const MAD={T:'Temizlik görevlisi',G:'Güvenlik görevlisi (silahsız)',K:'Klinik destek elemanı (hastane)'};
+const TR81=['ADANA','ADIYAMAN','AFYONKARAHİSAR','AĞRI','AKSARAY','AMASYA','ANKARA','ANTALYA','ARDAHAN','ARTVİN','AYDIN','BALIKESİR','BARTIN','BATMAN','BAYBURT','BİLECİK','BİNGÖL','BİTLİS','BOLU','BURDUR','BURSA','ÇANAKKALE','ÇANKIRI','ÇORUM','DENİZLİ','DİYARBAKIR','DÜZCE','EDİRNE','ELAZIĞ','ERZİNCAN','ERZURUM','ESKİŞEHİR','GAZİANTEP','GİRESUN','GÜMÜŞHANE','HAKKARİ','HATAY','IĞDIR','ISPARTA','İSTANBUL','İZMİR','KAHRAMANMARAŞ','KARABÜK','KARAMAN','KARS','KASTAMONU','KAYSERİ','KİLİS','KIRIKKALE','KIRKLARELİ','KIRŞEHİR','KOCAELİ','KONYA','KÜTAHYA','MALATYA','MANİSA','MARDİN','MERSİN','MUĞLA','MUŞ','NEVŞEHİR','NİĞDE','ORDU','OSMANİYE','RİZE','SAKARYA','SAMSUN','ŞANLIURFA','SİİRT','SİNOP','ŞIRNAK','SİVAS','TEKİRDAĞ','TOKAT','TRABZON','TUNCELİ','UŞAK','VAN','YALOVA','YOZGAT','ZONGULDAK'];
+const IL={};for(const [il,m,n] of KADRO){(IL[il]=IL[il]||{T:0,G:0,K:0});IL[il][m]+=n}
+const ILLER=Object.keys(IL).sort((a,b)=>a.localeCompare(b,'tr'));
+const YOK=TR81.filter(i=>!IL[i]);
+
+// Takvim
+const SIMDI=Date.now(),T=[['2026-12-22T00:00:00+03:00','22 Aralık 2026','Başvurular başladı (İŞKUR e-şube)'],['2026-12-28T23:59:59+03:00','28 Aralık 2026','Son başvuru günü'],['2027-02-02T09:00:00+03:00','2 Şubat 2027, 09.00–18.00','Noter kurası (Ankara). Sonuçlar yhgm.saglik.gov.tr\'de ilan edilecek']];
+const sira=T.findIndex(x=>Date.parse(x[0])>SIMDI);
+$('takvim').innerHTML=T.map((x,i)=>`<li class="${Date.parse(x[0])<=SIMDI?'gecti':(i===sira?'siradaki':'')}"><b>${x[1]}</b>${esc(x[2])}</li>`).join('');
+if(SIMDI>Date.parse(T[1][0]))$('bant').innerHTML='Başvuru süresi 28 Aralık 2026\'da sona erdi. Kura 2 Şubat 2027\'de Ankara\'da çekilecek; sonuçlar <a href="https://yhgm.saglik.gov.tr">yhgm.saglik.gov.tr</a> adresinde ilan edilecek.';
+
+// Uygunluk
+$('il').innerHTML='<option value="">Seç</option>'+TR81.map(i=>`<option>${esc(i)}</option>`).join('');
+const OZEL={G:[['g_kart','5188 sayılı Kanun gereğince geçerliliği devam eden özel güvenlik kimlik kartım var (silahlı kart da kabul edilir).'],['g_engel','Engelli veya eski hükümlü değilim.'],['g_5188','5188 sayılı Kanunun 10. maddesinin 1. fıkrasının (d) bendinin (1), (2), (3) alt bentleri ile (g) ve (h) bentlerindeki şartları taşıyorum.']],
+  K:[['k_dal','Ortaöğretim kurumlarının sağlık hizmetleri alanında hemşire yardımcılığı, ebe yardımcılığı veya sağlık bakım teknisyenliği dalından mezunum.']]};
+function ozelCiz(){const m=$('meslek').value;$('ozelkosul').innerHTML=(OZEL[m]||[]).map(([id,t])=>`<label><input type="checkbox" id="${id}"> <span>${esc(t)}</span></label>`).join('');document.querySelectorAll('#ozelkosul input').forEach(x=>x.addEventListener('change',degerlendir))}
+const yasUygun=v=>{if(!v)return null;return v>='1986-12-22'&&v<='2008-12-28'};
+function degerlendir(){
+  const m=$('meslek').value,il=$('il').value,dg=$('dogum').value,og=$('ogrenim').value;
+  const eksik=[],engel=[],tamam=[];
+  if(!m)eksik.push('meslek');if(!il)eksik.push('il');if(!dg)eksik.push('doğum tarihi');if(og==='')eksik.push('mezuniyet');
+  if(dg){if(dg<'1986-12-22')engel.push('Başvuru tarihinin ilk günü (22.12.2026) itibarıyla 40 yaşını doldurmamış olmak gerekiyor; 22.12.1986 ve sonrası doğumlular başvurabilir.');else if(dg>'2008-12-28')engel.push('Son başvuru günü (28.12.2026) itibarıyla 18 yaşını tamamlamış olmak gerekiyor.');else tamam.push('Yaş şartını karşılıyorsun.')}
+  if(og!==''&&m){const o=+og;
+    if(m==='T'){o>=1?tamam.push('Temizlik görevlisi için öğrenim şartı en az 5 yıllık ilkokul; karşılıyorsun.'):engel.push('Temizlik görevlisi için en az 5 yıllık ilkokul (yetişkinler II. kademe eğitimi başarı belgesi dahil) mezunu olmak gerekiyor.')}
+    if(m==='G'){o>=2?tamam.push('Güvenlik görevlisi için öğrenim şartı en az 8 yıllık ilköğretim/ortaokul; karşılıyorsun.'):engel.push('Güvenlik görevlisi için en az 8 yıllık ilköğretim veya ortaokul mezunu olmak gerekiyor.')}
+    if(m==='K'){o>=3?tamam.push('Klinik destek elemanı için ortaöğretim (lise) mezunu olmak gerekiyor; ayrıca belirli bir daldan mezun olmalısın (aşağıdaki kutu).'):engel.push('Klinik destek elemanı için ortaöğretim kurumlarının belirli sağlık dallarından mezun olmak gerekiyor.')}
+  }
+  if(m==='K'&&og!==''&&+og>3)tamam.push('Not: Bu kadro için aranan mezuniyet ortaöğretim (lise) dalıdır. Ön lisans veya lisans mezunuysan, aranan lise dalından da mezun olup olmadığını kontrol et.');
+  if(il&&m){const n=(IL[il]||{})[m]||0;if(n)tamam.push(`${il} ilinde ${MAD[m].toLocaleLowerCase('tr')} için ${nf(n)} kadro var.`);else engel.push(`${il} ilinde ${MAD[m].toLocaleLowerCase('tr')} kadrosu açılmamış. Başvurular il düzeyinde ve nüfus kayıtlı adresine göre yapıldığından bu meslek için başvuramazsın.`)}
+  const kut=[...document.querySelectorAll('#ozelkosul input'),$('k_genel'),$('k_emekli'),$('k_sb')];
+  const isaretsiz=kut.filter(x=>!x.checked);
+  const s=$('sonuc');
+  if(eksik.length){s.className='sonuc bek';s.innerHTML=`<b class="bas">Bilgileri tamamla</b>Eksik: ${esc(eksik.join(', '))}.`;return}
+  if(engel.length){s.className='sonuc no';s.innerHTML=`<b class="bas">Bu seçimle başvuru şartlarını karşılamıyor görünüyorsun</b><ul>${engel.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${tamam.length?`<ul>${tamam.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`;return}
+  if(isaretsiz.length){s.className='sonuc bek';s.innerHTML=`<b class="bas">Şimdiye kadar uygun görünüyor</b><ul>${tamam.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>Kalan ${isaretsiz.length} şartı yukarıdaki kutulardan kontrol et; sağlamadığın bir şart varsa başvurma.`;return}
+  const n=IL[il][m];
+  s.className='sonuc ok';s.innerHTML=`<b class="bas">Girdiğin bilgilere göre başvurabilirsin</b><ul>${tamam.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>Kurada ${nf(n)} asıl ve ${nf(n)} yedek aday belirlenecek. Başvuruyu 28 Aralık 2026'ya kadar esube.iskur.gov.tr üzerinden yap ve ilan metnini mutlaka kendin de oku.`;
+  $('hkadro').value=n;hesapla();
+}
+$('meslek').addEventListener('change',()=>{ozelCiz();degerlendir()});
+['il','dogum','ogrenim'].forEach(id=>$(id).addEventListener('input',degerlendir));
+['k_genel','k_emekli','k_sb'].forEach(id=>$(id).addEventListener('change',degerlendir));
+
+// Kadro tablosu
+let sirala='il',ters=false;
+function tablo(){
+  const q=norm($('fil').value),fm=$('fmeslek').value,secIl=$('il').value;
+  let L=ILLER.filter(i=>norm(i).includes(q)).map(i=>({il:i,...IL[i],top:IL[i].T+IL[i].G+IL[i].K}));
+  if(fm)L=L.filter(x=>x[fm]>0);
+  L.sort((a,b)=>sirala==='il'?a.il.localeCompare(b.il,'tr'):(b[sirala]-a[sirala])||a.il.localeCompare(b.il,'tr'));
+  if(ters)L.reverse();
+  const c=v=>v?nf(v):'—';
+  document.querySelector('#tablo tbody').innerHTML=L.map(x=>`<tr class="${x.il===secIl?'sec':''}"><td>${esc(x.il)}</td><td class="s">${c(x.T)}</td><td class="s">${c(x.G)}</td><td class="s">${c(x.K)}</td><td class="s">${nf(x.top)}</td></tr>`).join('')||'<tr><td colspan="5">Eşleşen il yok.</td></tr>';
+  const S=k=>L.reduce((s,x)=>s+x[k],0);
+  document.querySelector('#tablo tfoot').innerHTML=`<tr><td>Toplam (${L.length} il)</td><td class="s">${nf(S('T'))}</td><td class="s">${nf(S('G'))}</td><td class="s">${nf(S('K'))}</td><td class="s">${nf(S('top'))}</td></tr>`;
+  $('ilsiz').textContent=`Bu alımda kadro açılmayan iller (${YOK.length}): ${YOK.join(', ')}.`;
+}
+document.querySelectorAll('#tablo th').forEach(th=>th.addEventListener('click',()=>{const s=th.dataset.s;ters=sirala===s?!ters:false;sirala=s;tablo()}));
+$('fil').addEventListener('input',tablo);$('fmeslek').addEventListener('change',tablo);$('il').addEventListener('change',tablo);
+
+// Şans hesabı
+function hesapla(){
+  const k=+$('hkadro').value,b=+$('hbasvuru').value,s=$('hsonuc');
+  if(!(k>0)||!(b>0)){s.className='sonuc bek';s.textContent='Kadro ve başvuru sayısını gir.';return}
+  if(b<=k){s.className='sonuc ok';s.innerHTML='<b class="bas">Başvuran sayısı kadro sayısından az ya da eşitse</b>şartları taşıyan herkes asıl listeye girer.';return}
+  const a=k/b*100,y=Math.min(2*k,b)/b*100,f=v=>v.toLocaleString('tr-TR',{maximumFractionDigits:v<1?2:1});
+  s.className='sonuc bek';s.innerHTML=`<b class="bas">Asıl çıkma ihtimali yaklaşık %${f(a)}</b>Yaklaşık her ${nf(Math.round(b/k))} başvurandan biri asıl olur. Yedek listeye girme dahil ihtimal yaklaşık %${f(y)}. Yedekler, asıllardan atanmayan ya da ayrılan olursa sırayla çağrılır. Bu yalnızca senin girdiğin tahmine dayanan bir hesaptır.`;
+}
+['hkadro','hbasvuru'].forEach(id=>$(id).addEventListener('input',hesapla));
+tablo();degerlendir();
+}
+</script>
+</body>
+</html>

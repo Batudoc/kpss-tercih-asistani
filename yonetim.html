@@ -210,6 +210,7 @@ async function durumKontrol(){
     let n=null,k=null;if(v&&v.duzeyler){n=0;k=0;for(const d of Object.values(v.duzeyler)){if(d.kadrolar){n+=d.kadrolar.length;k+=d.kadrolar.reduce((a,b)=>a+b.a,0)}else if(d.kayitlar){n+=d.kayitlar.length;k+=d.kayitlar.reduce((a,b)=>a+b[6],0)}}}
     ekle(s===200?'ok':'no',`${esc(x.ad)} sayfası: ${s===200?'açılıyor':'açılmıyor (durum '+s+')'}`);
     if(v){const tut=(!x.kadro||x.kadro===n)&&(!x.kontenjan||x.kontenjan===k);ekle(tut?'ok':'uy',`${esc(x.ad)} verisi: ${nf(n)} kadro, ${nf(k)} kontenjan${tut?'':` — kartta ${x.kadro?nf(x.kadro):'?'} / ${x.kontenjan?nf(x.kontenjan):'?'} yazıyor, Dönemler sekmesinden düzelt`}`)}
+    else if(x.veri===false)ekle('bk',`${esc(x.ad)}: ayrı veri dosyası yok (kadrolar sayfanın içinde)`);
     else ekle(x.yol.startsWith('http')?'bk':'no',`${esc(x.ad)} verisi (veri.json) okunamadı`);
     const n0=Date.now(),b=tarihZ(x.baslangic),bt=tarihZ(x.bitis);
     let dt='Tarih girilmemiş';if(bt!=null){if(n0>bt)dt='Tercih süresi bitti';else if(b!=null&&n0<b)dt=`Başlamasına ${Math.ceil((b-n0)/864e5)} gün`;else{const h=Math.floor((bt-n0)/36e5);dt=`Bitmesine ${Math.floor(h/24)} gün ${h%24} saat`}}

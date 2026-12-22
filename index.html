@@ -203,7 +203,7 @@ a.git:hover,.basla:hover,#onaybtn:hover,.btn.ana:hover{filter:none;box-shadow:0 
     <h3 class="grup">Merkezi atama (ÖSYM, KPSS puanıyla)</h3>
     <div class="izgara" id="merkezi"></div>
     <div class="rekabet" id="rekabet" hidden></div>
-    <h3 class="grup">Sağlık Bakanlığı sözleşmeli personel (ÖSYM, KPSS puanıyla)</h3>
+    <h3 class="grup">Sağlık Bakanlığı alımları</h3>
     <div class="izgara" id="saglik"></div>
     <h3 class="grup">Diğer alımlar (kurumların kendi ilanları)</h3>
     <div class="izgara" id="diger"></div>
@@ -292,9 +292,9 @@ const simdi=()=>Date.now();
 function donemDurum(x){
   const n=simdi(),b=tarihZ(x.baslangic),s=tarihZ(x.bitis);
   if(b==null&&s==null)return {k:'bekleniyor',t:x.durumYazi||'Kılavuz bekleniyor'};
-  if(s!=null&&n>s)return {k:'kapali',t:'Tercih dönemi sona erdi'};
-  if(b!=null&&n<b)return {k:'yakin',t:'Tercih başlangıcı: '+tarihYaz(x.baslangic)};
-  return {k:'acik',t:'Tercih dönemi açık'};
+  if(s!=null&&n>s)return {k:'kapali',t:x.kapaliYazi||'Tercih dönemi sona erdi'};
+  if(b!=null&&n<b)return {k:'yakin',t:(x.baslangicYazi||'Tercih başlangıcı')+': '+tarihYaz(x.baslangic)};
+  return {k:'acik',t:x.acikYazi||'Tercih dönemi açık'};
 }
 function hedefSec(){
   const m=(DON&&DON.merkezi)||[];
@@ -304,12 +304,12 @@ function kartlar(){
   const m=DON.merkezi||[],dg=DON.diger||[],sg=DON.saglik||[];
   const kart=x=>{const d=donemDurum(x),ak=x===hedef&&d.k!=='kapali';
     return `<article class="kart${ak?' aktif':''}"><span class="durum ${d.k==='acik'?'':d.k}">${esc(d.t)}</span><h3>${esc(x.ad)}</h3>
-    ${x.bitis?`<p>Son tercih: ${esc(tarihYaz(x.bitis))}${x.yol&&x.yol.startsWith('merkezi')?' · tercihler ais.osym.gov.tr üzerinden yapılır':''}.</p>`:''}
-    ${x.kadro?`<p class="sayi">${Number(x.kadro).toLocaleString('tr-TR')} kadro${x.kontenjan?' · '+Number(x.kontenjan).toLocaleString('tr-TR')+' kişilik kontenjan':''}</p>`:''}
+    ${x.bitis?`<p>${esc(x.bitisYazi||'Son tercih')}: ${esc(tarihYaz(x.bitis))}${x.nereden?' · '+esc(x.nereden):(x.yol&&x.yol.startsWith('merkezi')?' · tercihler ais.osym.gov.tr üzerinden yapılır':'')}.</p>`:''}
+    ${x.kadro?`<p class="sayi">${Number(x.kadro).toLocaleString('tr-TR')} ${x.kadroYazi||'kadro'}${x.kontenjan?' · '+Number(x.kontenjan).toLocaleString('tr-TR')+' kişilik kontenjan':''}</p>`:''}
     ${x.aciklama?`<p>${esc(x.aciklama)}</p>`:''}
     ${x.yol?`<a class="git" href="${esc(x.yol)}">${x.dugme?esc(x.dugme):(d.k==='kapali'?'Dönemi incele':'Tercih asistanını aç')}</a>`:''}</article>`};
   $('merkezi').innerHTML=m.map(kart).join('')+`<article class="kart bos"><h3>Sonraki dönem</h3><p>Yeni merkezi atama kılavuzu yayımlandığında burada ayrı bir dönem olarak açılacak.</p></article>`;
-  $('saglik').innerHTML=sg.length?sg.map(kart).join(''):`<article class="kart bos"><h3>Henüz eklenmedi</h3><p>Sağlık Bakanlığının sözleşmeli personel alımları burada ayrı olarak listelenecek.</p></article>`;
+  $('saglik').innerHTML=sg.length?sg.map(kart).join(''):`<article class="kart bos"><h3>Henüz eklenmedi</h3><p>Sağlık Bakanlığının alımları burada ayrı olarak listelenecek.</p></article>`;
   $('diger').innerHTML=dg.length?dg.map(kart).join(''):`<article class="kart bos"><h3>Henüz eklenmedi</h3><p>Kurumların kendi ilanları eklendiğinde burada, merkezi atamadan ayrı olarak listelenecek.</p></article>`;
 }
 let rekDuz='Lisans';
