@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0e1624);--sea:light-dark(#e6ecf4,#16233a);--sea2:light-dark(#d5dfeb,#1b2b45);--ink:light-dark(#152238,#e6ebf2);--mut:light-dark(#5a6678,#9ba8ba);--line:light-dark(#dce2ea,#26354c);--card:light-dark(#ffffff,#121d2f);--acc:light-dark(#1d3a66,#3d66a8);--brn:light-dark(#8c6a2b,#d2ae68);--ok:light-dark(#1f6b45,#74c99a);--bad:light-dark(#9b1c2c,#f08c98)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0e1624);--sea:light-dark(#e6ecf4,#16233a);--sea2:light-dark(#d5dfeb,#1b2b45);--ink:light-dark(#152238,#e6ebf2);--mut:light-dark(#5a6678,#9ba8ba);--line:light-dark(#dce2ea,#26354c);--card:light-dark(#ffffff,#121d2f);--acc:light-dark(#1d3a66,#3d66a8);--brn:light-dark(#8c6a2b,#d2ae68);--ok:light-dark(#1f6b45,#74c99a);--bad:light-dark(#9b1c2c,#f08c98);--mid:light-dark(#8a5a00,#e8c172)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -85,6 +85,7 @@ p.ac{margin:0 0 16px;color:var(--mut);max-width:70ch}
 .kart .sayi{color:var(--ink);font-weight:700}
 .durum{align-self:flex-start;font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
 .durum.kapali{background:color-mix(in srgb,var(--mut) 16%,transparent);color:var(--mut)}
+.durum.bekleniyor{background:color-mix(in srgb,var(--mid,#8a5a00) 16%,transparent);color:var(--mid,#8a5a00)}
 .durum.yakin{background:color-mix(in srgb,var(--brn) 16%,transparent);color:var(--brn)}
 .git{margin-top:auto;display:block;text-align:center;min-height:46px;line-height:46px;border-radius:10px;background:var(--acc);color:#fff;font-weight:800;text-decoration:none}
 .kart:not(.aktif) .git{background:none;color:var(--brn);border:1.5px solid var(--brn)}
@@ -202,6 +203,8 @@ a.git:hover,.basla:hover,#onaybtn:hover,.btn.ana:hover{filter:none;box-shadow:0 
     <h3 class="grup">Merkezi atama (ÖSYM, KPSS puanıyla)</h3>
     <div class="izgara" id="merkezi"></div>
     <div class="rekabet" id="rekabet" hidden></div>
+    <h3 class="grup">Sağlık Bakanlığı sözleşmeli personel (ÖSYM, KPSS puanıyla)</h3>
+    <div class="izgara" id="saglik"></div>
     <h3 class="grup">Diğer alımlar (kurumların kendi ilanları)</h3>
     <div class="izgara" id="diger"></div>
   </section>
@@ -288,23 +291,25 @@ if(taslak)$('onizleme').hidden=false;
 const simdi=()=>Date.now();
 function donemDurum(x){
   const n=simdi(),b=tarihZ(x.baslangic),s=tarihZ(x.bitis);
+  if(b==null&&s==null)return {k:'bekleniyor',t:x.durumYazi||'Kılavuz bekleniyor'};
   if(s!=null&&n>s)return {k:'kapali',t:'Tercih dönemi sona erdi'};
   if(b!=null&&n<b)return {k:'yakin',t:'Tercih başlangıcı: '+tarihYaz(x.baslangic)};
   return {k:'acik',t:'Tercih dönemi açık'};
 }
 function hedefSec(){
   const m=(DON&&DON.merkezi)||[];
-  return m.find(x=>donemDurum(x).k==='acik')||m.find(x=>donemDurum(x).k==='yakin')||m[0]||null;
+  return m.find(x=>donemDurum(x).k==='acik')||m.find(x=>donemDurum(x).k==='yakin')||m.find(x=>donemDurum(x).k!=='bekleniyor')||null;
 }
 function kartlar(){
-  const m=DON.merkezi||[],dg=DON.diger||[];
+  const m=DON.merkezi||[],dg=DON.diger||[],sg=DON.saglik||[];
   const kart=x=>{const d=donemDurum(x),ak=x===hedef&&d.k!=='kapali';
     return `<article class="kart${ak?' aktif':''}"><span class="durum ${d.k==='acik'?'':d.k}">${esc(d.t)}</span><h3>${esc(x.ad)}</h3>
     ${x.bitis?`<p>Son tercih: ${esc(tarihYaz(x.bitis))}${x.yol&&x.yol.startsWith('merkezi')?' · tercihler ais.osym.gov.tr üzerinden yapılır':''}.</p>`:''}
     ${x.kadro?`<p class="sayi">${Number(x.kadro).toLocaleString('tr-TR')} kadro${x.kontenjan?' · '+Number(x.kontenjan).toLocaleString('tr-TR')+' kişilik kontenjan':''}</p>`:''}
     ${x.aciklama?`<p>${esc(x.aciklama)}</p>`:''}
-    <a class="git" href="${esc(x.yol)}">${d.k==='kapali'?'Dönemi incele':'Tercih asistanını aç'}</a></article>`};
+    ${x.yol?`<a class="git" href="${esc(x.yol)}">${x.dugme?esc(x.dugme):(d.k==='kapali'?'Dönemi incele':'Tercih asistanını aç')}</a>`:''}</article>`};
   $('merkezi').innerHTML=m.map(kart).join('')+`<article class="kart bos"><h3>Sonraki dönem</h3><p>Yeni merkezi atama kılavuzu yayımlandığında burada ayrı bir dönem olarak açılacak.</p></article>`;
+  $('saglik').innerHTML=sg.length?sg.map(kart).join(''):`<article class="kart bos"><h3>Henüz eklenmedi</h3><p>Sağlık Bakanlığının sözleşmeli personel alımları burada ayrı olarak listelenecek.</p></article>`;
   $('diger').innerHTML=dg.length?dg.map(kart).join(''):`<article class="kart bos"><h3>Henüz eklenmedi</h3><p>Kurumların kendi ilanları eklendiğinde burada, merkezi atamadan ayrı olarak listelenecek.</p></article>`;
 }
 let rekDuz='Lisans';
