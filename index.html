@@ -35,9 +35,14 @@ nav.ust a{white-space:nowrap;font-weight:600;color:var(--ink);text-decoration:no
 nav.ust a:hover{border-bottom-color:var(--acc)}
 
 /* giriş: hızlı başlangıç + takvim */
-.saglikust .wrap{padding-block:24px 26px}
-.saglikust h2{font-size:26px;font-weight:800;margin-bottom:4px}
-.saglikust .ac{margin-bottom:14px}
+html{scroll-behavior:smooth}
+#saglikalim{scroll-margin-top:12px}
+.saglikgit{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 16px;border:1.5px solid var(--brn);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;line-height:1.35}
+.saglikgit:hover{background:color-mix(in srgb,var(--brn) 10%,var(--card))}
+.saglikgit b{color:var(--brn);white-space:nowrap;margin-left:auto}
+.saglikgit small{display:block;font-weight:500;color:var(--mut);font-size:14px}
+.saglikgit span{min-width:0}
+@media (max-width:520px){.saglikgit{flex-direction:column;align-items:flex-start;gap:6px}.saglikgit b{margin-left:0}}
 .giris{background:var(--sea);border-bottom:2px solid var(--brn)}
 .giris .wrap{padding-block:30px 34px;display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
 @media (max-width:860px){.giris .wrap{grid-template-columns:1fr}}
@@ -161,16 +166,11 @@ a.git:hover,.basla:hover,#onaybtn:hover,.btn.ana:hover{filter:none;box-shadow:0 
   <a href="bilgilendirme.html">Kullanım koşulları</a>
 </div></nav>
 
-<section class="saglikust" id="saglikalim" aria-labelledby="saglikbaslik"><div class="wrap">
-  <h2 id="saglikbaslik">Sağlık Bakanlığı alımları</h2>
-  <p class="ac">Sağlık Bakanlığının sürekli işçi (kura) ve sözleşmeli personel (KPSS) alımları. Başvurmak istediğin alımı seç.</p>
-  <div class="izgara" id="saglik"></div>
-</div></section>
-
 <div class="giris"><div class="wrap">
   <div id="basla">
     <h1>Tercihini bilerek yap.</h1>
     <p class="alt">Öğrenim düzeyini, bölümünü ve puanını gir; başvurabileceğin kadroları, her birine en son kaç puanla atama yapıldığını ve şansını gör. Ücretsizdir, kişisel bilgi istemez.</p>
+    <a class="saglikgit" href="#saglikalim"><span>Sağlık Bakanlığı alımına mı başvuracaksın?<small>Sürekli işçi (kura) ve sözleşmeli personel (KPSS) alımları</small></span><b>Sağlık Bakanlığı ↓</b></a>
     <form class="panel" id="hizli" novalidate>
       <h2 id="hizlibaslik">Hızlı başlangıç</h2>
       <div class="seg" role="group" aria-label="Öğrenim düzeyi" id="duz">
@@ -213,6 +213,8 @@ a.git:hover,.basla:hover,#onaybtn:hover,.btn.ana:hover{filter:none;box-shadow:0 
     <h3 class="grup">Merkezi atama (ÖSYM, KPSS puanıyla)</h3>
     <div class="izgara" id="merkezi"></div>
     <div class="rekabet" id="rekabet" hidden></div>
+    <h3 class="grup" id="saglikalim">Sağlık Bakanlığı alımları</h3>
+    <div class="izgara" id="saglik"></div>
     <h3 class="grup">Diğer alımlar (kurumların kendi ilanları)</h3>
     <div class="izgara" id="diger"></div>
   </section>
