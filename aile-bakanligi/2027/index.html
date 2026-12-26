@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aile ve Sosyal Hizmetler Bakanlığı alımı · KPSS tercih asistanı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0e1624);--sea:light-dark(#e6ecf4,#16233a);--ink:light-dark(#152238,#e6ebf2);--mut:light-dark(#5a6678,#9ba8ba);--line:light-dark(#dce2ea,#26354c);--card:light-dark(#ffffff,#121d2f);--acc:light-dark(#1d3a66,#3d66a8);--brn:light-dark(#8c6a2b,#d2ae68);--ok:light-dark(#1f6b45,#74c99a);--mid:light-dark(#8a5a00,#e8c172);--bad:light-dark(#9b1c2c,#f08c98)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.015em}
+a{color:var(--brn)}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.bant{background:var(--mid);color:light-dark(#fff,#1a1200);font-weight:700;font-size:15px}
+.bant .wrap{padding-block:8px}
+header{background:var(--sea);border-bottom:2px solid var(--brn)}
+header .wrap{padding-block:22px 20px}
+.iz{font-size:14px;font-weight:600;margin-bottom:6px;color:var(--mut)}.iz a{color:var(--brn)}
+header h1{font-size:clamp(26px,4.6vw,40px);font-weight:800}
+header p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+main{padding-block:22px 40px;display:grid;gap:18px}
+.kutu{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.06)}
+.kutu h2{font-size:22px;font-weight:800;margin-bottom:8px}
+.kutu p{margin:6px 0 0}
+.mut{color:var(--mut);font-size:15px}
+.durum{border-left:5px solid var(--mid)}
+.durum ul{margin:8px 0 0;padding-left:20px}
+.durum li{margin-bottom:4px}
+.uyari{border-left:5px solid var(--bad);background:color-mix(in srgb,var(--bad) 6%,var(--card))}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;min-height:44px;font-weight:700;font-size:15px;padding:4px 6px}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+label.e{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+input[type=text],select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+.ozet{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.ozet div{background:var(--sea);border-radius:10px;padding:10px 12px}
+.ozet b{display:block;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.ozet span{font-size:13px;color:var(--mut);font-weight:700}
+#sayi{margin:14px 0 8px;color:var(--mut);font-size:15px}
+.liste{display:grid;gap:10px}
+.k{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px}
+.k .ust{display:flex;gap:8px 12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.k h3{font-size:17px;font-weight:800}
+.k .yer{font-size:14px;color:var(--mut);margin-top:2px}
+.etk{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.etk.ust{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.etk.alt{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad)}
+.etk.yakin{background:color-mix(in srgb,var(--mid) 16%,transparent);color:var(--mid)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--mut);font-size:13px}
+td.s{text-align:right}th.s{text-align:right}
+.tablo{overflow-x:auto}
+.daha{margin-top:12px;min-height:46px;width:100%;border:1.5px solid var(--brn);border-radius:10px;background:none;color:var(--brn);font-weight:800}
+.bos{padding:24px;text-align:center;color:var(--mut)}
+footer{border-top:1.5px solid var(--line);padding-block:18px 34px;font-size:14px;color:var(--mut)}
+footer p{margin:0 0 6px}
+#onaydlg{max-width:560px;width:calc(100% - 32px);border:2px solid var(--brn);border-radius:14px;padding:22px;background:var(--card);color:var(--ink)}
+#onaydlg::backdrop{background:rgba(15,23,42,.55)}
+#onaydlg h2{font-size:22px;font-weight:800;margin-bottom:8px}
+#onaydlg ul{margin:8px 0 14px;padding-left:20px;font-size:15px;line-height:1.5}
+#onaybtn{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:800;font-size:16px}
+.ptab th,.ptab td{white-space:nowrap}.ptab td:first-child{white-space:normal;min-width:180px}
+.k .alt2{font-size:13px;color:var(--mut);margin-top:4px}
+.cin{font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--sea);color:var(--ink);margin-left:6px;white-space:nowrap}
+details.pd{margin-top:14px}details.pd summary{cursor:pointer;font-weight:800;color:var(--brn)}
+</style>
+</head>
+<body>
+<div class="bant"><div class="wrap">7.000 personel alımının ilanı henüz yayımlanmadı. İlan çıkınca kadrolar ve şartlar bu sayfaya eklenecek.</div></div>
+<header><div class="wrap">
+  <nav class="iz" aria-label="Konum"><a href="../../">Ana sayfa</a> <span aria-hidden="true">›</span> <a href="../../#ailealim">Aile ve Sosyal Hizmetler Bakanlığı</a> <span aria-hidden="true">›</span> <span>2027 alımı</span></nav>
+  <h1>Aile ve Sosyal Hizmetler Bakanlığı 2027 personel alımı</h1>
+  <p>İlan gelene kadar Bakanlığın son iki sözleşmeli personel alımında her pozisyona ve birime hangi puanlarla yerleşildiğine bakabilirsin.</p>
+</div></header>
+
+<main class="wrap">
+  <section class="kutu durum" aria-labelledby="durumbaslik">
+    <h2 id="durumbaslik">Şu an bilinenler</h2>
+    <ul>
+      <li>Bakan Mahinur Özdemir Göktaş 24 Aralık 2026'da 2027'de toplam 7.000 personel alınacağını açıkladı: ilk aşamada 4.000 kişi Ocak–Mart arasında, kalan 3.000 kişi Haziran'da.</li>
+      <li>Öne çıkan kadrolar çocuk, engelli ve yaşlı bakım personeli ile sosyal çalışmacı, psikolog, çocuk gelişimci, öğretmen ve sosyolog.</li>
+      <li><b>Henüz belli değil:</b> başvuru tarihleri, kadro ve kontenjan dağılımı, KPSS puanıyla mı yapılacağı. Bakanlığın son iki sözleşmeli alımı mülakatsız, KPSS puan sıralamasıyla yapılmıştı.</li>
+      <li>10–25 Aralık 2026'daki 3.708 kişilik yerleştirme bu alım değildir; yalnızca 2828 sayılı Kanun kapsamında istihdam hakkı olanlar (koruma altında yetişenler) içindi.</li>
+    </ul>
+    <p class="mut">Resmî duyurular: <a href="https://www.aile.gov.tr/pgm/duyurular">Aile ve Sosyal Hizmetler Bakanlığı Personel Genel Müdürlüğü</a>. Başvurular geçmiş alımlarda <a href="https://kariyerkapisi.gov.tr/isealim">Kariyer Kapısı</a> üzerinden alındı.</p>
+  </section>
+
+  <section class="kutu" aria-labelledby="gecmisbaslik">
+    <h2 id="gecmisbaslik">Geçmiş taban puanları</h2>
+    <p class="mut" id="kaynak">Veriler yükleniyor…</p>
+    <div class="form">
+      <div style="grid-column:1/-1"><div class="seg" role="group" aria-label="Öğrenim düzeyi" id="duz">
+        <button type="button" data-v="Lisans" aria-pressed="true">Lisans</button>
+        <button type="button" data-v="Ön Lisans" aria-pressed="false">Ön lisans (P93)</button>
+        <button type="button" data-v="Ortaöğretim" aria-pressed="false">Ortaöğretim (P94)</button>
+      </div></div>
+      <div><label class="e" for="unvan">Pozisyon</label><select id="unvan"></select></div>
+      <div><label class="e" for="cins">Cinsiyet</label><select id="cins"><option value="">Hepsi</option><option value="K">Kadın (kadınlara açık olanlar)</option><option value="E">Erkek (erkeklere açık olanlar)</option></select></div>
+      <div><label class="e" for="il">İl</label><select id="il"><option value="">Tüm iller</option></select></div>
+      <div><label class="e" for="ara">Birim ara</label><input type="text" id="ara" placeholder="ör. huzurevi, çocuk evleri"></div>
+      <div><label class="e" for="puan" id="lpuan">KPSS puanın (isteğe bağlı)</label><input type="text" id="puan" inputmode="decimal" placeholder="ör. 82,45"></div>
+      <div><label class="e" for="sira">Sırala</label><select id="sira">
+        <option value="taban">En düşük tabandan</option>
+        <option value="tabanters">En yüksek tabandan</option>
+        <option value="il">İle göre</option>
+      </select></div>
+    </div>
+    <div class="ozet" id="ozet"></div>
+    <details class="pd" id="pdet"><summary>Pozisyonların kontenjanları ve taban aralığı</summary><div class="tablo"><table class="ptab"><thead><tr><th>Pozisyon</th><th>Puan türü</th><th>Alım</th><th class="s">Kontenjan</th><th class="s">Birim</th><th class="s">En düşük taban</th><th class="s">En yüksek taban</th></tr></thead><tbody id="ptab"></tbody></table></div></details>
+    <p id="sayi" aria-live="polite"></p>
+    <div class="liste" id="liste"></div>
+    <button type="button" class="daha" id="daha" hidden>Daha fazla göster</button>
+  </section>
+
+  <section class="kutu uyari" aria-labelledby="dikkatbaslik">
+    <h2 id="dikkatbaslik">Bu puanları nasıl okumalı?</h2>
+    <p><b>Taban</b>, o birime o alımda yerleşen en düşük puanlı kişinin puanıdır; <b>tavan</b> en yüksek puanlıdır. İki alımda da <b>2024 KPSS</b> puanları kullanıldı. 2027 alımı yeni bir ilanla, büyük olasılıkla farklı KPSS puanlarıyla, farklı birim ve kontenjanlarla yapılacak; 2026'da sınava çok daha fazla kişi girdi. Geçmiş taban bir eşik değil, kabaca bir fikir verir.</p>
+    <p>Bakanlık birim bazında kontenjanı ayrıca yayımlamadı; tablodaki kontenjan, ilandaki o pozisyonun toplam sayısıdır. Bazı pozisyonlar yalnızca kadın ya da yalnızca erkek adaylara açıktı. Çocuk bakıcısı için 22 yaşını doldurmak, koruma ve güvenlik görevlisi için yaş sınırı ve silahlı özel güvenlik kimlik kartı gibi ek şartlar vardı. Yeni ilanın şartlarını mutlaka kendin oku.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p>Kaynak: Aile ve Sosyal Hizmetler Bakanlığı Personel Genel Müdürlüğü, 3.000 sözleşmeli personel alımı (15 Ocak 2026) ve 680 sözleşmeli personel alımı (2 Haziran 2026) tavan ve taban puanları duyuruları; alım ilanları.</p>
+  <p><a href="../../">Ana sayfa</a> · <a href="../../bilgilendirme.html">Kullanım koşulları ve gizlilik</a> · <a href="https://github.com/Batudoc/kpss-tercih-asistani/issues">Hata bildir</a></p>
+</div></footer>
+
+<dialog id="onaydlg" aria-labelledby="onaybaslik">
+  <h2 id="onaybaslik">Başlamadan önce</h2>
+  <ul>
+    <li>Bu site <b>resmî değildir</b>, ÖSYM ile bağlantısı yoktur.</li>
+    <li>Şanslar ve tahminler geçmiş verilere dayanır, <b>yerleşme garantisi vermez</b>.</li>
+    <li>Tercih kararı ve kadro şartlarının kontrolü <b>sana aittir</b>; doğru bilgi her zaman ÖSYM kılavuzu ve ais.osym.gov.tr'dir.</li>
+    <li>Her kadronun <b>aranan niteliklerini kılavuzdan kendin oku</b> ve tercihini ona göre yap.</li>
+    <li>Site ad, kimlik numarası veya şifre istemez.</li>
+  </ul>
+  <p style="margin:0 0 12px;padding:10px 12px;border-radius:8px;border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent);font-size:15px;font-weight:700">Sitenin hazırlayıcısı, sitedeki bilgilerin ve tahminlerin kullanılmasından, tercih ve yerleştirme sonuçlarından doğabilecek hiçbir sonuç için hiçbir sorumluluk kabul etmez.</p>
+  <p style="margin:0 0 14px;font-size:14px">Ayrıntılar: <a href="../../bilgilendirme.html">Kullanım koşulları ve gizlilik</a></p>
+  <button id="onaybtn" type="button" autofocus>Okudum, anladım ve kabul ediyorum</button>
+</dialog>
+<script>
+{
+  const d=document.getElementById('onaydlg');
+  let kabul=false;try{kabul=sessionStorage.getItem('kpss-onay-oturum')==='1'}catch(e){}
+  if(d&&!kabul&&typeof d.showModal==='function'){d.showModal()}
+  d&&d.addEventListener('cancel',e=>e.preventDefault());
+  document.getElementById('onaybtn').addEventListener('click',()=>{try{sessionStorage.setItem('kpss-onay-oturum','1')}catch(e){}d.close()});
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+const p5=v=>v==null?'—':v.toLocaleString('tr-TR',{minimumFractionDigits:5,maximumFractionDigits:5});
+const p2=v=>v.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const nf=n=>Number(n).toLocaleString('tr-TR');
+const CINS={K:'yalnız kadın',E:'yalnız erkek',KE:'kadın ve erkek'};
+const SAYFA=40,ANAHTAR='kpss-aile-2027';
+let V=null,duz='Lisans',goster=SAYFA,GRUP={};
+let st={duz:'Lisans',unvan:{},cins:'',il:'',ara:'',puan:'',sira:'taban'};
+try{const s=JSON.parse(localStorage.getItem(ANAHTAR)||'null');if(s)st={...st,...s,unvan:{...(s.unvan||{})}}}catch(e){}
+const kaydet=()=>{try{localStorage.setItem(ANAHTAR,JSON.stringify(st))}catch(e){}};
+const puanSay=()=>{const v=parseFloat(String(st.puan).replace(',','.'));return v>0&&v<=100?v:null};
+const pozAd=k=>k.u+(k.b?' – '+k.b:'');
+const cinsUy=(c,s)=>!s||c==='KE'||c===s;
+// Birim + pozisyon + cinsiyet bazında iki alımı birleştir
+function grupla(lev){
+  if(GRUP[lev])return GRUP[lev];
+  const m=new Map();
+  for(const k of V.duzeyler[lev].kadrolar){
+    const poz=pozAd(k);
+    for(const [birim,il,t,u] of k.birimler){
+      const key=norm(poz)+'|'+k.c+'|'+norm(birim);
+      if(!m.has(key))m.set(key,{poz,c:k.c,birim,il,h:[]});
+      m.get(key).h.push({al:k.al,p:k.p,a:k.a,t,u});
+    }
+  }
+  const L=[...m.values()];
+  for(const g of L){g.h.sort((a,b)=>a.al-b.al);g.taban=g.h[g.h.length-1].t;g.ara=norm(g.birim+' '+g.il)}
+  return GRUP[lev]=L;
+}
+function pozlar(lev){const c=new Map();for(const g of grupla(lev))c.set(g.poz,(c.get(g.poz)||0)+1);return [...c.entries()].sort((a,b)=>a[0].localeCompare(b[0],'tr'))}
+function kontrolleriKur(){
+  document.querySelectorAll('#duz button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===duz)));
+  const U=pozlar(duz),sec=st.unvan[duz];
+  $('unvan').innerHTML='<option value="">Tüm pozisyonlar</option>'+U.map(([u,n])=>`<option value="${esc(u)}">${esc(u)} (${n})</option>`).join('');
+  $('unvan').value=U.some(x=>x[0]===sec)?sec:'';
+  const iller=[...new Set(grupla(duz).map(g=>g.il))].sort((a,b)=>a.localeCompare(b,'tr'));
+  $('il').innerHTML='<option value="">Tüm iller</option>'+iller.map(i=>`<option>${esc(i)}</option>`).join('');
+  $('il').value=iller.includes(st.il)?st.il:'';
+  $('cins').value=st.cins;$('ara').value=st.ara;$('puan').value=st.puan;$('sira').value=st.sira;
+  $('lpuan').textContent={'Lisans':'KPSS P3 puanın (öğretmen: P10)','Ön Lisans':'KPSS P93 puanın','Ortaöğretim':'KPSS P94 puanın'}[duz]+' (isteğe bağlı)';
+}
+function filtrele(){
+  const u=$('unvan').value,il=$('il').value,c=$('cins').value,q=norm($('ara').value).split(' ').filter(Boolean);
+  let L=grupla(duz).filter(g=>(!u||g.poz===u)&&(!il||g.il===il)&&cinsUy(g.c,c)&&q.every(w=>g.ara.includes(w)));
+  const s=st.sira;
+  if(s==='taban')L.sort((a,b)=>a.taban-b.taban||a.il.localeCompare(b.il,'tr'));
+  else if(s==='tabanters')L.sort((a,b)=>b.taban-a.taban);
+  else L.sort((a,b)=>a.il.localeCompare(b.il,'tr')||a.taban-b.taban);
+  return L;
+}
+function ozetCiz(L){
+  const t=L.map(g=>g.taban).sort((a,b)=>a-b);
+  const med=t.length?(t.length%2?t[(t.length-1)/2]:(t[t.length/2-1]+t[t.length/2])/2):null;
+  const kutu=[[nf(L.length),'birim / pozisyon kaydı']];
+  if(t.length){kutu.push([p2(t[0]),'en düşük taban']);kutu.push([p2(med),'ortanca taban']);kutu.push([p2(t[t.length-1]),'en yüksek taban'])}
+  const pu=puanSay();
+  if(pu!=null&&t.length){const n=t.filter(v=>v<=pu).length;kutu.push([`${nf(n)} / ${nf(t.length)}`,'tabanı puanına eşit ya da altında'])}
+  $('ozet').innerHTML=kutu.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  // pozisyon tablosu
+  const u=$('unvan').value,c=$('cins').value;
+  const K=V.duzeyler[duz].kadrolar.filter(k=>(!u||pozAd(k)===u)&&cinsUy(k.c,c)).sort((a,b)=>pozAd(a).localeCompare(pozAd(b),'tr')||a.c.localeCompare(b.c)||a.al-b.al);
+  $('ptab').innerHTML=K.map(k=>{const ts=k.birimler.map(x=>x[2]);return `<tr><td>${esc(pozAd(k))}<span class="cin">${CINS[k.c]}</span></td><td>${k.p}</td><td>${esc(V.alimlar[k.al].tarih)}</td><td class="s">${nf(k.a)}</td><td class="s">${k.birimler.length}</td><td class="s">${p2(Math.min(...ts))}</td><td class="s">${p2(Math.max(...ts))}</td></tr>`}).join('');
+}
+function etiket(g){
+  const pu=puanSay();if(pu==null)return '';
+  const f=pu-g.taban;
+  if(f>=1)return `<span class="etk ust">Puanın tabanın ${p2(f)} üstünde</span>`;
+  if(f>=0)return `<span class="etk yakin">Puanın tabana çok yakın</span>`;
+  return `<span class="etk alt">Puanın tabanın ${p2(-f)} altında</span>`;
+}
+function ciz(){
+  const L=filtrele();ozetCiz(L);
+  $('sayi').textContent=L.length?`${nf(L.length)} kayıt bulundu${L.length>goster?`, ilk ${nf(goster)} gösteriliyor`:''}. Etiketler son alımdaki tabana göredir.`:'';
+  $('liste').innerHTML=L.length?L.slice(0,goster).map(g=>`<article class="k"><div class="ust"><div><h3>${esc(g.poz)}<span class="cin">${CINS[g.c]}</span></h3><div class="yer">${g.birim==='MERKEZ'?'Bakanlık merkez teşkilatı':esc(g.birim)} · <b>${esc(g.il)}</b></div></div>${etiket(g)}</div>
+    <div class="tablo"><table><thead><tr><th>Alım</th><th>Puan türü</th><th class="s">Taban puan</th><th class="s">Tavan puan</th></tr></thead><tbody>
+    ${g.h.map(x=>`<tr><td>${esc(V.alimlar[x.al].tarih)} · ${esc(V.alimlar[x.al].ad)}</td><td>${x.p}</td><td class="s">${p5(x.t)}</td><td class="s">${p5(x.u)}</td></tr>`).join('')}
+    </tbody></table></div></article>`).join(''):'<div class="bos">Bu seçimlere uyan kayıt yok. Filtreleri genişletmeyi dene.</div>';
+  $('daha').hidden=L.length<=goster;
+}
+const yeniden=()=>{goster=SAYFA;ciz()};
+$('duz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;duz=st.duz=b.dataset.v;st.il='';kaydet();kontrolleriKur();yeniden()});
+$('unvan').addEventListener('change',()=>{st.unvan[duz]=$('unvan').value;kaydet();yeniden()});
+$('cins').addEventListener('change',()=>{st.cins=$('cins').value;kaydet();yeniden()});
+$('il').addEventListener('change',()=>{st.il=$('il').value;kaydet();yeniden()});
+$('ara').addEventListener('input',()=>{st.ara=$('ara').value;kaydet();yeniden()});
+$('puan').addEventListener('input',()=>{st.puan=$('puan').value;kaydet();ciz()});
+$('sira').addEventListener('change',()=>{st.sira=$('sira').value;kaydet();yeniden()});
+$('daha').addEventListener('click',()=>{goster+=SAYFA;ciz()});
+fetch('veri.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+  V=j;duz=V.duzeyler[st.duz]?st.duz:'Lisans';
+  const K=Object.values(V.duzeyler).flatMap(d=>d.kadrolar);
+  const top=K.reduce((s,k)=>s+k.birimler.length,0);
+  $('kaynak').textContent=`Bakanlığın ${V.alimlar.map(a=>a.tarih+' '+a.ad+' alımı').join(' ve ')} sonuçlarından ${nf(K.length)} pozisyon, ${nf(top)} birim kaydı. Puanlar 2024 KPSS'ye göredir.`;
+  kontrolleriKur();ciz();
+}).catch(()=>{$('kaynak').textContent='Veriler yüklenemedi. Sayfayı yenile.'});
+}
+</script>
+</body>
+</html>

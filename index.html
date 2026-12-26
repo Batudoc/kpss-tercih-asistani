@@ -36,7 +36,8 @@ nav.ust a:hover{border-bottom-color:var(--acc)}
 
 /* giriş: hızlı başlangıç + takvim */
 html{scroll-behavior:smooth}
-#saglikalim{scroll-margin-top:12px}
+#saglikalim,#ailealim{scroll-margin-top:12px}
+.gitler{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 16px}.gitler .saglikgit{margin:0;flex-direction:column;align-items:flex-start;gap:6px}.gitler .saglikgit b{margin-left:0}
 .saglikgit{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 16px;border:1.5px solid var(--brn);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;line-height:1.35}
 .saglikgit:hover{background:color-mix(in srgb,var(--brn) 10%,var(--card))}
 .saglikgit b{color:var(--brn);white-space:nowrap;margin-left:auto}
@@ -158,6 +159,7 @@ a.git:hover,.basla:hover,#onaybtn:hover,.btn.ana:hover{filter:none;box-shadow:0 
 <nav class="ust" aria-label="Sayfa içi"><div class="wrap">
   <b>KPSS tercih asistanı</b>
   <a href="#saglikalim">Sağlık Bakanlığı</a>
+  <a href="#ailealim">Aile Bakanlığı</a>
   <a href="#basla">Hızlı başlangıç</a>
   <a href="#donemler">Dönemler</a>
   <a href="#takvim">Takvim</a>
@@ -170,7 +172,10 @@ a.git:hover,.basla:hover,#onaybtn:hover,.btn.ana:hover{filter:none;box-shadow:0 
   <div id="basla">
     <h1>Tercihini bilerek yap.</h1>
     <p class="alt">Öğrenim düzeyini, bölümünü ve puanını gir; başvurabileceğin kadroları, her birine en son kaç puanla atama yapıldığını ve şansını gör. Ücretsizdir, kişisel bilgi istemez.</p>
+    <div class="gitler">
     <a class="saglikgit" href="#saglikalim"><span>Sağlık Bakanlığı alımına mı başvuracaksın?<small>Sürekli işçi (kura) ve sözleşmeli personel (KPSS) alımları</small></span><b>Sağlık Bakanlığı ↓</b></a>
+    <a class="saglikgit" href="#ailealim"><span>Aile Bakanlığı alımına mı başvuracaksın?<small>Aile ve Sosyal Hizmetler Bakanlığı 2027 personel alımı</small></span><b>Aile Bakanlığı ↓</b></a>
+    </div>
     <form class="panel" id="hizli" novalidate>
       <h2 id="hizlibaslik">Hızlı başlangıç</h2>
       <div class="seg" role="group" aria-label="Öğrenim düzeyi" id="duz">
@@ -215,6 +220,8 @@ a.git:hover,.basla:hover,#onaybtn:hover,.btn.ana:hover{filter:none;box-shadow:0 
     <div class="rekabet" id="rekabet" hidden></div>
     <h3 class="grup" id="saglikalim">Sağlık Bakanlığı alımları</h3>
     <div class="izgara" id="saglik"></div>
+    <h3 class="grup" id="ailealim">Aile ve Sosyal Hizmetler Bakanlığı alımları</h3>
+    <div class="izgara" id="aile"></div>
     <h3 class="grup">Diğer alımlar (kurumların kendi ilanları)</h3>
     <div class="izgara" id="diger"></div>
   </section>
@@ -311,7 +318,7 @@ function hedefSec(){
   return m.find(x=>donemDurum(x).k==='acik')||m.find(x=>donemDurum(x).k==='yakin')||m.find(x=>donemDurum(x).k!=='bekleniyor')||null;
 }
 function kartlar(){
-  const m=DON.merkezi||[],dg=DON.diger||[],sg=DON.saglik||[];
+  const m=DON.merkezi||[],dg=DON.diger||[],sg=DON.saglik||[],ag=DON.aile||[];
   const kart=x=>{const d=donemDurum(x),ak=x===hedef&&d.k!=='kapali';
     return `<article class="kart${ak?' aktif':''}"><span class="durum ${d.k==='acik'?'':d.k}">${esc(d.t)}</span><h3>${esc(x.ad)}</h3>
     ${x.bitis?`<p>${esc(x.bitisYazi||'Son tercih')}: ${esc(tarihYaz(x.bitis))}${x.nereden?' · '+esc(x.nereden):(x.yol&&x.yol.startsWith('merkezi')?' · tercihler ais.osym.gov.tr üzerinden yapılır':'')}.</p>`:''}
@@ -320,6 +327,7 @@ function kartlar(){
     ${x.yol?`<a class="git" href="${esc(x.yol)}">${x.dugme?esc(x.dugme):(d.k==='kapali'?'Dönemi incele':'Tercih asistanını aç')}</a>`:''}</article>`};
   $('merkezi').innerHTML=m.map(kart).join('')+`<article class="kart bos"><h3>Sonraki dönem</h3><p>Yeni merkezi atama kılavuzu yayımlandığında burada ayrı bir dönem olarak açılacak.</p></article>`;
   $('saglik').innerHTML=sg.length?sg.map(kart).join(''):`<article class="kart bos"><h3>Henüz eklenmedi</h3><p>Sağlık Bakanlığının alımları burada ayrı olarak listelenecek.</p></article>`;
+  $('aile').innerHTML=ag.length?ag.map(kart).join(''):`<article class="kart bos"><h3>Henüz eklenmedi</h3><p>Aile ve Sosyal Hizmetler Bakanlığının alımları burada ayrı olarak listelenecek.</p></article>`;
   $('diger').innerHTML=dg.length?dg.map(kart).join(''):`<article class="kart bos"><h3>Henüz eklenmedi</h3><p>Kurumların kendi ilanları eklendiğinde burada, merkezi atamadan ayrı olarak listelenecek.</p></article>`;
 }
 let rekDuz='Lisans';

@@ -125,7 +125,7 @@ a.git:hover,.basla:hover,#onaybtn:hover,.btn.ana:hover{filter:none;box-shadow:0 
 <section role="tabpanel" id="s-donem" hidden>
   <div class="kutu"><h2>Dönem kartları</h2><p class="mut">Ana sayfadaki kartlar ve hızlı başlangıç buradan gelir. Hızlı başlangıç, tercih süresi açık olan (yoksa en yakın başlayacak) merkezi atama dönemini kullanır.</p>
     <div class="liste" id="donemliste"></div>
-    <div class="satir" style="margin-top:12px"><button class="btn" type="button" id="yenimerkezi">+ Merkezi atama dönemi</button><button class="btn" type="button" id="yenisaglik">+ Sağlık Bakanlığı alımı</button><button class="btn" type="button" id="yenidiger">+ Diğer alım</button></div></div>
+    <div class="satir" style="margin-top:12px"><button class="btn" type="button" id="yenimerkezi">+ Merkezi atama dönemi</button><button class="btn" type="button" id="yenisaglik">+ Sağlık Bakanlığı alımı</button><button class="btn" type="button" id="yeniaile">+ Aile Bakanlığı alımı</button><button class="btn" type="button" id="yenidiger">+ Diğer alım</button></div></div>
 </section>
 
 <section role="tabpanel" id="s-takvim" hidden>
@@ -204,7 +204,7 @@ async function durumKontrol(){
   }
   const D=T.donemler||{merkezi:[],diger:[]};
   const kartlar=[];
-  for(const x of [...(D.merkezi||[]),...(D.saglik||[]),...(D.diger||[])]){
+  for(const x of [...(D.merkezi||[]),...(D.saglik||[]),...(D.aile||[]),...(D.diger||[])]){
     const s=await durum(x.yol);
     let v=null;try{v=await fetch(x.yol+'veri.json',{cache:'no-store'}).then(r=>r.ok?r.json():null)}catch(e){}
     let n=null,k=null;if(v&&v.duzeyler){n=0;k=0;for(const d of Object.values(v.duzeyler)){if(d.kadrolar){n+=d.kadrolar.length;k+=d.kadrolar.reduce((a,b)=>a+b.a,0)}else if(d.kayitlar){n+=d.kayitlar.length;k+=d.kayitlar.reduce((a,b)=>a+b[6],0)}}}
@@ -246,10 +246,10 @@ function donemCiz(){
     ${i>0?`<button class="btn kucuk" type="button" data-g="${g}" data-i="${i}" data-a="yukari" aria-label="Yukarı taşı">↑</button>`:''}
     <button class="btn kucuk sil" type="button" data-g="${g}" data-i="${i}" data-a="sil">Kaldır</button></div></div>
     <p>${esc(x.yol)} · tercih ${esc(tarihYaz(x.baslangic))} – ${esc(tarihYaz(x.bitis))}${x.kadro?` · ${nf(x.kadro)} kadro`:''}${x.kontenjan?` · ${nf(x.kontenjan)} kontenjan`:''}</p></div>`).join('');
-  $('donemliste').innerHTML=(blok('merkezi','Merkezi atama')+blok('saglik','Sağlık Bakanlığı')+blok('diger','Diğer alım'))||'<p class="mut">Dönem yok.</p>';
+  $('donemliste').innerHTML=(blok('merkezi','Merkezi atama')+blok('saglik','Sağlık Bakanlığı')+blok('aile','Aile ve Sosyal Hizmetler Bakanlığı')+blok('diger','Diğer alım'))||'<p class="mut">Dönem yok.</p>';
 }
-function donemAc(g,i){dGrup=g;dIdx=i;const x=i==null?{ad:'',yol:g==='merkezi'?'merkezi-atama/':(g==='saglik'?'saglik-bakanligi/':'diger-alimlar/')}:T.donemler[g][i];
-  $('donemdlgbaslik').textContent=i==null?({merkezi:'Yeni merkezi atama dönemi',saglik:'Yeni Sağlık Bakanlığı alımı',diger:'Yeni diğer alım'}[g]):'Dönemi düzenle';
+function donemAc(g,i){dGrup=g;dIdx=i;const x=i==null?{ad:'',yol:g==='merkezi'?'merkezi-atama/':(g==='saglik'?'saglik-bakanligi/':(g==='aile'?'aile-bakanligi/':'diger-alimlar/'))}:T.donemler[g][i];
+  $('donemdlgbaslik').textContent=i==null?({merkezi:'Yeni merkezi atama dönemi',saglik:'Yeni Sağlık Bakanlığı alımı',aile:'Yeni Aile Bakanlığı alımı',diger:'Yeni diğer alım'}[g]):'Dönemi düzenle';
   $('fad').value=x.ad||'';$('fyol').value=x.yol||'';$('fbas').value=isoYerel(x.baslangic);$('fbit').value=isoYerel(x.bitis);$('fkadro').value=x.kadro??'';$('fkont').value=x.kontenjan??'';$('faciklama').value=x.aciklama||'';
   $('donemdlg').showModal()}
 $('donemliste').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const g=b.dataset.g,i=+b.dataset.i,L=T.donemler[g];
@@ -259,6 +259,7 @@ $('donemliste').addEventListener('click',e=>{const b=e.target.closest('button[da
 $('yenimerkezi').addEventListener('click',()=>donemAc('merkezi',null));
 $('yenidiger').addEventListener('click',()=>donemAc('diger',null));
 $('yenisaglik').addEventListener('click',()=>donemAc('saglik',null));
+$('yeniaile').addEventListener('click',()=>donemAc('aile',null));
 $('donemiptal').addEventListener('click',()=>$('donemdlg').close());
 $('donemform').addEventListener('submit',e=>{
   let yol=$('fyol').value.trim();if(yol&&!/^https?:/.test(yol)&&!yol.endsWith('/'))yol+='/';
@@ -329,7 +330,7 @@ function hepsiniCiz(){duyuruCiz();donemCiz();takvimCiz();notCiz()}
 async function baslat(){
   try{ORJ.donemler=await fetch('donemler.json',{cache:'no-store'}).then(r=>r.json())}catch(e){ORJ.donemler={merkezi:[],diger:[],takvim:[]}}
   try{ORJ.duyurular=await fetch('duyurular.json',{cache:'no-store'}).then(r=>r.json())}catch(e){ORJ.duyurular=[]}
-  ORJ.donemler.diger=ORJ.donemler.diger||[];ORJ.donemler.saglik=ORJ.donemler.saglik||[];ORJ.donemler.takvim=ORJ.donemler.takvim||[];
+  ORJ.donemler.diger=ORJ.donemler.diger||[];ORJ.donemler.saglik=ORJ.donemler.saglik||[];ORJ.donemler.aile=ORJ.donemler.aile||[];ORJ.donemler.takvim=ORJ.donemler.takvim||[];
   T=kopya(ORJ);
   try{const s=JSON.parse(localStorage.getItem(TASLAK)||'null');if(s&&s.donemler&&s.duyurular)T=s}catch(e){}
   duyuruFormSifirla();kontrolCiz();hepsiniCiz();durumKontrol();
